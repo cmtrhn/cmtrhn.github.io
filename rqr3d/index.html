@@ -3,22 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
 
+  <title>RQR3D: Reparametrizing the regression targets for BEV-based 3D object detection</title>
   <meta name="title" content="RQR3D: Reparametrizing the regression targets for BEV-based 3D object detection - Ozsel Kilinc, Cem Tarhan">
-  <meta name="description" content="RQR3D introduces a restricted quadrilateral representation for BEV-based 3D object detection and achieves strong camera-radar results on nuScenes.">
+  <meta name="description" content="RQR3D introduces a restricted quadrilateral representation for BEV-based 3D object detection and achieves strong camera-radar results on nuScenes. Explore the representation interactively.">
   <meta name="keywords" content="RQR3D, BEV, 3D object detection, camera-radar fusion, autonomous driving, nuScenes, restricted quadrilateral representation, computer vision">
   <meta name="author" content="Ozsel Kilinc, Cem Tarhan">
   <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="RQR3D Project Page">
   <meta property="og:title" content="RQR3D: Reparametrizing the regression targets for BEV-based 3D object detection">
   <meta property="og:description" content="A restricted quadrilateral representation that turns BEV 3D box regression into a keypoint regression problem and supports efficient camera-radar fusion.">
-  <meta property="og:url" content="https://www.google.com">
-  <meta property="og:image" content="static/images/Schematic.png">
+  <meta property="og:url" content="https://cmtrhn.github.io/rqr3d/">
+  <meta property="og:image" content="https://cmtrhn.github.io/rqr3d/static/images/Schematic.png">
   <meta property="og:image:alt" content="RQR3D model architecture">
-  <meta property="article:published_time" content="2025-05-25T00:00:00.000Z">
+  <meta property="article:published_time" content="2025-05-23T00:00:00.000Z">
   <meta property="article:author" content="Ozsel Kilinc">
   <meta property="article:author" content="Cem Tarhan">
   <meta property="article:section" content="Research">
@@ -28,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RQR3D: Reparametrizing the regression targets for BEV-based 3D object detection">
   <meta name="twitter:description" content="Restricted quadrilateral representation for BEV 3D object detection with strong nuScenes camera-radar performance.">
-  <meta name="twitter:image" content="static/images/Schematic.png">
+  <meta name="twitter:image" content="https://cmtrhn.github.io/rqr3d/static/images/Schematic.png">
   <meta name="twitter:image:alt" content="RQR3D model architecture">
 
   <meta name="citation_title" content="RQR3D: Reparametrizing the regression targets for BEV-based 3D object detection">
@@ -37,14 +38,6 @@
   <meta name="citation_publication_date" content="2025">
   <meta name="citation_arxiv_id" content="2505.17732">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2505.17732">
-
-  <title>RQR3D - Ozsel Kilinc, Cem Tarhan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <script defer src="https://use.fontawesome.com/releases/v6.4.0/js/all.js"></script>
 
   <script type="application/ld+json">
   {
@@ -56,229 +49,977 @@
       {"@type": "Person", "name": "Ozsel Kilinc", "affiliation": {"@type": "Organization", "name": "Amazon Lab 126"}},
       {"@type": "Person", "name": "Cem Tarhan", "affiliation": {"@type": "Organization", "name": "Togg Trutek"}}
     ],
-    "datePublished": "2025-05-25",
+    "datePublished": "2025-05-23",
     "url": "https://arxiv.org/abs/2505.17732",
-    "image": "static/images/Schematic.png",
+    "image": "https://cmtrhn.github.io/rqr3d/static/images/Schematic.png",
     "keywords": ["BEV", "3D object detection", "camera-radar fusion", "autonomous driving", "nuScenes"],
     "isAccessibleForFree": true
   }
   </script>
 
   <style>
-    :root { --accent: #6c63ff; --accent-dark: #362f78; --soft: #f6f8ff; --ink: #172033; }
-    html { scroll-behavior: smooth; }
-    body { font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); }
-    .hero-gradient { background: radial-gradient(circle at top left, #eef3ff 0, #ffffff 45%, #f8fbff 100%); }
-    .publication-title { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
-    .author-block a { color: #2155cd; font-weight: 600; }
-    .tagline { max-width: 920px; margin: 1.25rem auto 0; font-size: 1.15rem; color: #4b587c; }
-    .button.is-rqr { background: var(--accent-dark); color: white; border: none; }
-    .button.is-rqr:hover { background: #201a5d; color: white; }
-    .section-title { font-weight: 800; letter-spacing: -0.025em; }
-    .figure-card, .metric-card, .method-card { background: white; border: 1px solid #e8ecf8; border-radius: 18px; box-shadow: 0 18px 45px rgba(34, 51, 84, 0.08); overflow: hidden; }
-    .figure-card img { width: 100%; display: block; }
-    .caption { padding: 1rem 1.25rem; color: #4a5877; font-size: 0.95rem; }
-    .metric-card { padding: 1.2rem; height: 100%; }
-    .metric { font-size: 2rem; font-weight: 800; color: var(--accent-dark); line-height: 1; }
-    .metric-label { font-size: 0.9rem; color: #5e6a86; margin-top: 0.35rem; }
-    .method-card { padding: 1.4rem; height: 100%; }
-    .method-card h3 { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.6rem; }
-    .method-card p { color: #4b587c; }
-    .soft-section { background: var(--soft); }
-    .result-table th { background: #eef2ff; }
-    pre { border-radius: 14px; background: #101828; color: #f8fafc; padding: 1.2rem; white-space: pre-wrap; }
-    .copy-bibtex-btn { border: 0; border-radius: 999px; background: var(--accent-dark); color: white; padding: 0.5rem 0.9rem; cursor: pointer; }
-    .footer { background: #101828; color: #d0d5dd; }
-    .footer a { color: #c7d7ff; }
+    :root {
+      color-scheme: dark;
+      --bg: #080a0f;
+      --panel: rgba(255, 255, 255, 0.035);
+      --panel-2: rgba(255, 255, 255, 0.065);
+      --line: rgba(255, 255, 255, 0.09);
+      --tx: #e8ebf2;
+      --mut: #98a2b3;
+      --dim: #6b7585;
+      --acc: #7cc4e4;
+      --acc-2: #9b8cff;
+      --warm: #ff8a50;
+      --yel: #f5c542;
+      --pur: #c58bff;
+      --grn: #6fe3a0;
+      --red: #ff6b7a;
+      --r: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--tx);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at 8% -4%, rgba(124, 196, 228, 0.16), transparent 34rem),
+        radial-gradient(circle at 96% 6%, rgba(155, 140, 255, 0.15), transparent 32rem),
+        var(--bg);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--acc); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, input:focus-visible, canvas:focus-visible, [role="tab"]:focus-visible {
+      outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 8px;
+    }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* top bar */
+    .bar {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(8, 10, 15, 0.72); border-bottom: 1px solid var(--line);
+    }
+    .bar .wrap { display: flex; align-items: center; gap: 18px; min-height: 52px; overflow-x: auto; scrollbar-width: none; }
+    .bar .wrap::-webkit-scrollbar { display: none; }
+    .bar a { color: var(--mut); font-size: 0.9rem; font-weight: 600; white-space: nowrap; padding: 4px 2px; border-bottom: 2px solid transparent; }
+    .bar a:hover { color: var(--tx); text-decoration: none; }
+    .bar a.on { color: var(--tx); border-bottom-color: var(--acc); }
+    .bar .home { margin-right: auto; color: var(--tx); }
+
+    /* hero */
+    .hero { padding: 56px 0 8px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 36px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(124, 196, 228, 0.12); color: var(--acc); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--grn); box-shadow: 0 0 10px var(--grn); }
+    h1 {
+      margin: 18px 0 14px; font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.04; letter-spacing: -0.05em;
+    }
+    h1 .g { background: linear-gradient(120deg, var(--acc), var(--acc-2) 70%, var(--pur)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .authors { font-size: 1.05rem; margin: 0 0 4px; }
+    .authors a { color: var(--tx); font-weight: 650; border-bottom: 1px dashed var(--dim); }
+    .authors a:hover { text-decoration: none; border-bottom-color: var(--acc); }
+    .affil { color: var(--mut); font-size: 0.9rem; margin: 0 0 18px; }
+    .lede { color: var(--mut); font-size: 1.08rem; max-width: 640px; margin: 0 0 24px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px;
+      font-weight: 700; font-size: 0.93rem; border: 1px solid var(--line); background: var(--panel-2); color: var(--tx); cursor: pointer;
+      transition: transform .15s, border-color .15s, background .15s;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--acc); text-decoration: none; }
+    .btn.primary { background: var(--acc); color: #06202b; border-color: var(--acc); }
+    .btn.small { min-height: 34px; padding: 0 12px; font-size: 0.85rem; }
+    .hero-viz { position: relative; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(160deg, rgba(124,196,228,.08), rgba(155,140,255,.05)); padding: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+    .hero-viz canvas { width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 16px; }
+    .hero-viz figcaption { color: var(--mut); font-size: 0.82rem; text-align: center; padding-top: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 34px 0 0; }
+    .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+    .stat b { display: block; font-size: 2.1rem; line-height: 1; letter-spacing: -0.04em; background: linear-gradient(120deg, #fff, var(--acc)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .stat span { display: block; margin-top: 8px; color: var(--mut); font-size: 0.84rem; line-height: 1.35; }
+    .stat-note { color: var(--dim); font-size: 0.8rem; margin: 10px 2px 0; }
+
+    /* sections */
+    section { padding: 76px 0 4px; }
+    .kick { font-size: 0.74rem; letter-spacing: 0.18em; color: var(--acc); font-weight: 800; text-transform: uppercase; }
+    h2 { margin: 6px 0 10px; font-size: clamp(1.6rem, 3.2vw, 2.3rem); letter-spacing: -0.035em; line-height: 1.1; }
+    .sub { color: var(--mut); max-width: 760px; margin: 0 0 26px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* abstract */
+    .abstract p { margin: 0 0 12px; color: #cfd5e1; }
+    .abstract strong { color: #fff; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--mut); background: var(--panel); }
+
+    /* versus */
+    .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .vs h3 { margin: 0 0 4px; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .vs .tagline { color: var(--mut); font-size: 0.86rem; margin: 0 0 12px; }
+    .vs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+    .vs li { position: relative; padding-left: 28px; font-size: 0.93rem; color: #cfd5e1; }
+    .vs li::before { position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 0.72rem; font-weight: 800; }
+    .vs .bad li::before { content: "✕"; background: rgba(255,107,122,.16); color: var(--red); }
+    .vs .good li::before { content: "✓"; background: rgba(111,227,160,.16); color: var(--grn); }
+    .vs .good { border-color: rgba(124,196,228,.35); background: linear-gradient(160deg, rgba(124,196,228,.08), var(--panel)); }
+    .eq { margin-top: 16px; padding: 16px 18px; border-radius: 16px; border: 1px dashed var(--line); background: rgba(0,0,0,.25); font-size: 0.9rem; overflow-x: auto; line-height: 1.9; }
+    .eq .k { color: var(--pur); } .eq .a { color: var(--acc); } .eq .y { color: var(--yel); } .eq .o { color: var(--warm); }
+
+    /* explorer */
+    .lab { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 18px; align-items: start; }
+    .stage { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #0a0d13; touch-action: none; }
+    .stage canvas { width: 100%; aspect-ratio: 1 / 0.92; display: block; cursor: grab; }
+    .stage canvas:active { cursor: grabbing; }
+    .hint { position: absolute; left: 12px; bottom: 10px; font-size: 0.76rem; color: var(--dim); pointer-events: none; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 2px 0; font-size: 0.78rem; color: var(--mut); }
+    .legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+    .ctl { display: grid; gap: 14px; }
+    .ctl label { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 0.88rem; color: var(--mut); font-weight: 600; }
+    .ctl label output { color: var(--tx); font-family: ui-monospace, Menlo, monospace; }
+    .ctl label input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--acc); }
+    .row-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { border: 1px solid var(--line); background: var(--panel); color: var(--tx); border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 650; cursor: pointer; font-family: inherit; }
+    .chip:hover { border-color: var(--acc); }
+    .chip[aria-pressed="true"] { background: rgba(124,196,228,.16); border-color: var(--acc); color: #fff; }
+    .tog { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.82rem; color: var(--mut); }
+    .tog label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .tog input { accent-color: var(--acc); }
+    .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+    .kv > div { background: rgba(0,0,0,.28); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+    .kv small { display: block; color: var(--dim); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+    .kv b { font-family: ui-monospace, Menlo, monospace; font-size: 0.98rem; font-weight: 600; }
+    .kv .wide { grid-column: 1 / -1; }
+    .kv .bin { color: var(--pur); }
+    .kv .ok { color: var(--grn); }
+    .case { margin: 12px 0 0; font-size: 0.84rem; color: var(--mut); }
+    .case b { color: var(--tx); }
+    .charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .chart { background: rgba(0,0,0,.28); border: 1px solid var(--line); border-radius: 16px; padding: 12px 12px 8px; }
+    .chart h4 { margin: 0; font-size: 0.9rem; letter-spacing: -0.01em; }
+    .chart p { margin: 2px 0 6px; font-size: 0.76rem; color: var(--mut); line-height: 1.35; min-height: 2.1em; }
+    .chart svg { width: 100%; height: auto; display: block; }
+    .chart .bad-t { color: var(--red); } .chart .good-t { color: var(--grn); }
+    .ax { stroke: rgba(255,255,255,.08); stroke-width: 1; }
+    .axl { fill: var(--dim); font-size: 8.5px; }
+
+    /* pipeline */
+    .figbtn { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; cursor: zoom-in; }
+    .figbtn img { width: 100%; display: block; }
+    .figbtn span { position: absolute; right: 12px; bottom: 12px; background: rgba(8,10,15,.85); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+    .flowtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; }
+    .flowtabs button { flex: 1 1 150px; text-align: left; border: 1px solid var(--line); background: var(--panel); color: var(--tx); border-radius: 14px; padding: 10px 12px; cursor: pointer; font-family: inherit; position: relative; }
+    .flowtabs button small { display: block; color: var(--dim); font-size: 0.68rem; letter-spacing: .1em; font-weight: 800; }
+    .flowtabs button b { font-size: 0.9rem; }
+    .flowtabs button[aria-selected="true"] { border-color: var(--c, var(--acc)); background: color-mix(in srgb, var(--c, var(--acc)) 16%, transparent); }
+    .flowtabs button[aria-selected="true"] small { color: var(--c, var(--acc)); }
+    .detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 18px; }
+    .detail h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .detail ul { margin: 8px 0 0; padding-left: 18px; color: #cfd5e1; font-size: 0.92rem; }
+    .detail li { margin: 4px 0; }
+    .shapes { display: grid; gap: 8px; align-content: start; }
+    .shape { display: flex; justify-content: space-between; gap: 10px; background: rgba(0,0,0,.28); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 0.82rem; }
+    .shape span { color: var(--mut); } .shape code { color: var(--acc); }
+    .outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 14px; }
+    .out { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel); }
+    .out code { color: var(--pur); font-size: 0.78rem; } .out b { display: block; font-size: 0.92rem; margin-top: 2px; }
+    .out em { font-style: normal; display: block; color: var(--mut); font-size: 0.78rem; }
+
+    /* controls for charts */
+    .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.35); border: 1px solid var(--line); }
+    .seg button { border: 0; background: transparent; color: var(--mut); font-weight: 700; font-size: 0.82rem; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+    .seg button[aria-selected="true"] { background: var(--acc); color: #06202b; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-bottom: 16px; }
+    .toolbar .lbl { font-size: 0.72rem; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; font-weight: 800; margin-right: 8px; }
+    .rrows { display: grid; gap: 6px; }
+    .rrow { display: grid; grid-template-columns: 26px minmax(110px, 210px) minmax(0, 1fr) 62px; gap: 10px; align-items: center; font-size: 0.86rem; padding: 4px 8px; border-radius: 10px; }
+    .rrow .rk { color: var(--dim); font-size: 0.74rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .rrow .rn { line-height: 1.2; color: #d8deea; }
+    .rrow .rn em { display: block; font-style: normal; font-size: 0.7rem; color: var(--dim); }
+    .rrow .rt { height: 14px; border-radius: 7px; background: rgba(255,255,255,.05); overflow: hidden; }
+    .rrow .rt i { display: block; height: 100%; width: 0; border-radius: 7px; background: #3b4a5f; transition: width .7s cubic-bezier(.2,.8,.2,1); }
+    .rrow.cr .rt i { background: linear-gradient(90deg, #2e5a73, #4f93b4); }
+    .rrow.ours { background: rgba(124,196,228,.1); outline: 1px solid rgba(124,196,228,.35); }
+    .rrow.ours .rn { color: #fff; font-weight: 750; }
+    .rrow.ours .rt i { background: linear-gradient(90deg, var(--acc), var(--acc-2)); }
+    .rrow.cp .rt i { background: linear-gradient(90deg, #6d4a4a, #a35d5d); }
+    .rrow .rv { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .note { color: var(--dim); font-size: 0.8rem; margin: 12px 2px 0; }
+    .verdict { margin: 0 0 14px; color: #cfd5e1; font-size: 0.92rem; }
+    .verdict b { color: var(--acc); }
+    .gtitle { margin: 6px 0 2px; font-size: 0.78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); font-weight: 800; }
+    .gap-sm { height: 10px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .mini-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+    .mc { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: var(--panel); }
+    .mc small { color: var(--dim); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; }
+    .mc .vals { display: flex; justify-content: space-between; gap: 6px; margin-top: 6px; font-size: .82rem; color: var(--mut); }
+    .mc .vals b { display: block; font-size: 1.05rem; color: #fff; }
+    .mc .vals .me b { color: var(--acc); }
+
+    /* qualitative */
+    .shots { display: grid; gap: 12px; }
+    .shots.both { grid-template-columns: 1fr 1fr; }
+    .shot { position: relative; aspect-ratio: 1287 / 463; border-radius: 14px; border: 1px solid var(--line); background-image: url("static/images/orientation-stability.jpg"); background-repeat: no-repeat; background-size: 200% 200%; transition: background-position .25s; }
+    .shot b { position: absolute; left: 10px; top: 10px; background: rgba(8,10,15,.82); border-radius: 999px; padding: 3px 10px; font-size: .74rem; letter-spacing: .04em; }
+    .shot b.good { color: var(--grn); } .shot b.bad { color: var(--red); }
+
+    /* facts */
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .fact { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--panel); }
+    .fact small { color: var(--dim); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; }
+    .fact b { display: block; font-size: 1.15rem; margin: 2px 0; }
+    .fact span { color: var(--mut); font-size: .84rem; }
+
+    pre { margin: 0; padding: 18px; border-radius: 16px; background: #05070b; border: 1px solid var(--line); color: #dbe4f0; overflow-x: auto; font-size: .86rem; line-height: 1.6; }
+    .bibhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .bibhead h2 { margin: 0; }
+
+    footer { margin-top: 80px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--dim); font-size: .85rem; }
+    footer a { color: var(--mut); }
+
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(4,6,10,.92); display: none; place-items: center; padding: 24px; cursor: zoom-out; }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: min(1500px, 100%); max-height: 100%; background: #fff; border-radius: 12px; }
+
+    @media (max-width: 900px) {
+      .hero, .lab, .detail, .two, .vs { grid-template-columns: 1fr; }
+      .hero-viz { max-width: 420px; }
+      .charts { grid-template-columns: 1fr; }
+      .shots.both { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .rrow { grid-template-columns: 20px minmax(80px, 130px) minmax(0, 1fr) 52px; gap: 6px; font-size: .78rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .rrow .rt i, .shot { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <main id="main-content">
-    <section class="hero hero-gradient is-medium">
-      <div class="hero-body">
-        <div class="container is-max-desktop has-text-centered">
-          <h1 class="title is-1 publication-title">RQR3D: Reparametrizing the Regression Targets for BEV-based 3D Object Detection</h1>
-          <div class="is-size-5 publication-authors mt-4">
-            <span class="author-block"><a href="https://scholar.google.com/citations?hl=en&user=XHqdGk8AAAAJ" target="_blank" rel="noopener">Ozsel Kilinc</a><sup>†*</sup></span>
-            <span class="mx-2">·</span>
-            <span class="author-block"><a href="https://scholar.google.com/citations?user=5xplFFsAAAAJ&hl=en" target="_blank" rel="noopener">Cem Tarhan</a><sup>†</sup></span>
+
+<nav class="bar" aria-label="Sections">
+  <div class="wrap">
+    <a class="home" href="../">← cmtrhn.github.io</a>
+    <a href="#idea">Idea</a>
+    <a href="#explorer">Explorer</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#results">Results</a>
+    <a href="#ablations">Ablations</a>
+    <a href="#qualitative">Qualitative</a>
+    <a href="#cite">Cite</a>
+  </div>
+</nav>
+
+<main>
+<header class="wrap hero">
+  <div>
+    <span class="eyebrow">CVPR 2026 · Findings</span>
+    <h1><span class="g">RQR3D:</span> Reparametrizing the Regression Targets for BEV-based 3D Object Detection</h1>
+    <p class="authors">
+      <a href="https://scholar.google.com/citations?hl=en&user=XHqdGk8AAAAJ" target="_blank" rel="noopener">Ozsel Kilinc</a><sup>†*</sup> ·
+      <a href="https://scholar.google.com/citations?user=5xplFFsAAAAJ&hl=en" target="_blank" rel="noopener">Cem Tarhan</a><sup>†</sup>
+    </p>
+    <p class="affil">Amazon Lab 126 · Togg Trutek<br><small><sup>†</sup>Equal contribution. <sup>*</sup>Work done prior to joining Amazon.</small></p>
+    <p class="lede">Oriented boxes without angle regression: predict the smallest horizontal box around the object plus a few keypoint-style offsets, and pair it with a lightweight camera-radar fusion backbone.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://arxiv.org/pdf/2505.17732" target="_blank" rel="noopener">Paper (PDF)</a>
+      <a class="btn" href="https://arxiv.org/abs/2505.17732" target="_blank" rel="noopener">arXiv</a>
+      <a class="btn" href="static/pdfs/RQR3D_CVPR_Poster_2.pptx" target="_blank" rel="noopener">Poster</a>
+      <a class="btn" href="#explorer">Try the explorer ↓</a>
+    </div>
+  </div>
+  <figure class="hero-viz" style="margin:0">
+    <canvas id="heroCv" aria-label="Animated oriented box with its RQR3D enclosing box and offsets"></canvas>
+    <figcaption>Live RQR3D encoding of a rotating box</figcaption>
+  </figure>
+</header>
+
+<div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><b data-count="67.5" data-dec="1">67.5</b><span>NDS · nuScenes test<br>camera+radar, InternImage-B</span></div>
+    <div class="stat"><b data-count="59.7" data-dec="1">59.7</b><span>mAP · nuScenes test</span></div>
+    <div class="stat"><b data-count="0.356" data-dec="3">0.356</b><span>mATE · translation error<br>lower is better</span></div>
+    <div class="stat"><b data-count="0.298" data-dec="3">0.298</b><span>mAOE · orientation error<br>lower is better</span></div>
+    <div class="stat"><b data-count="17.4" data-dec="1">17.4</b><span>FPS · RTX 3090 equivalent<br>with 7 temporal frames</span></div>
+  </div>
+  <p class="stat-note">Best RQR3D configuration, no CBGS or test-time augmentation. FPS is estimated from an A5000 measurement (paper, Sec. 4.2).</p>
+</div>
+
+<section id="idea" class="wrap">
+  <div class="kick">The idea</div>
+  <h2>Skip the angle. Regress a box and a few keypoints.</h2>
+  <p class="sub">BEV 3D detection looks a lot like aerial oriented-object detection, where angle-based targets are known to cause loss discontinuities. RQR3D borrows the quadrilateral idea and restricts it to rectangular cuboids.</p>
+
+  <div class="card abstract reveal" style="margin-bottom:16px">
+    <p>Existing BEV detectors typically regress a center, size and yaw. RQR3D instead regresses <strong>the smallest horizontal bounding box</strong> around the oriented box and <strong>the offsets between the corners</strong> of the two boxes, turning oriented detection into <strong>keypoint regression</strong>. Using only two of the four offsets restricts the shape to right-angled cuboids.</p>
+    <p>It is plugged into an anchor-free single-stage detector with an objectness head, together with a simplified radar backbone that uses plain 2D convolutions on BEV-mapped radar features: no voxel grouping, no sparse convolutions.</p>
+    <div class="pills"><span class="pill">Anchor-free · FCOS-style</span><span class="pill">Horizontal NMS</span><span class="pill">Dense 2D radar convs</span><span class="pill">Works with DETR3D-style heads</span></div>
+  </div>
+
+  <div class="vs reveal">
+    <div class="card bad">
+      <h3>Angle-based targets</h3>
+      <p class="tagline">(x, y, w, l, θ), as in CenterPoint</p>
+      <ul>
+        <li>Yaw wraps around, so the loss is discontinuous. sin θ / cos θ fix the wrap.</li>
+        <li>Box size is rotation-invariant, but convolutions are not, so size is hard to learn.</li>
+        <li>Class-specific heads and dataset-specific size heuristics are used to compensate.</li>
+        <li>Post-processing needs rotated NMS.</li>
+      </ul>
+    </div>
+    <div class="card good">
+      <h3>RQR3D targets</h3>
+      <p class="tagline">horizontal box + restricted offsets</p>
+      <ul>
+        <li>Box target is axis-aligned: easy for translation-invariant convolutions.</li>
+        <li>Offsets use <code>min()</code>, so targets stay symmetric around cardinal angles. The jump moves into a binary argmin.</li>
+        <li>One shared regression head for all classes, with no per-class heuristics.</li>
+        <li>Standard horizontal NMS.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="eq mono reveal" aria-label="RQR3D target equations">
+    <span class="y">box</span> &nbsp;(x<sub>min</sub>, y<sub>min</sub>, x<sub>max</sub>, y<sub>max</sub>) = bounds of the 4 bottom-face corners<br>
+    <span class="k">u</span> = min(x<sub>top</sub> − x<sub>min</sub>, x<sub>max</sub> − x<sub>top</sub>) &nbsp; <span class="k">argmin<sub>u</sub></span> ∈ {0, 1}<br>
+    <span class="k">v</span> = min(y<sub>right</sub> − y<sub>min</sub>, y<sub>max</sub> − y<sub>right</sub>) &nbsp; <span class="k">argmin<sub>v</sub></span> ∈ {0, 1}<br>
+    <span class="a">d</span> = (V<sub>1</sub>+V<sub>2</sub>)/2 − center = (d<sub>x</sub>, d<sub>y</sub>) &nbsp;→&nbsp; θ = atan2(d<sub>y</sub>, d<sub>x</sub>) &nbsp; <span class="o">plus z<sub>ctr</sub>, h</span>
+  </div>
+</section>
+
+<section id="explorer" class="wrap">
+  <div class="kick">Interactive</div>
+  <h2>RQR3D explorer</h2>
+  <p class="sub">Drag the box to rotate it, or use the sliders. Watch the targets change, check that the box decodes back exactly, and see why the <code>min()</code> matters in the three curves below.</p>
+
+  <div class="card reveal">
+    <div class="lab">
+      <div>
+        <div class="stage">
+          <canvas id="cv" tabindex="0" role="img" aria-label="Oriented box, enclosing horizontal box and RQR3D offsets. Drag to rotate; arrow keys also rotate."></canvas>
+          <div class="hint">drag to rotate · ← → keys · x right, y down</div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:var(--warm)"></i>oriented box</span>
+          <span><i style="background:var(--yel)"></i>enclosing box</span>
+          <span><i style="background:var(--pur)"></i>offsets u, v</span>
+          <span><i style="background:var(--grn)"></i>d = (d<sub>x</sub>, d<sub>y</sub>)</span>
+        </div>
+        <p class="case" id="caseTxt"></p>
+      </div>
+
+      <div>
+        <div class="ctl">
+          <label>Yaw θ <output id="oT">35.0°</output>
+            <input id="rT" type="range" min="0" max="359.9" step="0.1" value="35" aria-label="Yaw angle in degrees"></label>
+          <label>Length l <output id="oL">4.6 m</output>
+            <input id="rL" type="range" min="1" max="8" step="0.1" value="4.6" aria-label="Box length"></label>
+          <label>Width w <output id="oW">1.9 m</output>
+            <input id="rW" type="range" min="0.5" max="4" step="0.1" value="1.9" aria-label="Box width"></label>
+          <div>
+            <div class="row-btns" role="group" aria-label="Orientation presets">
+              <button class="chip" data-th="325">dx&gt;0, dy&lt;0</button>
+              <button class="chip" data-th="215">dx&lt;0, dy&lt;0</button>
+              <button class="chip" data-th="145">dx&lt;0, dy&gt;0</button>
+              <button class="chip" data-th="35">dx&gt;0, dy&gt;0</button>
+              <button class="chip" data-th="90.4">near 90° (edge case)</button>
+              <button class="chip" id="spin" aria-pressed="false">▶ Spin</button>
+            </div>
           </div>
-          <div class="is-size-6 publication-authors mt-2">
-            <span>Amazon Lab 126 · Togg Trutek</span><br>
-            <span><small><sup>†</sup>Equal contribution. <sup>*</sup>Work done prior to joining Amazon.</small></span>
+          <div class="tog">
+            <label><input type="checkbox" id="tC" checked> enclosing box</label>
+            <label><input type="checkbox" id="tO" checked> offsets u, v</label>
+            <label><input type="checkbox" id="tD" checked> direction d</label>
+            <label><input type="checkbox" id="tL" checked> labels</label>
           </div>
-          <p class="tagline">A restricted quadrilateral representation for BEV-based 3D object detection that replaces discontinuity-prone angle regression with horizontal-box and keypoint-style targets, paired with an efficient camera-radar fusion architecture.</p>
-          <p class="tagline">CVPR 2026</p>
-          <div class="publication-links mt-5">
-            <a href="https://www.google.com" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-rqr"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a>
-            <a href="https://arxiv.org/abs/2505.17732" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a>
-            <a href="/static/pdfs/RQR3D_CVPR_Poster_2.pptx" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-chalkboard"></i></span><span>Presentation</span></a>
-          </div>
+        </div>
+
+        <div class="kv" aria-live="polite">
+          <div><small>x<sub>min</sub>, y<sub>min</sub></small><b id="kMin">–</b></div>
+          <div><small>x<sub>max</sub>, y<sub>max</sub></small><b id="kMax">–</b></div>
+          <div><small>u</small><b id="kU">–</b></div>
+          <div><small>v</small><b id="kV">–</b></div>
+          <div><small>argmin<sub>u</sub>, argmin<sub>v</sub></small><b class="bin" id="kAm">–</b></div>
+          <div><small>d<sub>x</sub>, d<sub>y</sub></small><b id="kD">–</b></div>
+          <div class="wide"><small>Decoded back (w, l, θ) vs. ground truth</small><b class="ok" id="kDec">–</b></div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="section">
-      <div class="container is-max-desktop">
-        <div class="figure-card">
-          <img src="static/images/Schematic.png" alt="RQR3D model architecture schematic" loading="lazy">
-          <p class="caption has-text-centered">RQR3D combines multi-view image features, a lightweight radar backbone, temporal BEV feature warping, a BEV backbone, and task-specific detection and segmentation heads.</p>
+    <div class="charts">
+      <div class="chart">
+        <h4>Yaw θ <span class="bad-t">· jump at the wrap</span></h4>
+        <p>Angle-based target. Wraps from 360° to 0°; sin θ / cos θ avoid this but size stays hard.</p>
+        <svg id="ch1" viewBox="0 0 300 120" role="img" aria-label="Yaw angle versus rotation"></svg>
+      </div>
+      <div class="chart">
+        <h4>Naive offset x<sub>top</sub> − x<sub>min</sub> <span class="bad-t">· jumps</span></h4>
+        <p>Using one fixed offset flips between two corners at every cardinal angle.</p>
+        <svg id="ch2" viewBox="0 0 300 120" role="img" aria-label="Naive offset versus rotation"></svg>
+      </div>
+      <div class="chart">
+        <h4>RQR3D u = min(·) <span class="good-t">· continuous</span></h4>
+        <p>The min() keeps u smooth. The jump moves into the binary argmin<sub>u</sub> (dashed).</p>
+        <svg id="ch3" viewBox="0 0 300 120" role="img" aria-label="RQR3D offset u versus rotation"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="architecture" class="wrap">
+  <div class="kick">Architecture</div>
+  <h2>A lightweight camera-radar BEV pipeline</h2>
+  <p class="sub">Click a stage to see what happens there. Shapes follow the paper's Figure 2.</p>
+
+  <div class="card reveal">
+    <div class="flowtabs" role="tablist" aria-label="Pipeline stages" id="pipeTabs"></div>
+    <div class="detail" id="pipeDetail" role="tabpanel"></div>
+    <div class="gtitle" style="margin-top:22px">Detection head outputs per BEV pixel</div>
+    <div class="outs" id="outs" style="margin-top:8px"></div>
+  </div>
+  <div style="margin-top:16px" class="reveal">
+    <button class="figbtn" data-zoom="static/images/Schematic.png" aria-label="Open the full architecture figure">
+      <img src="static/images/Schematic.png" alt="RQR3D model architecture: a) overall model, b) radar backbone, c) 3D detection head" loading="lazy">
+      <span>Click to enlarge</span>
+    </button>
+    <p class="note">Figure 2 of the paper: a) overall model, b) simplified radar backbone, c) 3D object detection head with objectness.</p>
+  </div>
+
+  <div class="card reveal" style="margin-top:18px">
+    <div class="two" style="align-items:center">
+      <div>
+        <h3 style="margin:0 0 6px">Geometry of the targets</h3>
+        <p style="color:var(--mut);margin:0;font-size:.92rem">The four panels show the four orientation quadrants. For each, the shortest offsets <em>u</em> and <em>v</em> (purple) from the top and right corners to the enclosing box are regressed together with their argmin indices; <em>d</em> (green) disambiguates the 180° symmetry.</p>
+      </div>
+      <button class="figbtn" data-zoom="static/images/RQRCore.png" aria-label="Open the RQR3D parametrization figure">
+        <img src="static/images/RQRCore.png" alt="RQR3D restricted quadrilateral parametrization in four orientation quadrants" loading="lazy">
+        <span>Click to enlarge</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="wrap">
+  <div class="kick">Results</div>
+  <h2>nuScenes leaderboard explorer</h2>
+  <p class="sub">Numbers from the paper's Tables 1, 2 and 5. Switch benchmark and metric. Entries are sorted best-first; RQR3D is highlighted.</p>
+
+  <div class="card reveal">
+    <div class="toolbar">
+      <div><span class="lbl">Benchmark</span>
+        <div class="seg" role="tablist" id="segDs">
+          <button role="tab" data-v="val50" aria-selected="true">Val · R50</button>
+          <button role="tab" data-v="val101" aria-selected="false">Val · R101</button>
+          <button role="tab" data-v="test" aria-selected="false">Test</button>
+        </div></div>
+      <div><span class="lbl">Metric</span>
+        <div class="seg" role="tablist" id="segMt">
+          <button role="tab" data-v="0" aria-selected="true">NDS ↑</button>
+          <button role="tab" data-v="1" aria-selected="false">mAP ↑</button>
+          <button role="tab" data-v="2" aria-selected="false">mATE ↓</button>
+          <button role="tab" data-v="3" aria-selected="false">mAOE ↓</button>
+        </div></div>
+      <label class="tog"><span><input type="checkbox" id="noFuture"> hide future-frame (*) entries</span></label>
+    </div>
+    <p class="verdict" id="verdict"></p>
+    <div class="rrows" id="resRows"></div>
+    <p class="note" id="resNote"></p>
+  </div>
+
+  <div class="card reveal" style="margin-top:18px">
+    <div class="toolbar">
+      <div><span class="lbl">Speed &amp; memory</span>
+        <div class="seg" role="tablist" id="segSp">
+          <button role="tab" data-v="fps" aria-selected="true">FPS ↑</button>
+          <button role="tab" data-v="mem" aria-selected="false">Memory (GB) ↓</button>
+        </div></div>
+    </div>
+    <div class="rrows" id="spRows"></div>
+    <p class="note">RTX 3090-equivalent runtime (Table 5). Temporal frames used are in parentheses. Entries marked * are estimated equivalents. RQR3D: single-frame 704×256, R50, FP16 on an A5000 = 14.8 FPS and 2.6 GB, scaled ×1.28.</p>
+  </div>
+</section>
+
+<section id="ablations" class="wrap">
+  <div class="kick">Ablations</div>
+  <h2>What actually helps</h2>
+  <p class="sub">Same network, different heads or components, evaluated at 1408×512 with a RegNetY-8GF + BiFPN backbone.</p>
+
+  <div class="card reveal">
+    <h3 style="margin:0 0 4px">RQR3D vs. a CenterPoint-style angle head</h3>
+    <p style="color:var(--mut);font-size:.9rem;margin:0 0 14px">Rest of the network identical. Four settings: with or without the proposed radar backbone, single frame or temporal.</p>
+    <div class="toolbar">
+      <div class="seg" role="tablist" id="segCp">
+        <button role="tab" data-v="0" aria-selected="true">mAP ↑</button>
+        <button role="tab" data-v="1" aria-selected="false">mATE ↓</button>
+        <button role="tab" data-v="2" aria-selected="false">mAOE ↓</button>
+      </div>
+    </div>
+    <div class="rrows" id="cpRows"></div>
+    <p class="note">Table 6. The orientation error (mAOE) improves the most, consistent with removing the angle-based target.</p>
+  </div>
+
+  <div class="two" style="margin-top:18px">
+    <div class="card reveal">
+      <h3 style="margin:0 0 4px">Remove one component</h3>
+      <p style="color:var(--mut);font-size:.9rem;margin:0 0 14px">Objectness head, BEV/image augmentations, auxiliary segmentation.</p>
+      <div class="toolbar">
+        <div class="seg" role="tablist" id="segCo">
+          <button role="tab" data-v="0" aria-selected="true">mAP ↑</button>
+          <button role="tab" data-v="1" aria-selected="false">mATE ↓</button>
         </div>
       </div>
-    </section>
-
-    <section class="section soft-section">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3 section-title">Abstract</h2>
-            <div class="content has-text-justified">
-              <p>Accurate, fast, and reliable 3D perception is essential for autonomous driving. BEV-based 3D perception offers strong spatial understanding and planner-friendly outputs, yet existing methods typically rely on angle-based representations that can suffer from discontinuities and learning instability. RQR3D introduces <strong>Restricted Quadrilateral Representation</strong>, which regresses the smallest horizontal bounding box around an oriented box and the offsets between the corners of these boxes. This turns oriented 3D object detection into a keypoint regression problem while preserving rectangular cuboid geometry.</p>
-              <p>The method is integrated into an anchor-free, single-stage detector and paired with a simplified radar fusion backbone using standard 2D convolutions over BEV-mapped radar features. On nuScenes, RQR3D reaches strong camera-radar 3D object detection performance, including <strong>67.5 NDS</strong> and <strong>59.7 mAP</strong> on the test set with reduced translation and orientation errors.</p>
-            </div>
-          </div>
-        </div>
+      <div class="rrows" id="coRows"></div>
+      <p class="note">Table 7. The objectness head gives the largest single gain (+3.9 mAP).</p>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin:0 0 4px">Same head, other frameworks</h3>
+      <p style="color:var(--mut);font-size:.9rem;margin:0 0 6px">Single-frame, 704×256, R50. RQR3D is not tied to one detector.</p>
+      <div class="gtitle">DETR3D-style transformer (Table 4)</div>
+      <div class="mini-cards">
+        <div class="mc"><small>NDS</small><div class="vals"><span>FUTR3D<b>51.1</b></span><span class="me">RQR3D<b>51.1</b></span></div></div>
+        <div class="mc"><small>mAP</small><div class="vals"><span>FUTR3D<b>39.9</b></span><span class="me">RQR3D<b>42.0</b></span></div></div>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 section-title has-text-centered">Restricted Quadrilateral Representation</h2>
-        <div class="figure-card mt-4">
-          <img src="static/images/RQRCore.png" alt="RQR3D restricted quadrilateral parametrization" loading="lazy">
-          <p class="caption has-text-centered">RQR3D represents an oriented BEV box using the smallest enclosing horizontal box plus the shortest offsets from the topmost and rightmost oriented-box corners. Additional targets resolve the 180-degree ambiguity.</p>
-        </div>
-        <div class="columns mt-5">
-          <div class="column">
-            <div class="method-card">
-              <h3>1. Enclose the oriented box</h3>
-              <p>For the BEV bottom face, RQR3D first finds the smallest axis-aligned box defined by <em>x<sub>min</sub>, y<sub>min</sub>, x<sub>max</sub>, y<sub>max</sub></em>.</p>
-            </div>
-          </div>
-          <div class="column">
-            <div class="method-card">
-              <h3>2. Regress offsets</h3>
-              <p>It regresses <em>u</em> and <em>v</em>, the shortest offsets between the horizontal box and the topmost/rightmost corners, together with their binary argmin indices.</p>
-            </div>
-          </div>
-          <div class="column">
-            <div class="method-card">
-              <h3>3. Resolve orientation</h3>
-              <p>The auxiliary <em>d<sub>x</sub>, d<sub>y</sub></em> targets encode the direction from the center of the V<sub>1</sub>V<sub>2</sub> edge to the box center, recovering the full orientation.</p>
-            </div>
-          </div>
-        </div>
+      <div class="gtitle" style="margin-top:16px">Single frame vs. CRN / CRT-Fusion (Table 3)</div>
+      <div class="mini-cards">
+        <div class="mc"><small>NDS</small><div class="vals"><span>CRN<b>50.3</b></span><span>CRT<b>50.4</b></span><span class="me">RQR3D<b>53.9</b></span></div></div>
+        <div class="mc"><small>mAOE ↓</small><div class="vals"><span>CRN<b>.577</b></span><span>CRT<b>.598</b></span><span class="me">RQR3D<b>.453</b></span></div></div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="section soft-section">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 section-title has-text-centered">Method Highlights</h2>
-        <div class="columns is-multiline mt-4">
-          <div class="column is-half">
-            <div class="method-card">
-              <h3>Anchor-free 3D detection head</h3>
-              <p>The detector adapts FCOS to BEV-based 3D detection, predicting horizontal-box distances, RQR3D keypoint targets, centerness, objectness, class logits, height, depth, and velocity.</p>
-            </div>
-          </div>
-          <div class="column is-half">
-            <div class="method-card">
-              <h3>Objectness for class imbalance</h3>
-              <p>An auxiliary objectness head separates foreground and background pixels, allowing localization-related losses to be learned even when the exact class label is difficult.</p>
-            </div>
-          </div>
-          <div class="column is-half">
-            <div class="method-card">
-              <h3>Lightweight radar backbone</h3>
-              <p>Radar points are projected into a higher-dimensional feature space, mapped directly onto a BEV grid, and processed with dense 2D convolutions instead of sparse-convolution or voxel-grouping pipelines.</p>
-            </div>
-          </div>
-          <div class="column is-half">
-            <div class="method-card">
-              <h3>General detection representation</h3>
-              <p>The representation is compatible with multiple detector families, including the FCOS-style one-stage head and a DETR3D-style transformer configuration.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="qualitative" class="wrap">
+  <div class="kick">Qualitative</div>
+  <h2>Orientation stability</h2>
+  <p class="sub">Two consecutive frames from the supplementary material. The red arrow marks a car whose orientation the CenterPoint head estimates very differently from one frame to the next, while the RQR3D head stays stable.</p>
 
-    <section class="section">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 section-title has-text-centered">nuScenes Results</h2>
-        <div class="columns mt-4">
-          <div class="column">
-            <div class="metric-card has-text-centered"><div class="metric">67.5</div><div class="metric-label">NDS on nuScenes test<br>with InternImage-B</div></div>
-          </div>
-          <div class="column">
-            <div class="metric-card has-text-centered"><div class="metric">59.7</div><div class="metric-label">mAP on nuScenes test<br>with InternImage-B</div></div>
-          </div>
-          <div class="column">
-            <div class="metric-card has-text-centered"><div class="metric">0.356</div><div class="metric-label">mATE on nuScenes test<br>with InternImage-B</div></div>
-          </div>
-          <div class="column">
-            <div class="metric-card has-text-centered"><div class="metric">17.4</div><div class="metric-label">RTX 3090-equivalent FPS<br>with 7 temporal frames</div></div>
-          </div>
-        </div>
+  <div class="card reveal">
+    <div class="toolbar">
+      <div><span class="lbl">Head</span>
+        <div class="seg" role="tablist" id="segHead">
+          <button role="tab" data-v="both" aria-selected="true">Side by side</button>
+          <button role="tab" data-v="rqr" aria-selected="false">RQR3D</button>
+          <button role="tab" data-v="cp" aria-selected="false">CenterPoint</button>
+        </div></div>
+      <div><span class="lbl">Frame</span>
+        <div class="seg" role="tablist" id="segFrame">
+          <button role="tab" data-v="0" aria-selected="true">t</button>
+          <button role="tab" data-v="1" aria-selected="false">t + 1</button>
+          <button role="tab" data-v="flick" aria-selected="false">▶ Flicker</button>
+        </div></div>
+    </div>
+    <div class="shots both" id="shots"></div>
+    <p class="note">Figure 3 of the paper (supplementary, Sec. 8.2).</p>
+  </div>
+</section>
 
-        <div class="table-container mt-5">
-          <table class="table is-fullwidth is-bordered is-hoverable result-table">
-            <thead>
-              <tr><th>Setting</th><th>Method</th><th>NDS</th><th>mAP</th><th>mATE</th><th>mAOE</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Test, C+R, ConvNeXt-B</td><td>RQR3D</td><td>66.6</td><td>59.2</td><td>0.361</td><td>0.341</td></tr>
-              <tr><td>Test, C+R, InternImage-B</td><td>RQR3D</td><td><strong>67.5</strong></td><td><strong>59.7</strong></td><td><strong>0.356</strong></td><td><strong>0.298</strong></td></tr>
-              <tr><td>Single frame, 704×256, R50</td><td>RQR3D</td><td>53.9</td><td>44.0</td><td>0.497</td><td>0.453</td></tr>
-              <tr><td>Transformer variant, C+R</td><td>RQR3D</td><td>51.1</td><td>42.0</td><td>—</td><td>—</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+<section class="wrap">
+  <div class="kick">Under the hood</div>
+  <h2>Training and design details</h2>
+  <div class="facts reveal">
+    <div class="fact"><small>BEV extent</small><b>100 m × 100 m</b><span>50 m in every direction around the ego vehicle</span></div>
+    <div class="fact"><small>Depth</small><b>2–50 m · 48 bins</b><span>Lift-Splat with BEVDepth's depth module, no LiDAR supervision</span></div>
+    <div class="fact"><small>Image backbones</small><b>R50 · R101 · RegNetY-8GF · InternImage</b><span>ResNet / RegNet pretrained on nuImages</span></div>
+    <div class="fact"><small>Optimization</small><b>Adam · lr 7.5e-5</b><span>batch 8, 20 epochs, lr ÷10 at epochs 15 and 18</span></div>
+    <div class="fact"><small>Hardware</small><b>4 × NVIDIA A5000</b><span>2.6 GB at inference (single frame, FP16)</span></div>
+    <div class="fact"><small>Losses</small><b>Focal · GIoU · smooth L1</b><span>focal for classes, BCE for centerness, GIoU for the box, smooth L1 for keypoints</span></div>
+    <div class="fact"><small>BEV augmentation</small><b>Flip · rotate · zoom</b><span>flips p = 0.5, discrete rotations (45°–315°) p = 0.5, 25 m zoom p = 0.3</span></div>
+    <div class="fact"><small>Inference-time heads</small><b>Detection only</b><span>objectness, segmentation and 2D heads are removed at test time</span></div>
+  </div>
 
-    <section class="section soft-section" id="BibTeX">
-      <div class="container is-max-desktop content">
-        <div class="level">
-          <div class="level-left"><h2 class="title is-3 section-title">BibTeX</h2></div>
-          <div class="level-right"><button class="copy-bibtex-btn" onclick="copyBibTeX()"><i class="fas fa-copy"></i> <span id="copy-text">Copy</span></button></div>
-        </div>
-        <pre id="bibtex-code"><code>@article{kilinctarhan2025rqr3d,
+  <div class="card reveal" style="margin-top:18px">
+    <h3 style="margin:0 0 6px">Limitations and future work</h3>
+    <ul style="margin:0;padding-left:18px;color:#cfd5e1;font-size:.93rem">
+      <li>Wrong <code>argmin</code> estimates can misplace a corner or distort size, which slightly raises mASE. Better argmin estimation is the main open item.</li>
+      <li>Plain NMS on horizontal boxes can suppress neighbours in very dense scenes, slightly lowering mAP. Rotated NMS is a candidate fix.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="cite" class="wrap">
+  <div class="bibhead reveal">
+    <div><div class="kick">Cite</div><h2>BibTeX</h2></div>
+    <button class="btn small" id="copyBib" type="button">Copy</button>
+  </div>
+<pre id="bib" class="reveal"><code>@article{kilinctarhan2025rqr3d,
   title={RQR3D: Reparametrizing the regression targets for BEV-based 3D object detection},
   author={Kilinc, Ozsel and Tarhan, Cem},
   journal={arXiv preprint arXiv:2505.17732},
   year={2025},
   url={https://arxiv.org/abs/2505.17732}
 }</code></pre>
-      </div>
-    </section>
-  </main>
+</section>
+</main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-              Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
-  
-  <script>
-    function copyBibTeX() {
-      const code = document.getElementById('bibtex-code').innerText;
-      navigator.clipboard.writeText(code).then(() => {
-        const label = document.getElementById('copy-text');
-        label.textContent = 'Copied';
-        setTimeout(() => label.textContent = 'Copy', 1600);
-      });
+<footer>
+  <div class="wrap">
+    <p>
+      This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, which was adapted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+      This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+    </p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged figure"><img alt="" id="lbImg"></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D2R = Math.PI / 180;
+
+  /* ---------- RQR3D geometry (y axis points down, as in the paper) ---------- */
+  function rqr(theta, l, w) {
+    const h = [Math.cos(theta), Math.sin(theta)], n = [-Math.sin(theta), Math.cos(theta)];
+    const c = (a, b) => [a * l / 2 * h[0] + b * w / 2 * n[0], a * l / 2 * h[1] + b * w / 2 * n[1]];
+    const V = [c(1, 1), c(1, -1), c(-1, -1), c(-1, 1)];           // front-left, front-right, rear-right, rear-left
+    const xs = V.map(p => p[0]), ys = V.map(p => p[1]);
+    const xmin = Math.min(...xs), xmax = Math.max(...xs), ymin = Math.min(...ys), ymax = Math.max(...ys);
+    let it = 0, ir = 0;
+    for (let i = 1; i < 4; i++) { if (ys[i] < ys[it] - 1e-9) it = i; if (xs[i] > xs[ir] + 1e-9) ir = i; }
+    const du0 = xs[it] - xmin, du1 = xmax - xs[it], dv0 = ys[ir] - ymin, dv1 = ymax - ys[ir];
+    return {
+      V, xmin, xmax, ymin, ymax, it, ir,
+      u: Math.min(du0, du1), amu: du0 <= du1 ? 0 : 1,
+      v: Math.min(dv0, dv1), amv: dv0 <= dv1 ? 0 : 1,
+      dx: l / 2 * h[0], dy: l / 2 * h[1], naiveU: du0
+    };
+  }
+  function decode(r) {
+    const W = r.xmax - r.xmin, H = r.ymax - r.ymin;
+    const u = r.amu < 0.5 ? r.u : W - r.u, v = r.amv < 0.5 ? r.v : H - r.v;   // eq. 5-6
+    const e1 = [W - u, v], e2 = [-u, H - v];                                  // top→right, top→left edges
+    const A = Math.hypot(e1[0], e1[1]), B = Math.hypot(e2[0], e2[1]);
+    const th = Math.atan2(r.dy, r.dx), hx = Math.cos(th), hy = Math.sin(th);  // eq. 10
+    const along1 = Math.abs(e1[0] * hx + e1[1] * hy) / A, along2 = Math.abs(e2[0] * hx + e2[1] * hy) / B;
+    return along1 >= along2 ? { l: A, w: B, th } : { l: B, w: A, th };
+  }
+
+  /* ---------- canvas drawing ---------- */
+  function setupCanvas(cv) {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    const W = Math.max(2, Math.round(r.width * d)), H = Math.max(2, Math.round(r.height * d));
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    return d;
+  }
+  function draw(cv, S, o) {
+    const d = setupCanvas(cv), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const r = rqr(S.theta, S.l, S.w);
+    const ext = Math.max(3.6, Math.hypot(S.l, S.w) / 2 + (o.mini ? 1.0 : 1.7)), sc = Math.min(W, H) / (2 * ext);
+    const cx = W / 2, cy = H / 2, P = p => [cx + p[0] * sc, cy + p[1] * sc];
+    ctx.clearRect(0, 0, W, H);
+
+    if (!o.mini) {                                  // grid
+      ctx.lineWidth = 1 * d;
+      for (let k = -Math.ceil(ext); k <= Math.ceil(ext); k++) {
+        ctx.strokeStyle = k === 0 ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.045)';
+        ctx.beginPath(); ctx.moveTo(cx + k * sc, 0); ctx.lineTo(cx + k * sc, H); ctx.moveTo(0, cy + k * sc); ctx.lineTo(W, cy + k * sc); ctx.stroke();
+      }
     }
-  </script>
+    const poly = (pts, close = true) => { ctx.beginPath(); pts.forEach((p, i) => { const q = P(p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); if (close) ctx.closePath(); };
+    const line = (a, b, col, wd, dash) => { const p = P(a), q = P(b); ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = wd * d; ctx.lineCap = 'round'; if (dash) ctx.setLineDash(dash.map(x => x * d)); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); ctx.restore(); };
+    const dot = (p, col, rad) => { const q = P(p); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(q[0], q[1], rad * d, 0, 6.2832); ctx.fill(); };
+    const txt = (t, p, col, size, ox = 0, oy = 0, al = 'center') => {
+      const q = P(p); ctx.font = `600 ${size * d}px ui-monospace, Menlo, monospace`; ctx.textAlign = al; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3 * d; ctx.strokeStyle = 'rgba(8,10,15,.9)'; ctx.strokeText(t, q[0] + ox * d, q[1] + oy * d);
+      ctx.fillStyle = col; ctx.fillText(t, q[0] + ox * d, q[1] + oy * d);
+    };
+
+    const C = [[r.xmin, r.ymin], [r.xmax, r.ymin], [r.xmax, r.ymax], [r.xmin, r.ymax]];
+    if (o.box) { poly(C); ctx.fillStyle = 'rgba(245,197,66,.06)'; ctx.fill(); ctx.strokeStyle = '#f5c542'; ctx.lineWidth = 2 * d; ctx.stroke(); }
+
+    poly(r.V); ctx.fillStyle = 'rgba(255,138,80,.16)'; ctx.fill(); ctx.strokeStyle = '#ff8a50'; ctx.lineWidth = 2.4 * d; ctx.stroke();
+    line(r.V[0], r.V[1], '#ffc29c', 4.5);           // front edge
+
+    const h = [Math.cos(S.theta), Math.sin(S.theta)], n = [-h[1], h[0]];   // body hint: windshield + roof
+    const q = (a, b) => [a * S.l / 2 * h[0] + b * S.w / 2 * n[0], a * S.l / 2 * h[1] + b * S.w / 2 * n[1]];
+    poly([q(.55, .72), q(.55, -.72), q(.18, -.78), q(.18, .78)]); ctx.fillStyle = 'rgba(124,196,228,.22)'; ctx.fill();
+    poly([q(.1, .78), q(.1, -.78), q(-.55, -.78), q(-.55, .78)]); ctx.fillStyle = 'rgba(124,196,228,.1)'; ctx.fill();
+
+    if (o.off) {
+      const top = r.V[r.it], rt = r.V[r.ir];
+      line([r.amu ? r.xmax : r.xmin, r.ymin], [top[0], r.ymin], '#c58bff', 5);
+      line([r.xmax, r.amv ? r.ymax : r.ymin], [r.xmax, rt[1]], '#c58bff', 5);
+      if (o.labels) {
+        txt('u', [(top[0] + (r.amu ? r.xmax : r.xmin)) / 2, r.ymin], '#c58bff', 13, 0, 12);
+        txt('v', [r.xmax, (rt[1] + (r.amv ? r.ymax : r.ymin)) / 2], '#c58bff', 13, 11, 0);
+      }
+      dot(top, '#ff6b7a', 5.5); dot(rt, '#ff6b7a', 5.5);
+    }
+    if (o.dir) {
+      const f = [(r.V[0][0] + r.V[1][0]) / 2, (r.V[0][1] + r.V[1][1]) / 2];
+      line([0, 0], f, '#6fe3a0', 3.2);
+      const a = Math.atan2(f[1], f[0]), L = 0.28;
+      poly([f, [f[0] - L * Math.cos(a - .45), f[1] - L * Math.sin(a - .45)], [f[0] - L * Math.cos(a + .45), f[1] - L * Math.sin(a + .45)]]);
+      ctx.fillStyle = '#6fe3a0'; ctx.fill();
+      dot([0, 0], '#fff', 3);
+    }
+    if (o.box) { dot(C[0], '#f5c542', 5); dot(C[2], '#f5c542', 5); }
+    r.V.forEach((p, i) => { if (!o.off || (i !== r.it && i !== r.ir)) dot(p, '#ffffff', 3.5); });
+    if (o.labels) {
+      r.V.forEach((p, i) => { const m = Math.hypot(p[0], p[1]) || 1; const hit = o.off && (i === r.it || i === r.ir);
+        txt('V' + (i + 1) + (o.off && i === r.it ? ' top' : '') + (o.off && i === r.ir ? ' right' : ''), p, hit ? '#ff9aa4' : '#e8ebf2', 12, p[0] / m * 22 + (hit ? 6 : 0), p[1] / m * 15); });
+      if (o.box) { txt('xmin, ymin', C[0], '#f5c542', 11, -8, -4, 'right'); txt('xmax, ymax', C[2], '#f5c542', 11, 8, 4, 'left'); }
+      if (o.dir) { const f = [(r.V[0][0] + r.V[1][0]) / 2, (r.V[0][1] + r.V[1][1]) / 2]; txt('d', [f[0] / 2, f[1] / 2], '#6fe3a0', 13, -8 * Math.sign(f[1] || 1), -10); }
+    }
+    return r;
+  }
+
+  /* ---------- explorer ---------- */
+  const S = { theta: 35 * D2R, l: 4.6, w: 1.9 };
+  const cv = $('#cv'), opt = () => ({ box: $('#tC').checked, off: $('#tO').checked, dir: $('#tD').checked, labels: $('#tL').checked });
+  const fmt = (x, n = 2) => (Math.abs(x) < 0.005 ? 0 : x).toFixed(n);
+  const norm360 = d => ((d % 360) + 360) % 360;
+  let chartKey = '';
+
+  function buildCharts() {
+    const key = S.l + '|' + S.w; if (key === chartKey) return; chartKey = key;
+    const N = 720, xs = [], yaw = [], nu = [], uu = [], am = [];
+    for (let i = 0; i <= N; i++) { const a = i * 360 / N + 0.013; if (a > 360) break; const r = rqr(a * D2R, S.l, S.w); xs.push(a); yaw.push(a); nu.push(r.naiveU); uu.push(r.u); am.push(r.amu); }
+    const uMax = Math.max(...nu, 1e-6);
+    const M = { l: 28, r: 6, t: 8, b: 20, w: 300, h: 120 }, iw = M.w - M.l - M.r, ih = M.h - M.t - M.b;
+    const X = a => M.l + a / 360 * iw, Y = (v, hi) => M.t + (1 - v / hi) * ih;
+    const base = hi => {
+      let s = ''; for (const t of [0, 90, 180, 270, 360]) s += `<line class="ax" x1="${X(t)}" x2="${X(t)}" y1="${M.t}" y2="${M.t + ih}"/><text class="axl" x="${X(t)}" y="${M.h - 6}" text-anchor="middle">${t}°</text>`;
+      s += `<line class="ax" x1="${M.l}" x2="${M.l + iw}" y1="${M.t + ih}" y2="${M.t + ih}"/><text class="axl" x="${M.l - 4}" y="${M.t + 4}" text-anchor="end">${hi < 10 ? hi.toFixed(1) : Math.round(hi)}</text><text class="axl" x="${M.l - 4}" y="${M.t + ih}" text-anchor="end">0</text>`;
+      return s;
+    };
+    const path = (ys, hi, col, jumpCol) => {
+      let dpath = '', jumps = '', prev = null;
+      ys.forEach((v, i) => {
+        const x = X(xs[i]), y = Y(v, hi);
+        if (prev !== null && Math.abs(v - prev) > hi * 0.5) { jumps += `<line x1="${x}" x2="${x}" y1="${M.t}" y2="${M.t + ih}" stroke="${jumpCol}" stroke-width="1" stroke-dasharray="2 3" opacity=".7"/>`; dpath += `M${x.toFixed(1)},${y.toFixed(1)}`; }
+        else dpath += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+        prev = v;
+      });
+      return jumps + `<path d="${dpath}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    };
+    const mk = (id, body) => { $(id).innerHTML = body + `<line class="mk" y1="${M.t}" y2="${M.t + ih}" stroke="#fff" stroke-width="1" opacity=".55"/><circle class="md" r="3.4" fill="#fff"/>`; };
+    mk('#ch1', base(360) + path(yaw, 360, '#ff6b7a', '#ff6b7a'));
+    mk('#ch2', base(uMax) + path(nu, uMax, '#ff6b7a', '#ff6b7a'));
+    mk('#ch3', base(uMax) + `<path d="${am.map((v, i) => (i ? 'L' : 'M') + X(xs[i]).toFixed(1) + ',' + Y(v * uMax * 0.92, uMax).toFixed(1)).join('')}" fill="none" stroke="#c58bff" stroke-width="1.2" stroke-dasharray="3 3" opacity=".8"/>` + path(uu, uMax, '#6fe3a0', '#6fe3a0'));
+    charts = { M, X, Y, uMax };
+  }
+  let charts = null;
+  function moveMarkers(r) {
+    if (!charts) return; const a = norm360(S.theta / D2R), { X, Y, uMax } = charts;
+    const set = (id, v, hi) => { const sv = $(id); const m = $('.mk', sv), d = $('.md', sv); m.setAttribute('x1', X(a)); m.setAttribute('x2', X(a)); d.setAttribute('cx', X(a)); d.setAttribute('cy', Y(v, hi)); };
+    set('#ch1', a, 360); set('#ch2', r.naiveU, uMax); set('#ch3', r.u, uMax);
+  }
+
+  function updateExplorer() {
+    buildCharts();
+    const r = draw(cv, S, { ...opt() }), a = norm360(S.theta / D2R);
+    $('#oT').textContent = a.toFixed(1) + '°'; $('#oL').textContent = S.l.toFixed(1) + ' m'; $('#oW').textContent = S.w.toFixed(1) + ' m';
+    $('#rT').value = a; $('#rL').value = S.l; $('#rW').value = S.w;
+    $('#kMin').textContent = `${fmt(r.xmin)}, ${fmt(r.ymin)}`; $('#kMax').textContent = `${fmt(r.xmax)}, ${fmt(r.ymax)}`;
+    $('#kU').textContent = fmt(r.u); $('#kV').textContent = fmt(r.v);
+    $('#kAm').textContent = `${r.amu}, ${r.amv}`; $('#kD').textContent = `${fmt(r.dx)}, ${fmt(r.dy)}`;
+    const dc = decode(r), err = Math.max(Math.abs(dc.l - S.l), Math.abs(dc.w - S.w));
+    const dth = norm360(dc.th / D2R), aerr = Math.abs(((dth - a + 540) % 360) - 180);
+    $('#kDec').textContent = `w ${fmt(dc.w)}  l ${fmt(dc.l)}  θ ${dth.toFixed(1)}°   (err ${err < 1e-6 ? '0' : err.toExponential(1)} m, ${aerr < 1e-6 ? '0' : aerr.toFixed(2)}°)`;
+    const sx = r.dx >= 0 ? '+' : '−', sy = r.dy >= 0 ? '+' : '−';
+    $('#caseTxt').innerHTML = `<b>V<sub>top</sub> = V${r.it + 1}</b>, <b>V<sub>right</sub> = V${r.ir + 1}</b> · sign(d<sub>x</sub>, d<sub>y</sub>) = (${sx}, ${sy}) tells the four orientation cases apart; argmin<sub>u,v</sub> = (${r.amu}, ${r.amv}) says which side the shortest offset is on.`;
+    moveMarkers(r);
+  }
+  const setTheta = deg => { S.theta = deg * D2R; updateExplorer(); };
+
+  $('#rT').addEventListener('input', e => { stopSpin(); setTheta(+e.target.value); });
+  $('#rL').addEventListener('input', e => { S.l = +e.target.value; updateExplorer(); });
+  $('#rW').addEventListener('input', e => { S.w = +e.target.value; updateExplorer(); });
+  $$('[data-th]').forEach(b => b.addEventListener('click', () => { stopSpin(); setTheta(+b.dataset.th); }));
+  $$('.tog input', $('#explorer')).forEach(i => i.addEventListener('change', updateExplorer));
+
+  const pointerToTheta = e => { const r = cv.getBoundingClientRect(); setTheta(norm360(Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) / D2R)); };
+  let dragging = false;
+  cv.addEventListener('pointerdown', e => { stopSpin(); dragging = true; cv.setPointerCapture(e.pointerId); pointerToTheta(e); });
+  cv.addEventListener('pointermove', e => { if (dragging) pointerToTheta(e); });
+  cv.addEventListener('pointerup', () => { dragging = false; });
+  cv.addEventListener('keydown', e => {
+    const step = e.shiftKey ? 15 : 3;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { stopSpin(); setTheta(norm360(S.theta / D2R + step)); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { stopSpin(); setTheta(norm360(S.theta / D2R - step)); e.preventDefault(); }
+  });
+
+  let spinning = false, last = 0;
+  function spinFrame(t) { if (!spinning) return; const dt = Math.min(0.05, (t - last) / 1000); last = t; setTheta(norm360(S.theta / D2R + 28 * dt)); requestAnimationFrame(spinFrame); }
+  function stopSpin() { if (!spinning) return; spinning = false; const b = $('#spin'); b.setAttribute('aria-pressed', 'false'); b.textContent = '▶ Spin'; }
+  $('#spin').addEventListener('click', () => {
+    if (spinning) return stopSpin();
+    spinning = true; $('#spin').setAttribute('aria-pressed', 'true'); $('#spin').textContent = '❚❚ Pause'; last = performance.now(); requestAnimationFrame(spinFrame);
+  });
+
+  /* hero canvas: rotating box with encoding */
+  const hero = $('#heroCv'), HS = { theta: 20 * D2R, l: 4.6, w: 1.9 };
+  let heroOn = false, hLast = 0;
+  function heroFrame(t) {
+    if (heroOn) { const dt = Math.min(0.05, (t - hLast) / 1000); hLast = t; HS.theta += 0.35 * dt; }
+    draw(hero, HS, { box: true, off: true, dir: true, labels: false, mini: true });
+    if (heroOn) requestAnimationFrame(heroFrame);
+  }
+  new IntersectionObserver(es => es.forEach(e => {
+    const on = e.isIntersecting && !reduce; if (on && !heroOn) { heroOn = true; hLast = performance.now(); requestAnimationFrame(heroFrame); } if (!on) heroOn = false;
+  })).observe(hero);
+
+  let rz; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { updateExplorer(); if (!heroOn) draw(hero, HS, { box: true, off: true, dir: true, labels: false, mini: true }); }); });
+
+  /* ---------- pipeline ---------- */
+  const PIPE = [
+    { k: 'IMAGES', t: 'Multi-view image backbone', c: '#ff9a62',
+      p: 'Surround cameras are encoded at /8, /16 and /32 resolution.',
+      li: ['Backbones: ResNet50 / ResNet101, RegNetY-8GF with BiFPN, or InternImage', 'ResNet and RegNet pretrained on the nuImages subset', 'Input sizes 704×256 and 1408×512 in the paper'],
+      sh: [['input', 'S × views × 3 × H × W'], ['output', 'multi-scale image features']] },
+    { k: '2D → BEV', t: 'Lift-Splat projection', c: '#ffc07a',
+      p: 'Each pixel gets a depth distribution and is splatted into a BEV grid using the camera parameters.',
+      li: ['Depth module from BEVDepth, without LiDAR supervision', 'Depth range 2–50 m in 48 bins', 'IPM and MLP projections perform similarly in ablations (Table 8)'],
+      sh: [['BEV grid', 'N × N, 100 m × 100 m'], ['output', 'projected image features']] },
+    { k: 'RADAR', t: 'Simplified radar backbone', c: '#7cc4e4',
+      p: 'Radar points are lifted by two feed-forward layers, dropped straight onto a dense BEV grid and processed with ordinary 2D convolutions.',
+      li: ['No voxel grouping, no sparse convolutions', 'Overwrite strategy keeps the last point per BEV cell', 'Conv encoder-decoder with skip connections, then downsampled to N × N', 'Measured gain: +1.4 mAP and 2.3% lower mATE (Table 6)'],
+      sh: [['points', 'S × N_pc × 19'], ['after FF + BN + ReLU ×2', 'S × N_pc × 64'], ['PC → BEV', 'S × 2N × 2N × C_r'], ['radar features', 'S × N × N × C_r']] },
+    { k: 'TEMPORAL', t: 'Warp and concatenate', c: '#6fe3a0',
+      p: 'Image and radar features are concatenated, and features from previous frames are warped to the current frame with ego-motion.',
+      li: ['Ego-motion (Δx, Δy, Δyaw) warps past BEV features', 'Concatenated along the channel dimension', 'Previous frames do not send gradients to the image encoder', 'Temporal frames add +5.4 mAP and cut mATE a further 10.6% (Table 6)'],
+      sh: [['fused', 'S × N × N × (C_i + C_r)'], ['spatio-temporal', 'N × N × C']] },
+    { k: 'BEV', t: 'BEV backbone', c: '#9b8cff',
+      p: 'A ResNet-like backbone, with an added residual connection and dropout, shared by all task heads.',
+      li: ['Same features feed detection and segmentation', 'Detection uses a single shared head for all classes'],
+      sh: [['input', 'N × N × C'], ['output', 'shared BEV features']] },
+    { k: 'HEADS', t: 'Detection head + auxiliaries', c: '#c58bff',
+      p: 'An FCOS-style anchor-free head predicts the RQR3D targets, centerness, objectness and class scores at every BEV pixel.',
+      li: ['Objectness filters foreground pixels for the box, regression and centerness losses', 'Per-class normalized focal loss', 'Training only: Fiery-style segmentation head and an FCOS 2D head on image features', 'Inference keeps only the detection head, with horizontal NMS'],
+      sh: [['box', 'N × N × 4'], ['u, v · argmin · d', 'N × N × 2 each'], ['classes', 'N × N × 10']] }
+  ];
+  const OUTS = [['box', 'x_min, y_min, x_max, y_max', 'N×N×4', 'horizontal box'], ['ctr', 'centerness', 'N×N×1', 'distance to object center'], ['kp', 'u, v', 'N×N×2', 'shortest corner offsets'], ['bin', 'argmin_u, argmin_v', 'N×N×2', 'which side is closer'], ['dir', 'd_x, d_y', 'N×N×2', 'resolves 180° ambiguity'], ['z', 'z_ctr, h', 'N×N×2', 'height targets'], ['vel', 'v_x, v_y', 'N×N×2', 'velocity'], ['obj', 'objectness', 'N×N×1', 'foreground vs. background'], ['cls', 'classification', 'N×N×10', 'nuScenes classes']];
+  const tabs = $('#pipeTabs'), det = $('#pipeDetail');
+  tabs.innerHTML = PIPE.map((s, i) => `<button role="tab" id="pt${i}" aria-selected="${i === 0}" aria-controls="pipeDetail" style="--c:${s.c}"><small>${i + 1} · ${s.k}</small><b>${s.t}</b></button>`).join('');
+  function showPipe(i) {
+    const s = PIPE[i]; $$('button', tabs).forEach((b, j) => b.setAttribute('aria-selected', j === i));
+    det.setAttribute('aria-labelledby', 'pt' + i);
+    det.innerHTML = `<div><h3 style="color:${s.c}">${s.t}</h3><p style="margin:0;color:var(--mut)">${s.p}</p><ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="shapes">${s.sh.map(x => `<div class="shape"><span>${x[0]}</span><code>${x[1]}</code></div>`).join('')}</div>`;
+  }
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPipe($$('button', tabs).indexOf(b)); });
+  tabs.addEventListener('keydown', e => { const bs = $$('button', tabs), i = bs.indexOf(document.activeElement); if (i < 0) return; const j = e.key === 'ArrowRight' ? (i + 1) % bs.length : e.key === 'ArrowLeft' ? (i - 1 + bs.length) % bs.length : -1; if (j >= 0) { bs[j].focus(); showPipe(j); e.preventDefault(); } });
+  showPipe(0);
+  $('#outs').innerHTML = OUTS.map(o => `<div class="out"><code>${o[2]}</code><b>${o[1]}</b><em>${o[3]}</em></div>`).join('');
+
+  /* ---------- results ---------- */
+  // v = [NDS, mAP, mATE, mAOE]; null = not reported
+  const R = (n, m, b, v, f, o) => ({ n, m, b, v, f, o });
+  const RES = {
+    val50: { cap: 'nuScenes val · ResNet50 · 704×256', rows: [
+      R('PETRv2', 'C', 'R50', [45.6, 34.9, .700, .580]), R('BEVDepth †', 'C', 'R50', [47.5, 35.1, .629, .479]), R('BEVFormerv2', 'C', 'R50', [49.8, 38.8, .679, .417]),
+      R('RQR3D', 'C', 'R50', [51.4, 40.4, .586, .485], '', 1), R('BEVFormerv2 *', 'C', 'R50', [52.9, 42.3, .618, .413], 'f'),
+      R('CRN', 'C+R', 'R50', [56.0, 49.0, .487, .542]), R('RayDN', 'C', 'R50', [56.3, 46.9, .579, .433]), R('CRT-Fusion', 'C+R', 'R50', [57.2, 50.0, .499, .531]),
+      R('HyDRa', 'C+R', 'R50', [58.5, 49.4, .463, .478]), R('RaCFormer (12 fps)', 'C+R', 'R50', [58.8, 51.0, null, null]), R('RaCFormer', 'C+R', 'R50', [61.3, 54.1, .478, .428]),
+      R('RQR3D', 'C+R', 'R50', [59.2, 50.7, .437, .435], '', 1)],
+      note: 'RaCFormer reaches higher NDS at full cost; at its 12 fps setting RQR3D (59.2) is ahead, while RQR3D runs at 17.4 fps with 7 temporal frames.' },
+    val101: { cap: 'nuScenes val · ResNet101 · 1408×512', rows: [
+      R('BEVDepth †', 'C', 'R101', [53.5, 41.2, .565, .358]), R('PETRv2', 'C', 'R101', [52.4, 42.1, .681, .357]), R('SOLOFusion †', 'C', 'R101', [54.4, 47.2, .518, .604]),
+      R('CRN', 'C+R', 'R101', [59.2, 52.5, .460, .443]), R('RayDN', 'C', 'R101', [60.4, 51.8, .541, .315]), R('HyDRa', 'C+R', 'R101', [61.7, 53.6, .416, .407]),
+      R('CRT-Fusion', 'C+R', 'R101', [62.1, 55.4, .425, .433]), R('RICCARDO *', 'C+R', 'R101', [62.2, 54.4, .481, .325], 'f'), R('RaCFormer', 'C+R', 'R101', [63.0, 57.3, .476, .428]),
+      R('RQR3D', 'C+R', 'R101', [62.2, 54.7, .417, .381], '', 1)],
+      note: 'HyDRa has a marginally lower mATE here (0.416 vs 0.417). Models marked † use CBGS, * use future frames.' },
+    test: { cap: 'nuScenes test', rows: [
+      R('DETR3D', 'C', 'V2-99', [47.9, 41.2, .641, .394]), R('PETRv2', 'C', 'V2-99', [58.2, 49.0, .561, .361]), R('BEVDepth †', 'C', 'ConvNeXt-B', [60.9, 52.0, .445, .352]),
+      R('SOLOFusion †', 'C', 'ConvNeXt-B', [61.9, 54.0, .453, .376]), R('CRN ‡', 'C+R', 'ConvNeXt-B', [62.4, 57.5, .416, .456]), R('SparseBEV', 'C', 'V2-99', [63.6, 55.6, .485, .332]),
+      R('StreamPETR', 'C', 'V2-99', [63.6, 55.0, .493, .343]), R('RCBEVDet', 'C+R', 'V2-99', [63.9, 55.0, .390, .362]), R('HyDRa', 'C+R', 'V2-99', [64.2, 57.4, .398, .424]),
+      R('RayDN', 'C', 'V2-99', [64.5, 56.5, .461, .322]), R('CRT-Fusion', 'C+R', 'ConvNeXt-B', [64.9, 58.3, .365, .405]), R('RaCFormer', 'C+R', 'V2-99', [65.9, 59.2, .407, .345]),
+      R('RICCARDO *', 'C+R', 'V2-99', [69.5, 63.0, .363, .311], 'f'),
+      R('RQR3D', 'C+R', 'ConvNeXt-B', [66.6, 59.2, .361, .341], '', 1), R('RQR3D', 'C+R', 'InternImage-B', [67.5, 59.7, .356, .298], '', 1)],
+      note: '† CBGS, ‡ test-time augmentation, * future frames. RQR3D has the lowest mATE and mAOE; RICCARDO leads NDS and mAP but uses future frames.' }
+  };
+  const MET = ['NDS', 'mAP', 'mATE', 'mAOE'], LOW = [false, false, true, true], DEC = [1, 1, 3, 3];
+  const st = { ds: 'val50', mt: 0, hideF: false };
+  const grow = el => requestAnimationFrame(() => requestAnimationFrame(() => $$('.rt i', el).forEach(i => { i.style.width = i.dataset.w + '%'; })));
+
+  function barRows(el, rows, valOf, opts) {      // rows: {label, sub, cls, v}
+    const max = Math.max(...rows.map(valOf), 1e-9);
+    el.innerHTML = rows.map((r, i) => `<div class="rrow ${r.cls || ''}"><span class="rk">${opts.rank ? i + 1 : ''}</span><span class="rn">${r.label}<em>${r.sub || ''}</em></span><span class="rt"><i data-w="${(valOf(r) / max * 100).toFixed(1)}"></i></span><span class="rv">${opts.fmt(valOf(r))}</span></div>`).join('');
+    grow(el);
+  }
+  function renderRes() {
+    const ds = RES[st.ds], i = st.mt; let rows = ds.rows.filter(r => r.v[i] != null && !(st.hideF && r.f));
+    rows = rows.slice().sort((a, b) => LOW[i] ? a.v[i] - b.v[i] : b.v[i] - a.v[i]);
+    barRows($('#resRows'), rows.map(r => ({ label: r.n, sub: `${r.m} · ${r.b}`, cls: r.o ? 'ours' : (r.m === 'C+R' ? 'cr' : ''), v: r.v[i] })), r => r.v, { rank: true, fmt: v => v.toFixed(DEC[i]) });
+    const k = rows.findIndex(r => r.o);
+    $('#verdict').innerHTML = k >= 0 ? `<b>${ds.cap}</b> · best RQR3D entry ranks <b>#${k + 1}</b> of ${rows.length} on ${MET[i]}${LOW[i] ? ' (lower is better)' : ''}.` : `<b>${ds.cap}</b>`;
+    $('#resNote').textContent = ds.note + (rows.length < ds.rows.length ? ' Rows without a reported value for this metric are omitted.' : '');
+  }
+  function seg(id, cb) { const el = $(id); el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', el).forEach(x => x.setAttribute('aria-selected', x === b)); cb(b.dataset.v); }); }
+  seg('#segDs', v => { st.ds = v; renderRes(); }); seg('#segMt', v => { st.mt = +v; renderRes(); }); $('#noFuture').addEventListener('change', e => { st.hideF = e.target.checked; renderRes(); });
+
+  const SP = [['CRN (0t)', 18.0, 4.2], ['CRN (7t)', 3.7, 4.3], ['CRT-Fusion (0t)', 17.5, 3.6], ['CRT-Fusion (6t)', 14.9, 3.7], ['RICCARDO* (7t)', 9.3, null], ['RaCFormer (4t)', 12.0, null], ['RaCFormer* (7t)', 1.5, null], ['RQR3D* (0t)', 19.0, 2.6, 1], ['RQR3D* (7t)', 17.4, 2.7, 1]];
+  function renderSp(k) {
+    const mem = k === 'mem', rows = SP.filter(r => (mem ? r[2] : r[1]) != null).map(r => ({ label: r[0], sub: mem ? `${r[1]} FPS` : (r[2] != null ? `${r[2]} GB` : ''), cls: r[3] ? 'ours' : '', v: mem ? r[2] : r[1] }));
+    rows.sort((a, b) => mem ? a.v - b.v : b.v - a.v); barRows($('#spRows'), rows, r => r.v, { rank: true, fmt: v => v.toFixed(1) });
+  }
+  seg('#segSp', renderSp);
+
+  /* ablations */
+  const CP = [['no radar backbone · single frame', [47.2, .507, .561], [48.5, .489, .375]], ['radar backbone · single frame', [48.0, .496, .622], [49.9, .478, .344]], ['no radar backbone · temporal', [53.3, .451, .578], [53.8, .445, .400]], ['radar backbone · temporal', [53.4, .448, .562], [55.3, .432, .389]]];
+  const CPD = [1, 3, 3];
+  function renderCp(k) {
+    k = +k; const el = $('#cpRows'); const rows = [], dec = CPD[k];
+    CP.forEach(g => { rows.push({ head: g[0] }); rows.push({ label: 'CenterPoint head', cls: 'cp', v: g[1][k] }); rows.push({ label: 'RQR3D head', cls: 'ours', v: g[2][k] }); });
+    const max = Math.max(...rows.filter(r => r.v != null).map(r => r.v));
+    el.innerHTML = rows.map(r => r.head ? `<div class="gtitle" style="margin-top:10px">${r.head}</div>` : `<div class="rrow ${r.cls}"><span class="rk"></span><span class="rn">${r.label}</span><span class="rt"><i data-w="${(r.v / max * 100).toFixed(1)}"></i></span><span class="rv">${r.v.toFixed(dec)}</span></div>`).join(''); grow(el);
+  }
+  seg('#segCp', renderCp);
+  const CO = [['Full model', 48.5, .489, 1], ['− objectness head', 44.6, .521], ['− augmentations', 45.5, .485], ['− auxiliary segmentation', 47.2, .515]];
+  function renderCo(k) { k = +k; barRows($('#coRows'), CO.map(r => ({ label: r[0], cls: r[3] ? 'ours' : '', v: r[1 + k] })), r => r.v, { fmt: v => v.toFixed(k ? 3 : 1) }); }
+  seg('#segCo', renderCo);
+
+  /* qualitative viewer */
+  const sh = { head: 'both', frame: '0' }; let flick = null;
+  function renderShots(fr) {
+    const el = $('#shots'), f = fr != null ? fr : (sh.frame === 'flick' ? 0 : +sh.frame), y = f ? 100 : 0;
+    const one = (x, label, cls) => `<div class="shot" style="background-position:${x}% ${y}%" role="img" aria-label="${label}, frame ${f ? 't+1' : 't'}"><b class="${cls}">${label} · ${f ? 't + 1' : 't'}</b></div>`;
+    el.className = 'shots' + (sh.head === 'both' ? ' both' : '');
+    el.innerHTML = (sh.head !== 'cp' ? one(0, 'RQR3D', 'good') : '') + (sh.head !== 'rqr' ? one(100, 'CenterPoint', 'bad') : '');
+  }
+  function setFlick(on) { clearInterval(flick); flick = null; if (on && !reduce) { let f = 0; flick = setInterval(() => { f ^= 1; renderShots(f); }, 900); } }
+  seg('#segHead', v => { sh.head = v; renderShots(); });
+  seg('#segFrame', v => { sh.frame = v; setFlick(v === 'flick'); renderShots(); });
+
+  /* misc: count-up, reveal, nav highlight, lightbox, bibtex */
+  function countUp(el) {
+    const to = +el.dataset.count, dec = +el.dataset.dec; if (reduce) return; const t0 = performance.now();
+    (function step(t) { const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toFixed(dec); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); $$('[data-count]', e.target).forEach(countUp); io.unobserve(e.target); } }), { threshold: 0.12 });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  const secs = $$('section[id]'), links = $$('.bar a[href^="#"]');
+  const navIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => navIo.observe(s));
+
+  const lb = $('#lb'), lbImg = $('#lbImg');
+  $$('[data-zoom]').forEach(b => b.addEventListener('click', () => { lbImg.src = b.dataset.zoom; lb.classList.add('open'); }));
+  lb.addEventListener('click', () => lb.classList.remove('open')); addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  $('#copyBib').addEventListener('click', () => {
+    const b = $('#copyBib'); (navigator.clipboard ? navigator.clipboard.writeText($('#bib').innerText) : Promise.reject()).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Press Ctrl/Cmd+C'; });
+    setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+  });
+
+  /* init */
+  renderRes(); renderSp('fps'); renderCp(0); renderCo(0); renderShots();
+  updateExplorer(); draw(hero, HS, { box: true, off: true, dir: true, labels: false, mini: true });
+})();
+</script>
 </body>
 </html>
