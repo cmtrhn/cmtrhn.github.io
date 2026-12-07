@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Supervised · Unsupervised · Reinforcement Learning</title>
+<link rel="stylesheet" href="cheatsheet.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="../">← Home</a><a href="index.html">AD-101</a></nav>
+<div class="eyebrow">AI IN AV &amp; ROBOTICS 101</div>
+<h1>Supervised · Unsupervised · <em>Reinforcement</em></h1>
+<p class="sub">3 ways a model learns: <b>what feedback it gets → what it ends up knowing</b></p>
+
+<div class="grid g3">
+<div class="card">
+<div class="hd"><div class="num b-pur">1</div><h2>Supervised</h2></div>
+<p class="q"><b>It learns from answers</b> · “What is the right label?”<br>Every training example comes with the correct answer. The model learns to predict it.</p>
+<div class="flow col">
+<div class="box in">Labeled data<small>(x, y): image + “car”</small></div><span class="ar">↓</span>
+<div class="box b-pur">Model<small>predicts ŷ</small></div><span class="ar">↓</span>
+<div class="box in">Loss<small>how far is ŷ from y?</small></div><span class="ar">↓</span>
+<div class="box b-pur2">Update weights</div>
+</div>
+<p class="cap">↺ repeat until the loss is low, then predict on unseen data</p>
+<div class="row"><b class="t-pur">LEARNS BY</b>Minimizing error against human labels</div>
+<div class="row"><b class="t-pur">AV USE</b>Object detection, lane and depth heads, trajectory imitation</div>
+<div class="row"><b class="t-pur">CAN’T</b>Learn without labels, and labeling is costly</div>
+<div class="chips"><span>Classification</span><span>Regression</span><span>Loss function</span><span>Gradient descent</span><span>Train / test split</span><span>Cross-validation</span><span>Overfitting</span><span>Linear regression</span><span>Logistic regression</span><span>Decision trees</span><span>Precision / recall</span><span>Labeled data</span></div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-amb">2</div><h2>Unsupervised</h2></div>
+<p class="q"><b>It finds structure</b> · “What patterns are in here?”<br>No labels at all. The algorithm groups, compresses or flags odd data on its own.</p>
+<div class="flow col">
+<div class="box in">Unlabeled data<small>raw sensor logs</small></div><span class="ar">↓</span>
+<div class="box b-amb">Algorithm<small>no labels, finds structure</small></div><span class="ar">↓</span>
+<div class="flow sm keep" style="margin:0">
+<div class="box b-pur2">Clusters</div><div class="box b-pur2">Fewer dims</div><div class="box b-pur2">Anomalies</div>
+</div>
+</div>
+<div class="sc" role="img" aria-label="Three clusters of points and one outlier">
+<em style="left:22%;top:36%;width:34%;height:56%"></em>
+<em style="left:75%;top:36%;width:34%;height:56%"></em>
+<em style="left:50%;top:72%;width:34%;height:48%"></em>
+<i style="left:18%;top:30%;background:var(--pur2)"></i><i style="left:24%;top:38%;background:var(--pur2)"></i><i style="left:27%;top:28%;background:var(--pur2)"></i><i style="left:15%;top:40%;background:var(--pur2)"></i><i style="left:22%;top:44%;background:var(--pur2)"></i><i style="left:30%;top:36%;background:var(--pur2)"></i>
+<i style="left:72%;top:30%;background:var(--blue2)"></i><i style="left:80%;top:38%;background:var(--blue2)"></i><i style="left:77%;top:26%;background:var(--blue2)"></i><i style="left:68%;top:40%;background:var(--blue2)"></i><i style="left:82%;top:30%;background:var(--blue2)"></i><i style="left:74%;top:44%;background:var(--blue2)"></i>
+<i style="left:46%;top:68%;background:var(--teal2)"></i><i style="left:54%;top:76%;background:var(--teal2)"></i><i style="left:50%;top:66%;background:var(--teal2)"></i><i style="left:42%;top:74%;background:var(--teal2)"></i><i style="left:58%;top:70%;background:var(--teal2)"></i><i style="left:52%;top:82%;background:var(--teal2)"></i>
+<i style="left:92%;top:86%;background:var(--cor2)"></i><u style="right:12%;bottom:4%">anomaly</u>
+</div>
+<div class="row"><b class="t-amb">LEARNS BY</b>Finding structure in unlabeled data</div>
+<div class="row"><b class="t-amb">AV USE</b>Cluster driving scenarios, flag rare events</div>
+<div class="row"><b class="t-amb">CAN’T</b>Say what a group means; a human interprets it</div>
+<div class="chips"><span>Clustering</span><span>K-Means</span><span>DBSCAN</span><span>Hierarchical clustering</span><span>Gaussian mixtures</span><span>Dimensionality reduction</span><span>PCA</span><span>t-SNE / UMAP</span><span>Anomaly detection</span><span>Association rules</span><span>Autoencoders</span><span>Silhouette score</span></div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-grn">3</div><h2>Reinforcement</h2></div>
+<p class="q"><b>It learns by doing</b> · “Which action earns the most reward?”<br>An agent acts, sees the result, and gets a reward. Trial and error builds a policy.</p>
+<div class="flow col">
+<div class="box in">Goal + initial state</div><span class="ar">↓</span>
+<div class="box b-grn">Agent (π)<small>picks an action aₜ</small></div><span class="ar">↓</span>
+<div class="box in">Environment<small>responds to the action</small></div><span class="ar">↓</span>
+<div class="box b-teal">State + reward<small>fed back to the agent</small></div>
+</div>
+<p class="cap">↺ maximize total reward → optimal policy</p>
+<div class="row"><b class="t-grn">LEARNS BY</b>Trial and error, guided by reward</div>
+<div class="row"><b class="t-grn">AV USE</b>Closed-loop driving policies trained in simulation</div>
+<div class="row"><b class="t-grn">CAN’T</b>Work without a good reward and a safe place to explore</div>
+<div class="chips"><span>Markov decision process</span><span>Policy (π)</span><span>Value function</span><span>Q-learning</span><span>Deep Q-network</span><span>Policy gradient</span><span>PPO</span><span>Explore vs exploit</span><span>Discount factor (γ)</span><span>Reward shaping</span><span>Multi-armed bandit</span><span>RLHF</span></div>
+</div>
+</div>
+
+<div class="tw"><table>
+<tr><th></th><th>Data</th><th>Feedback</th><th>Goal</th><th>AV example</th></tr>
+<tr><td class="t-pur">Supervised</td><td>Labeled pairs (x, y)</td><td>Correct answer per example</td><td>Predict labels</td><td>3D box detection from camera / LiDAR</td></tr>
+<tr><td class="t-amb">Unsupervised</td><td>Unlabeled data</td><td>None</td><td>Discover structure</td><td>Cluster scenarios, find outliers in fleet logs</td></tr>
+<tr><td class="t-grn">Reinforcement</td><td>Interaction with an environment</td><td>Scalar reward</td><td>Maximize return</td><td>Driving policy refined in closed-loop sim</td></tr>
+</table></div>
+
+<div class="strip">
+<div class="line"><span class="pill b-amb">Unlabeled data</span>+ labels made from the data itself →<span class="pill b-pur">Self-supervised</span></div>
+<div>This is how <a href="index.html">foundation models</a> are pretrained: hide part of the data, predict it.</div>
+<div style="font-weight:600">Labels teach · Structure reveals · Rewards guide</div>
+</div>
+
+<nav class="next">
+<a href="index.html"><small>← PREVIOUS</small>Foundation · VLM · VLA · World model</a>
+<a href="encoder-vs-decoder.html"><small>NEXT →</small>Encoder vs Decoder</a>
+</nav>
+</div>
+</body>
+</html>

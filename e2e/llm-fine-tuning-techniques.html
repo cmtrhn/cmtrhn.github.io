@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15 LLM Fine-Tuning Techniques</title>
+<link rel="stylesheet" href="cheatsheet.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="../">← Home</a><a href="index.html">AD-101</a></nav>
+<div class="eyebrow">AI IN AV &amp; ROBOTICS 101</div>
+<h1>15 LLM <em>Fine-Tuning</em> Techniques</h1>
+<p class="sub">How to adapt a pretrained model: <b>what gets trained → what you get</b></p>
+<div class="legend"><span class="fz">❄ Frozen</span><span class="tr">🔥 Trainable</span></div>
+
+<div class="sec"><h3>Parameter-efficient (PEFT)</h3><span>Freeze the big model, train a tiny add-on</span></div>
+<div class="grid">
+
+<div class="card">
+<div class="hd"><div class="num b-pur">1</div><h2>LoRA</h2><span class="tag">PEFT</span></div>
+<p class="q"><b>A small low-rank update</b> · “Can I tune without touching W?”<br>Freezes W and learns a low-rank update B·A that merges back with zero added latency.</p>
+<div class="flow">
+<div class="box fz">W ❄<small>frozen</small></div><span class="ar">+</span>
+<div class="box tr">B · A 🔥<small>rank r ≪ d</small></div><span class="ar">→</span>
+<div class="box in">W′ = W + B·A</div>
+</div>
+<div class="row"><b class="t-pur">TRAINS</b>Two thin matrices per layer, a tiny share of all weights</div>
+<div class="row"><b class="t-pur">WHY</b>The default way to fine-tune on a budget</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-pur">2</div><h2>QLoRA</h2><span class="tag">PEFT</span></div>
+<p class="q"><b>LoRA on a 4-bit base</b> · “Can I fit it on one GPU?”<br>Quantizes the frozen base to 4-bit (NF4) and trains LoRA adapters on top.</p>
+<div class="flow">
+<div class="box fz">W 4-bit NF4 ❄</div><span class="ar">+</span>
+<div class="box tr">LoRA BF16 🔥</div><span class="ar">→</span>
+<div class="box in">output h</div>
+</div>
+<div class="row"><b class="t-pur">TRAINS</b>Only the LoRA adapters, in higher precision</div>
+<div class="row"><b class="t-pur">WHY</b>Tunes a 65B model on a single 48 GB GPU</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-pur">3</div><h2>Prefix Tuning</h2><span class="tag">PEFT</span></div>
+<p class="q"><b>Trainable prefixes</b> · “Can I steer every layer?”<br>Prepends trainable key/value vectors at every layer; the model stays frozen.</p>
+<div class="flow">
+<div class="box tr">Prefix P 🔥<small>every layer</small></div><span class="ar">→</span>
+<div class="box fz">Frozen layers ❄<small>L1 … Ln</small></div><span class="ar">→</span>
+<div class="box in">Output</div>
+</div>
+<div class="row"><b class="t-pur">TRAINS</b>The prefix vectors only</div>
+<div class="row"><b class="t-pur">WHY</b>One frozen model, one small prefix per task</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-pur">4</div><h2>Adapter Tuning</h2><span class="tag">PEFT</span></div>
+<p class="q"><b>Bottleneck modules</b> · “Can I insert new capacity?”<br>Inserts small down → up bottleneck modules inside each layer; only the adapters train.</p>
+<div class="flow sm">
+<div class="box fz">Attention ❄</div><span class="ar">→</span>
+<div class="box tr">Adapter 🔥</div><span class="ar">→</span>
+<div class="box fz">FFN ❄</div><span class="ar">→</span>
+<div class="box tr">Adapter 🔥</div>
+</div>
+<div class="row"><b class="t-pur">TRAINS</b>Down-project → nonlinearity → up-project blocks</div>
+<div class="row"><b class="t-pur">WHY</b>Modular: swap adapters per task</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-pur">5</div><h2>P-Tuning</h2><span class="tag">PEFT</span></div>
+<p class="q"><b>A prompt encoder</b> · “Can a network write the prompt?”<br>A small encoder generates trainable prompt embeddings; strong on language-understanding tasks.</p>
+<div class="flow">
+<div class="box tr">Prompt encoder 🔥</div><span class="ar">→</span>
+<div class="box b-pur2">Virtual tokens<small>P1 P2 P3</small></div><span class="ar">→</span>
+<div class="box fz">Frozen LLM ❄<small>+ real text</small></div>
+</div>
+<div class="row"><b class="t-pur">TRAINS</b>The encoder that outputs the virtual tokens</div>
+<div class="row"><b class="t-pur">WHY</b>More stable than free-form soft prompts on smaller models</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-pur">6</div><h2>BitFit</h2><span class="tag">PEFT</span></div>
+<p class="q"><b>Only the biases</b> · “How little can I train?”<br>Trains just the bias terms (under 0.1% of parameters); all weights stay frozen.</p>
+<div class="flow">
+<div class="box fz">W ❄<small>frozen</small></div><span class="ar">+</span>
+<div class="box tr">bias b 🔥<small>&lt; 0.1% of params</small></div><span class="ar">→</span>
+<div class="box in">y = Wx + b</div>
+</div>
+<div class="row"><b class="t-pur">TRAINS</b>Bias vectors only</div>
+<div class="row"><b class="t-pur">WHY</b>Smallest footprint; a useful baseline</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-pur">7</div><h2>Soft Prompts</h2><span class="tag">PEFT</span></div>
+<p class="q"><b>Learned input vectors</b> · “Can the prompt itself be trained?”<br>Learns prompt vectors at the input only; one frozen model serves many tasks.</p>
+<div class="flow">
+<div class="box tr">Soft prompt 🔥<small>+ input text</small></div><span class="ar">→</span>
+<div class="box fz">Frozen LLM ❄</div><span class="ar">→</span>
+<div class="box in">label</div>
+</div>
+<p class="cap">↺ gradients update only the soft prompt</p>
+<div class="row"><b class="t-pur">TRAINS</b>A short embedding table prepended to the input</div>
+<div class="row"><b class="t-pur">WHY</b>Cheap multi-task serving</div>
+</div>
+</div>
+
+<div class="sec"><h3>Supervised</h3><span>Teach the model to follow directions</span></div>
+<div class="grid">
+<div class="card">
+<div class="hd"><div class="num b-teal">8</div><h2>Instruction Tuning</h2><span class="tag">SFT</span></div>
+<p class="q"><b>Learn from examples</b> · “What does a good response look like?”<br>Supervised training on instruction–response pairs so the model follows directions.</p>
+<div class="flow">
+<div class="stack"><div class="box in">Summarize…</div><div class="box in">Translate…</div><div class="box in">Explain…</div></div><span class="ar">→</span>
+<div class="box b-ink">LLM</div><span class="ar">→</span>
+<div class="box ok">obeys ✓</div>
+</div>
+<div class="row"><b class="t-teal">TRAINS</b>All weights, or a PEFT adapter</div>
+<div class="row"><b class="t-teal">WHY</b>Turns a base model into an assistant</div>
+</div>
+</div>
+
+<div class="sec"><h3>Alignment</h3><span>Steer behavior with preferences or checkable rewards</span></div>
+<div class="grid">
+<div class="card">
+<div class="hd"><div class="num b-cor">9</div><h2>RLHF</h2><span class="tag">ALIGN</span></div>
+<p class="q"><b>Humans rank outputs</b> · “Which answer is better?”<br>Humans rank outputs, a reward model learns them, PPO updates the policy.</p>
+<div class="flow sm">
+<div class="box in">A · B</div><span class="ar">→</span>
+<div class="box in">👤 ranks</div><span class="ar">→</span>
+<div class="box b-pur2">Reward model</div><span class="ar">→</span>
+<div class="box b-cor">PPO</div>
+</div>
+<div class="row"><b class="t-cor">TRAINS</b>A reward model, then the policy against it</div>
+<div class="row"><b class="t-cor">COST</b>Human labels plus a heavy RL loop</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-cor">10</div><h2>RLAIF</h2><span class="tag">ALIGN</span></div>
+<p class="q"><b>An AI judge ranks</b> · “Can a model give the feedback?”<br>An AI labeler guided by rules replaces human preference labels at lower cost.</p>
+<div class="flow sm">
+<div class="box in">A · B</div><span class="ar">→</span>
+<div class="box in">🤖 judge + rules</div><span class="ar">→</span>
+<div class="box b-pur2">Reward</div><span class="ar">→</span>
+<div class="box b-cor">Policy update</div>
+</div>
+<div class="row"><b class="t-cor">TRAINS</b>Same loop as RLHF, labels from a model</div>
+<div class="row"><b class="t-cor">COST</b>Cheaper, but inherits the judge’s biases</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-cor">11</div><h2>DPO</h2><span class="tag">ALIGN</span></div>
+<p class="q"><b>Skip the reward model</b> · “Can I learn from pairs directly?”<br>Learns directly from chosen vs. rejected pairs; no reward model, no PPO.</p>
+<div class="flow">
+<div class="stack"><div class="box ok">Chosen ✓</div><div class="box no">Rejected ✗</div></div><span class="ar">→</span>
+<div class="stack"><div class="box tr">Policy 🔥</div><div class="box fz">Reference ❄</div></div><span class="ar">→</span>
+<div class="box b-pur">DPO loss</div>
+</div>
+<div class="row"><b class="t-cor">TRAINS</b>The policy, anchored to a frozen reference</div>
+<div class="row"><b class="t-cor">WHY</b>Simple, stable, a plain supervised-style loop</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-cor">12</div><h2>GRPO</h2><span class="tag">ALIGN</span></div>
+<p class="q"><b>Compare within a group</b> · “Better than my siblings?”<br>Scores a group of answers against each other; no value network. Used in DeepSeek-R1.</p>
+<div class="bars sm" role="img" aria-label="Four answers with rewards 0.9, 0.2, 0.7, 0.1">
+<div class="bar"><div class="t"><i style="height:90%;background:var(--teal2)"><b>0.9</b></i></div><span>o1</span></div>
+<div class="bar"><div class="t"><i style="height:20%;background:var(--cor2)"><b>0.2</b></i></div><span>o2</span></div>
+<div class="bar"><div class="t"><i style="height:70%;background:var(--teal2)"><b>0.7</b></i></div><span>o3</span></div>
+<div class="bar"><div class="t"><i style="height:10%;background:var(--cor2)"><b>0.1</b></i></div><span>o4</span></div>
+</div>
+<p class="cap">Group mean μ ≈ 0.48. Advantage = (r − μ) / σ: above-mean answers go up, the rest go down.</p>
+<div class="row"><b class="t-cor">TRAINS</b>The policy only; no critic network</div>
+<div class="row"><b class="t-cor">WHY</b>Lighter than PPO for reasoning RL</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-cor">13</div><h2>RLVR</h2><span class="tag">ALIGN</span></div>
+<p class="q"><b>A checker is the reward</b> · “Is the answer provably right?”<br>Rewards come from a checker (unit tests, math answers): 1 if correct, else 0.</p>
+<div class="flow">
+<div class="box b-ink">LLM answer</div><span class="ar">→</span>
+<div class="box in">Checker<small>tests · exact match</small></div><span class="ar">→</span>
+<div class="stack"><div class="box ok">1 ✓</div><div class="box no">0 ✗</div></div>
+</div>
+<div class="row"><b class="t-cor">TRAINS</b>The policy, with no learned reward model</div>
+<div class="row"><b class="t-cor">BEST FOR</b>Math, code, anything verifiable</div>
+</div>
+</div>
+
+<div class="sec"><h3>Training setup</h3><span>How the data and compute are arranged</span></div>
+<div class="grid">
+<div class="card">
+<div class="hd"><div class="num b-blue">14</div><h2>Multi-Task Tuning</h2><span class="tag">SETUP</span></div>
+<p class="q"><b>Many tasks, one model</b> · “Can skills transfer?”<br>Trains one model on many tasks at once so skills transfer across them.</p>
+<div class="flow">
+<div class="stack"><div class="box in">Summarize</div><div class="box in">Q&amp;A</div><div class="box in">Translate</div><div class="box in">Classify</div></div><span class="ar">⇄</span>
+<div class="box b-ink">One LLM<small>shared weights</small></div>
+</div>
+<div class="row"><b class="t-blue">TRAINS</b>Shared weights over a mixed dataset</div>
+<div class="row"><b class="t-blue">WATCH</b>Balance the task mix so none dominates</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-blue">15</div><h2>Federated Tuning</h2><span class="tag">SETUP</span></div>
+<p class="q"><b>Data stays put</b> · “Can I train without moving data?”<br>Clients train locally and share only weight updates; raw data never leaves.</p>
+<div class="flow">
+<div class="stack"><div class="box fz">🔒 Client A</div><div class="box fz">🔒 Client B</div><div class="box fz">🔒 Client C</div></div><span class="ar">⇄</span>
+<div class="box b-pur">Server<small>aggregates Δw</small></div>
+</div>
+<div class="row"><b class="t-blue">TRAINS</b>Local copies; the server averages updates</div>
+<div class="row"><b class="t-blue">WHY</b>Privacy and data-residency limits</div>
+</div>
+</div>
+
+<div class="strip">
+<div class="line"><span class="pill b-pur">LoRA / QLoRA</span>→<span class="pill b-teal">Instruction tuning</span>→<span class="pill b-cor">DPO / RLHF</span>→<span class="pill b-cor2">GRPO + RLVR</span></div>
+<div>A common path: adapt cheaply, teach the format, align to preferences, then reinforce verifiable skills.</div>
+<div style="font-weight:600">Frozen ❄ base · Trainable 🔥 add-ons · Reward decides the rest</div>
+</div>
+
+<nav class="next">
+<a href="encoder-vs-decoder.html"><small>← PREVIOUS</small>Encoder vs Decoder</a>
+<a href="ai-cost-optimization.html"><small>NEXT →</small>AI cost optimization</a>
+</nav>
+</div>
+</body>
+</html>

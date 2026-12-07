@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Engineering Cheat Sheet</title>
+<link rel="stylesheet" href="cheatsheet.css">
+<style>
+.jump span{background:var(--tint);border:1px solid var(--bd)}
+.jump a{text-decoration:none;color:var(--tx);font-weight:600}
+.jump a:hover{color:var(--pur2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="../">← Home</a><a href="index.html">AD-101</a></nav>
+<div class="eyebrow">AI IN AV &amp; ROBOTICS 101</div>
+<h1>AI Engineering <em>Cheat Sheet</em></h1>
+<p class="sub">38 core concepts, each with a visual: <b>from tokens to guardrails</b></p>
+<div class="legend jump">
+<span><a href="#s1">01 LLM basics</a></span><span><a href="#s2">02 Prompting</a></span><span><a href="#s3">03 RAG</a></span><span><a href="#s4">04 Agents</a></span><span><a href="#s5">05 Tools</a></span><span><a href="#s6">06 Fine-tuning</a></span><span><a href="#s7">07 Evaluation</a></span><span><a href="#s8">08 Deploy</a></span><span><a href="#s9">09 Security</a></span>
+</div>
+
+<div class="grid" style="align-items:start;margin-top:16px">
+
+<div class="card" id="s1">
+<div class="hd"><div class="num b-teal">01</div><h2>LLM Fundamentals</h2></div>
+<div class="mini"><div class="flow sm"><div class="toks" style="flex:1"><span class="tok">un</span><span class="tok">believ</span><span class="tok">able</span></div></div><h4>Tokenization</h4><p>1 token ≈ ¾ of a word</p></div>
+<div class="mini"><div class="flow sm keep"><div class="box in">king ≈ queen</div><span class="lbl">far from</span><div class="box in">apple ≈ mango</div></div><h4>Embeddings</h4><p>Meaning as a vector; similar meanings sit close together</p></div>
+<div class="mini"><div class="flow sm"><div class="toks" style="flex:1">
+<span class="tok" style="background:rgba(216,90,48,.12)">The</span><span class="tok" style="background:rgba(216,90,48,.75)">cat</span><span class="tok" style="background:rgba(216,90,48,.3)">sat</span><span class="tok" style="background:rgba(216,90,48,.15)">on</span><span class="tok" style="border-color:var(--cor2)">it</span></div></div><h4>Attention</h4><p>Each token weighs the others: here “it” attends most to “cat”</p></div>
+<div class="mini"><div class="flow sm keep"><div class="box b-teal">Attention</div><span class="ar">→</span><div class="box b-teal2">MLP</div><span class="ar">→</span><div class="box in">× N</div></div><h4>Transformer</h4><p>Attention + MLP, stacked N times</p></div>
+<div class="mini"><div class="flow sm"><div class="seg"><span style="width:55%;background:var(--blue)">input</span><span style="width:25%;background:var(--cor)">output</span><span style="width:20%;background:var(--bd);color:var(--tx2)">cut</span></div></div><h4>Context window</h4><p>Input + output share one limit; the rest is cut</p></div>
+<div class="mini"><div class="two" style="gap:8px">
+<div><div class="bars sm"><div class="bar"><div class="t"><i style="height:90%"></i></div><span>A</span></div><div class="bar"><div class="t"><i style="height:6%"></i></div><span>B</span></div><div class="bar"><div class="t"><i style="height:4%"></i></div><span>C</span></div><div class="bar"><div class="t"><i style="height:3%"></i></div><span>D</span></div></div><p class="cap">low temperature</p></div>
+<div><div class="bars sm"><div class="bar"><div class="t"><i style="height:40%"></i></div><span>A</span></div><div class="bar"><div class="t"><i style="height:32%"></i></div><span>B</span></div><div class="bar"><div class="t"><i style="height:22%"></i></div><span>C</span></div><div class="bar"><div class="t"><i style="height:14%"></i></div><span>D</span></div></div><p class="cap">high temperature</p></div>
+</div><h4>Sampling</h4><p>Low temperature is focused, high is varied</p></div>
+<div class="note">Stack: OpenAI · Anthropic · Gemini · Llama · Hugging Face Transformers</div>
+</div>
+
+<div class="card" id="s2">
+<div class="hd"><div class="num b-pur">02</div><h2>Prompt Engineering</h2></div>
+<div class="mini"><div class="flow sm"><div class="box b-pur">SYSTEM: you are a tax expert</div><span class="ar">→</span><div class="box in">How do I file?</div></div><h4>System prompt</h4><p>Set role and rules up front</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">Great app! → +<br>Too slow → −</div><span class="ar">→</span><div class="box in">Love it → ?</div></div><h4>Few-shot examples</h4><p>Show examples to copy</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">plan</div><span class="ar">→</span><div class="box in">work</div><span class="ar">→</span><div class="box in">check</div><span class="ar">→</span><div class="box ok">Answer</div></div><h4>Chain-of-thought</h4><p>Reason step by step first</p></div>
+<div class="mini"><div class="flow sm"><div class="box in" style="font-family:ui-monospace,monospace">{"name": "kira", "score": 8}</div><span class="ar">→</span><div class="box ok">valid ✓</div></div><h4>Structured output</h4><p>Force JSON via a schema</p></div>
+<div class="note">Tricks: XML tags · delimiters · prompt versioning</div>
+</div>
+
+<div class="card" id="s3">
+<div class="hd"><div class="num b-pink">03</div><h2>RAG</h2></div>
+<div class="mini"><div class="flow sm"><div class="box in">📄 Doc</div><span class="ar">→</span><div class="stack"><div class="box b-pink2">c1</div><div class="box b-pink2">c2</div><div class="box b-pink2">c3</div></div></div><h4>Chunking</h4><p>Split documents into passages</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">Query</div><span class="ar">→</span><div class="box b-pink">Vector index</div><span class="ar">→</span><div class="box ok">k nearest chunks ★</div></div><h4>Vector search</h4><p>Fetch the k nearest chunks by meaning</p></div>
+<div class="mini"><div class="flow sm"><div class="stack"><div class="box in">Keyword</div><div class="box in">Vector</div></div><span class="ar">→</span><div class="box b-pink">Rerank</div><span class="ar">→</span><div class="box ok">Top docs</div></div><h4>Hybrid + rerank</h4><p>Keyword plus vector, then reranked</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">📄 [1]  📄 [2]</div><span class="ar">→</span><div class="box ok">Answer + citations</div></div><h4>Grounding + citations</h4><p>Answer only from the sources</p></div>
+<div class="note">Stack: pgvector · Qdrant · Pinecone · LlamaIndex</div>
+</div>
+
+<div class="card" id="s4">
+<div class="hd"><div class="num b-cor">04</div><h2>AI Agents</h2></div>
+<div class="mini"><div class="flow sm keep"><div class="box in">Think</div><span class="ar">→</span><div class="box in">Act</div><span class="ar">→</span><div class="box in">Observe</div><span class="ar">↺</span></div><h4>Agent loop</h4><p>Think, act, observe, repeat</p></div>
+<div class="mini"><div class="flow sm"><div class="box b-ink">LLM</div><span class="ar">→</span><div class="stack"><div class="box in">search</div><div class="box in">code</div><div class="box in">DB</div><div class="box in">API</div></div></div><h4>Tools</h4><p>Search, code, databases, APIs</p></div>
+<div class="mini"><div class="flow sm"><div class="box b-blue">Short-term<small>context window</small></div><div class="box b-pur2">Long-term<small>vector DB</small></div></div><h4>Memory</h4><p>Short-term lives in context; long-term in a store</p></div>
+<div class="mini"><div class="flow sm"><div class="box b-cor">Orchestrator</div><span class="ar">→</span><div class="stack"><div class="box in">worker</div><div class="box in">worker</div><div class="box in">worker</div></div><span class="ar">→</span><div class="box ok">result</div></div><h4>Orchestrator-workers</h4><p>A lead splits the task, workers solve parts</p></div>
+<div class="note">Patterns: chaining · routing · parallelization · evaluator-optimizer</div>
+</div>
+
+<div class="card" id="s5">
+<div class="hd"><div class="num b-amb">05</div><h2>Tool Calling &amp; Protocols</h2></div>
+<div class="mini"><div class="flow sm"><div class="box b-ink">LLM</div><span class="ar">→</span><div class="box in" style="font-family:ui-monospace,monospace">get_weather<br>{city: "Pune"}</div><span class="ar">→</span><div class="box in">your code runs</div></div><h4>Function calling</h4><p>The model picks the tool; your code runs it</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">Agent</div><span class="ar">→</span><div class="box b-amb">MCP</div><span class="ar">→</span><div class="stack"><div class="box in">Files</div><div class="box in">DB</div><div class="box in">CRM</div></div></div><h4>MCP</h4><p>Agent ↔ tools and data (Anthropic)</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">Agent A</div><span class="ar">⇄</span><div class="box in">Agent B</div></div><h4>A2A</h4><p>Agent ↔ agent: tasks out, results back (Google)</p></div>
+<div class="mini"><div class="flow sm"><div class="box in" style="font-family:ui-monospace,monospace">search_orders(<br>email: str, limit: int)</div><span class="ar">→</span><div class="box ok">clear + typed</div></div><h4>Tool design</h4><p>Clear names, typed parameters</p></div>
+<div class="note">MCP and A2A are now Linux Foundation projects.</div>
+</div>
+
+<div class="card" id="s6">
+<div class="hd"><div class="num b-blue">06</div><h2>Fine-Tuning</h2></div>
+<div class="mini"><div class="bars sm" role="img" aria-label="Effort rises from prompting to RAG to fine-tuning"><div class="bar"><div class="t"><i style="height:25%;background:var(--teal2)"><b>low</b></i></div><span>Prompt</span></div><div class="bar"><div class="t"><i style="height:55%;background:var(--amb2)"><b>med</b></i></div><span>RAG</span></div><div class="bar"><div class="t"><i style="height:100%;background:var(--cor2)"><b>high</b></i></div><span>Fine-tune</span></div></div><h4>When to fine-tune</h4><p>Effort grows: try prompting, then RAG, then fine-tune</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">Q → A<br>Q → A<br>Q → A</div><span class="ar">→</span><div class="box b-ink">LLM</div></div><h4>SFT</h4><p>Train on ideal question → answer pairs</p></div>
+<div class="mini"><div class="flow sm keep"><div class="box fz">W ❄</div><span class="ar">+</span><div class="box tr">B·A 🔥</div><span class="ar">→</span><div class="box in">W′</div></div><h4>LoRA / QLoRA</h4><p>Train a tiny update; up to 10,000× fewer trainable parameters</p><a class="more" href="llm-fine-tuning-techniques.html">See all 15 techniques →</a></div>
+<div class="mini"><div class="flow sm"><div class="stack"><div class="box ok">Answer A ✓</div><div class="box no">Answer B ✗</div></div><span class="ar">→</span><div class="box b-ink">LLM</div></div><h4>Preference tuning</h4><p>Learn chosen vs rejected</p></div>
+<div class="note">Stack: Hugging Face PEFT · TRL · Unsloth</div>
+</div>
+
+<div class="card" id="s7">
+<div class="hd"><div class="num b-grn">07</div><h2>Evaluation</h2></div>
+<div class="mini"><div class="flow sm"><div class="box in">input</div><span class="ar">+</span><div class="box in">expected answer</div></div><h4>Golden dataset</h4><p>Real inputs with known good answers</p></div>
+<div class="mini"><div class="flow sm"><div class="stack"><div class="box ok">valid JSON ✓</div><div class="box ok">has citation ✓</div><div class="box no">≤ 200 words ✗</div></div></div><h4>Code checks</h4><p>Format, regex, exact match</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">📄 output</div><span class="ar">→</span><div class="box b-grn">⚖ judge</div><span class="ar">→</span><div class="box in">4 / 5<small>rubric</small></div></div><h4>LLM-as-judge</h4><p>Rubric scoring by a model</p></div>
+<div class="mini"><div class="meter"><span>faithfulness</span><div class="tk"><i style="width:78%;background:var(--teal2)"></i></div><em>78%</em></div><div class="meter"><span>relevancy</span><div class="tk"><i style="width:64%;background:var(--amb2)"></i></div><em>64%</em></div><div class="meter"><span>ctx precision</span><div class="tk"><i style="width:52%;background:var(--cor2)"></i></div><em>52%</em></div><div class="meter"><span>ctx recall</span><div class="tk"><i style="width:68%;background:var(--blue2)"></i></div><em>68%</em></div><h4>RAG metrics</h4><p>Ragas: four core scores (example values shown)</p></div>
+<div class="note">Stack: Ragas · DeepEval · promptfoo · LangSmith</div>
+</div>
+
+<div class="card" id="s8">
+<div class="hd"><div class="num b-teal2">08</div><h2>Deploy &amp; LLMOps</h2></div>
+<div class="mini"><div class="flow sm"><div class="box in">request</div><span class="ar">→</span><div class="box b-teal">TTFT<small>first token</small></div><span class="ar">→</span><div class="box b-teal">tokens / sec<small>stream</small></div></div><h4>Latency</h4><p>Time to first token, then tokens per second</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">Query</div><span class="ar">→</span><div class="box b-teal2">cache?</div><span class="ar">→</span><div class="stack"><div class="box ok">instant</div><div class="box b-ink">LLM</div></div></div><h4>Caching</h4><p>Reuse repeated prompts</p><a class="more" href="ai-cost-optimization.html">Cost optimization →</a></div>
+<div class="mini"><div class="flow sm"><div class="box in">Query</div><span class="ar">→</span><div class="box b-teal2">easy?</div><span class="ar">→</span><div class="stack"><div class="box in">small</div><div class="box in">large</div></div></div><h4>Model routing</h4><p>Easy tasks go to small models</p></div>
+<div class="mini"><div class="meter"><span>16-bit</span><div class="tk"><i style="width:100%;background:var(--blue2)"></i></div><em>100%</em></div><div class="meter"><span>4-bit</span><div class="tk"><i style="width:25%;background:var(--teal2)"></i></div><em>25%</em></div><h4>Quantize + serve</h4><p>Fewer bits, less GPU memory (weights only)</p></div>
+<div class="note">Stack: vLLM · SGLang · Ollama · Langfuse tracing</div>
+</div>
+
+<div class="card" id="s9">
+<div class="hd"><div class="num b-cor2">09</div><h2>Security &amp; Guardrails</h2></div>
+<div class="mini"><div class="flow sm"><div class="box no">“ignore all rules…”</div><span class="ar">→</span><div class="box b-ink">LLM</div><span class="ar">→</span><div class="box no">⚠ breach</div></div><h4>Prompt injection</h4><p>#1 OWASP LLM risk</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">agent</div><span class="ar">→</span><div class="stack"><div class="box ok">read_orders ✓</div><div class="box no">delete_db 🔒</div></div></div><h4>Least privilege</h4><p>Only the access it needs</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">output</div><span class="ar">→</span><div class="box b-cor2">check</div><span class="ar">→</span><div class="stack"><div class="box ok">pass</div><div class="box no">block</div></div></div><h4>Output validation</h4><p>Check before it acts</p></div>
+<div class="mini"><div class="flow sm"><div class="box in">agent</div><span class="ar">→</span><div class="box b-cor2">👤 OK?</div><span class="ar">→</span><div class="box ok">send_email</div></div><h4>Human approval</h4><p>A person approves risky actions</p></div>
+<div class="note">Also: data leaks · excessive agency · runaway cost</div>
+</div>
+
+</div>
+
+<nav class="next">
+<a href="ai-cost-optimization.html"><small>← PREVIOUS</small>AI cost optimization</a>
+<a href="index.html"><small>BACK TO →</small>AD-101 start</a>
+</nav>
+</div>
+</body>
+</html>

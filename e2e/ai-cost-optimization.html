@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Cost Optimization</title>
+<link rel="stylesheet" href="cheatsheet.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="../">← Home</a><a href="index.html">AD-101</a></nav>
+<div class="eyebrow">AI IN AV &amp; ROBOTICS 101</div>
+<h1>AI <em>Cost</em> Optimization</h1>
+<p class="sub">6 techniques to cut the price of a useful answer: <b>fewer dollars, same quality</b></p>
+
+<div class="card">
+<div class="eyebrow" style="color:var(--pur2)">START HERE</div>
+<h2 style="margin:2px 0 8px">What are we optimizing?</h2>
+<div class="flow">
+<div class="box in">Tokens in + out<small>API price</small></div><span class="ar">+</span>
+<div class="box in">GPU time<small>self-hosted</small></div><span class="ar">+</span>
+<div class="box in">Number of calls</div><span class="ar">→</span>
+<div class="box b-pur">Cost per useful answer</div>
+</div>
+<div class="two">
+<div><div class="k t-pur">THREE LEVERS</div>Which model answers · how many tokens it reads · how often you call a model at all.</div>
+<div><div class="k t-pur">THE RULE</div>Measure quality first, then cut cost only where quality holds.</div>
+</div>
+</div>
+
+<div class="sec"><h3>Lever 1 · Which model answers</h3><span>Use the smallest model that is good enough</span></div>
+<div class="grid">
+<div class="card">
+<div class="hd"><div class="num b-pur">1</div><h2>Model routing</h2></div>
+<p class="q"><b>Right-size every query</b><br>Sends each query to the cheapest model that can answer it well.</p>
+<div class="flow">
+<div class="box in">Query</div><span class="ar">→</span>
+<div class="box b-pur">Router</div><span class="ar">→</span>
+<div class="stack"><div class="box in">Small LLM $<small>easy</small></div><div class="box in">Mid LLM $$<small>medium</small></div><div class="box in">Frontier $$$<small>hard</small></div></div>
+</div>
+<div class="meter"><span>Cost cut</span><div class="tk"><i style="width:85%;background:var(--teal2)"></i></div><em>85%+</em></div>
+<div class="meter"><span>Quality kept</span><div class="tk"><i style="width:95%"></i></div><em>95%</em></div>
+<p class="note">RouteLLM, MT-Bench: about 95% of GPT-4 quality at over 85% lower cost.</p>
+<div class="eg"><b>Routers</b> OpenRouter Auto · Not Diamond · Martian · RouteLLM</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-amb">2</div><h2>Distillation</h2></div>
+<p class="q"><b>Teach a small model</b><br>Trains a small model to copy a large one on your task.</p>
+<div class="flow sm">
+<div class="box in">Task prompts</div><span class="ar">→</span>
+<div class="box b-amb">Teacher<small>large</small></div><span class="ar">→</span>
+<div class="box in">Training data</div><span class="ar">→</span>
+<div class="box tr">Student<small>small</small></div>
+</div>
+<div class="meter"><span>Size</span><div class="tk"><i style="width:37.5%;background:var(--blue2)"></i></div><em>60%</em></div>
+<div class="meter"><span>Speed</span><div class="tk"><i style="width:100%;background:var(--teal2)"></i></div><em>160%</em></div>
+<div class="meter"><span>Accuracy</span><div class="tk"><i style="width:60.6%"></i></div><em>97%</em></div>
+<p class="note">DistilBERT vs BERT (= 100%). Bars share one scale up to 160%. Sanh et al., 2019.</p>
+</div>
+</div>
+
+<div class="sec"><h3>Lever 2 · How many tokens it reads</h3><span>Don’t pay twice for the same prefix; cap runaway spend</span></div>
+<div class="grid">
+<div class="card">
+<div class="hd"><div class="num b-teal">3</div><h2>Prompt caching</h2></div>
+<p class="q"><b>Reuse the prefix</b><br>Reuses a repeated prompt prefix instead of paying full price for it.</p>
+<div class="flow">
+<div class="stack"><div class="box in">Tools</div><div class="box in">System prompt</div><div class="box in">Docs / context</div></div><span class="ar">→</span>
+<div class="box b-teal">Prompt cache<small>write once, then hit</small></div><span class="ar">→</span>
+<div class="box b-ink">LLM</div>
+</div>
+<div class="bars sm" role="img" aria-label="Input token price: base 1x, cache write 1.25x, cache read 0.1x">
+<div class="bar"><div class="t"><i style="height:80%;background:var(--blue2)"><b>1×</b></i></div><span>Base</span></div>
+<div class="bar"><div class="t"><i style="height:100%;background:var(--cor2)"><b>1.25×</b></i></div><span>Write</span></div>
+<div class="bar"><div class="t"><i style="height:8%;background:var(--teal2)"><b>0.1×</b></i></div><span>Read</span></div>
+</div>
+<p class="note">Input-token price with Anthropic caching: a read costs 90% less. Other providers cache automatically at a smaller discount.</p>
+<div class="eg"><b>Built into</b> Anthropic · OpenAI · Gemini</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-grn">4</div><h2>Token budgets</h2></div>
+<p class="q"><b>Spend limits</b><br>Puts limits on each user, team or feature, with alerts before overrun.</p>
+<div class="flow">
+<div class="stack"><div class="box in">Team A</div><div class="box in">Team B</div><div class="box in">Chatbot</div></div><span class="ar">→</span>
+<div class="box b-grn">AI gateway<small>max_tokens cap</small></div><span class="ar">→</span>
+<div class="box b-ink">LLM</div>
+</div>
+<div class="meter"><span>Team A</span><div class="tk"><i style="width:32%"></i></div><em>32%</em></div>
+<div class="meter"><span>Team B 🔔</span><div class="tk"><i style="width:88%;background:var(--cor2)"></i></div><em>88%</em></div>
+<div class="meter"><span>Chatbot</span><div class="tk"><i style="width:55%"></i></div><em>55%</em></div>
+<p class="note">Illustrative budget usage; the alert fires before the cap is hit.</p>
+<div class="eg"><b>Tools</b> LiteLLM · Helicone · Langfuse</div>
+</div>
+</div>
+
+<div class="sec"><h3>Lever 3 · How often you call</h3><span>The cheapest call is the one you skip, or delay</span></div>
+<div class="grid">
+<div class="card">
+<div class="hd"><div class="num b-pink">5</div><h2>Semantic caching</h2></div>
+<p class="q"><b>Same meaning, same answer</b><br>Returns a stored answer when a new question means the same as an old one.</p>
+<div class="flow">
+<div class="stack"><div class="box in">“Reset my password?”</div><div class="box in">“Forgot my password?”</div></div><span class="ar">→</span>
+<div class="box b-pink">Vector cache<small>same meaning?</small></div><span class="ar">→</span>
+<div class="stack"><div class="box ok">Hit: $0</div><div class="box b-ink">Miss → LLM</div></div>
+</div>
+<div class="row"><b class="t-pink">IDEA</b>Similar questions sit close together as embeddings</div>
+<div class="row"><b class="t-pink">RISK</b>A loose similarity threshold returns wrong answers</div>
+<div class="eg"><b>Tools</b> GPTCache · RedisVL · LangChain cache</div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-blue">6</div><h2>Batch APIs</h2></div>
+<p class="q"><b>Trade speed for price</b><br>Send many requests together, get results within 24 h at half price.</p>
+<div class="flow">
+<div class="box in">📄 requests<small>.jsonl</small></div><span class="ar">→</span>
+<div class="box b-blue">⏱ async<small>≤ 24 h</small></div><span class="ar">→</span>
+<div class="box in">📄 results<small>.jsonl</small></div>
+</div>
+<div class="bars sm" role="img" aria-label="Real-time 100 percent, batch 50 percent of the price">
+<div class="bar"><div class="t"><i style="height:100%;background:var(--blue2)"><b>100%</b></i></div><span>Real-time</span></div>
+<div class="bar"><div class="t"><i style="height:50%;background:var(--teal2)"><b>50%</b></i></div><span>Batch</span></div>
+</div>
+<p class="note">Same tokens, half the bill. Best for evals, labeling and offline jobs.</p>
+<div class="eg"><b>Offered by</b> OpenAI Batch · Anthropic Message Batches · Azure Global Batch</div>
+</div>
+</div>
+
+<div class="strip">
+<div class="line"><span class="pill b-pur">Route</span>+<span class="pill b-teal">Cache</span>+<span class="pill b-blue">Batch</span>+<span class="pill b-grn">Budget</span></div>
+<div style="font-weight:600">Measure quality first · then cut cost where it holds</div>
+</div>
+
+<nav class="next">
+<a href="llm-fine-tuning-techniques.html"><small>← PREVIOUS</small>15 LLM fine-tuning techniques</a>
+<a href="ai-engineering-cheat-sheet.html"><small>NEXT →</small>AI engineering cheat sheet</a>
+</nav>
+</div>
+</body>
+</html>

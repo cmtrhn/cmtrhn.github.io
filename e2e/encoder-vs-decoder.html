@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Encoder · Decoder · Encoder-Decoder</title>
+<link rel="stylesheet" href="cheatsheet.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="../">← Home</a><a href="index.html">AD-101</a></nav>
+<div class="eyebrow">AI IN AV &amp; ROBOTICS 101</div>
+<h1>Encoder · Decoder · <em>Encoder-Decoder</em></h1>
+<p class="sub">3 Transformer families: <b>what each one reads → what it produces</b></p>
+
+<div class="grid g3">
+<div class="card">
+<div class="hd"><div class="num b-pur">1</div><h2>Encoder-only</h2></div>
+<p class="q"><b>It understands</b> · “What does this mean?”<br>Reads the whole input at once and turns it into context-aware vectors.</p>
+<div class="flow col">
+<div class="box in">📄 Input text</div><span class="ar">↓</span>
+<div class="box in">Embeddings</div><span class="ar">↓</span>
+<div class="box b-pur">N × Encoder</div><span class="ar">↓</span>
+<div class="box in">Context vectors</div><span class="ar">↓</span>
+<div class="box in">[CLS] vector → task head</div><span class="ar">↓</span>
+<div class="box b-ink">Classify · NER · Embed</div>
+</div>
+<div class="attn" style="grid-template-columns:40px repeat(4,32px)" role="img" aria-label="Every token attends to every token">
+<span class="h"></span><span class="h">The</span><span class="h">cat</span><span class="h">sat</span><span class="h">down</span>
+<span class="r">The</span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+<span class="r">cat</span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+<span class="r">sat</span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+<span class="r">down</span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+</div>
+<p class="cap">Bidirectional: every token sees all the others</p>
+<div class="row"><b class="t-pur">LEARNS BY</b>Masked LM: fill in hidden words</div>
+<div class="row"><b class="t-pur">BEST AT</b>Classification, NER, embeddings, search</div>
+<div class="row"><b class="t-pur">CAN’T</b>Generate long text</div>
+<div class="eg"><b>e.g.</b> BERT, RoBERTa, DeBERTa</div>
+<div class="chips"><span>Bidirectional attention</span><span>Masked LM (MLM)</span><span>[CLS] token</span><span>Contextual embeddings</span><span>Text classification</span><span>Sentence embeddings</span></div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-teal">2</div><h2>Decoder-only</h2></div>
+<p class="q"><b>It writes</b> · “What comes next?”<br>Predicts one token at a time, using only what came before.</p>
+<div class="flow col">
+<div class="box in">💬 Prompt</div><span class="ar">↓</span>
+<div class="box in">Embeddings</div><span class="ar">↓</span>
+<div class="box b-teal">N × Decoder</div><span class="ar">↓</span>
+<div class="box in">Next-token probabilities</div><span class="ar">↓</span>
+<div class="box in">Sample next token</div><span class="ar">↓</span>
+<div class="box b-ink">Stop at &lt;EOS&gt; → response</div>
+</div>
+<p class="cap">↺ append the new token and repeat</p>
+<div class="attn" style="grid-template-columns:40px repeat(4,32px)" role="img" aria-label="Each token attends only to earlier tokens">
+<span class="h"></span><span class="h">The</span><span class="h">cat</span><span class="h">sat</span><span class="h">down</span>
+<span class="r">The</span><span class="on"></span><span class="off"></span><span class="off"></span><span class="off"></span>
+<span class="r">cat</span><span class="on"></span><span class="on"></span><span class="off"></span><span class="off"></span>
+<span class="r">sat</span><span class="on"></span><span class="on"></span><span class="on"></span><span class="off"></span>
+<span class="r">down</span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+</div>
+<p class="cap">Causal mask: each token sees only the past</p>
+<div class="row"><b class="t-teal">LEARNS BY</b>Next-token prediction</div>
+<div class="row"><b class="t-teal">BEST AT</b>Chat, code, reasoning, agents</div>
+<div class="row"><b class="t-teal">CAN’T</b>See future tokens; generation is sequential</div>
+<div class="eg"><b>e.g.</b> GPT, Llama, Mistral</div>
+<div class="chips"><span>Causal masking</span><span>Autoregressive generation</span><span>KV cache</span><span>Temperature / top-p</span><span>In-context learning</span><span>Instruction tuning</span></div>
+</div>
+
+<div class="card">
+<div class="hd"><div class="num b-cor">3</div><h2>Encoder-Decoder</h2></div>
+<p class="q"><b>It transforms</b> · “How do I turn this into that?”<br>An encoder reads the source; a decoder writes the target while looking back at it.</p>
+<div class="flow col">
+<div class="box in">📄 Source text</div><span class="ar">↓</span>
+<div class="box b-cor">Encoder</div><span class="ar">↓</span>
+<div class="box in">Encoded states</div><span class="ar">↓ <small>cross-attention</small></span>
+<div class="box b-cor2">Decoder</div><span class="ar">↓</span>
+<div class="box in">Writes token by token</div><span class="ar">↓</span>
+<div class="box b-ink">Translate · Summarize · QA</div>
+</div>
+<div class="attn" style="grid-template-columns:40px repeat(3,40px)" role="img" aria-label="Each target token attends to every source token">
+<span class="h"></span><span class="h">The</span><span class="h">cat</span><span class="h">sleeps</span>
+<span class="r">Le</span><span class="on"></span><span class="on"></span><span class="on"></span>
+<span class="r">chat</span><span class="on"></span><span class="on"></span><span class="on"></span>
+<span class="r">dort</span><span class="on"></span><span class="on"></span><span class="on"></span>
+</div>
+<p class="cap">Cross-attention: each target token reads the whole source</p>
+<div class="row"><b class="t-cor">LEARNS BY</b>Denoising, e.g. span corruption</div>
+<div class="row"><b class="t-cor">BEST AT</b>Translation, summarization, speech-to-text</div>
+<div class="row"><b class="t-cor">CAN’T</b>Match decoder-only models for open chat today</div>
+<div class="eg"><b>e.g.</b> T5, BART, Flan-T5, Whisper</div>
+<div class="chips"><span>Cross-attention</span><span>Seq2Seq</span><span>Span corruption</span><span>Teacher forcing</span><span>Beam search</span><span>Question answering</span></div>
+</div>
+</div>
+
+<div class="tw"><table>
+<tr><th></th><th>Attention</th><th>Pretraining</th><th>Output</th><th>Typical tasks</th></tr>
+<tr><td class="t-pur">Encoder-only</td><td>Bidirectional</td><td>Masked LM</td><td>Vectors / labels</td><td>Classification, NER, semantic search</td></tr>
+<tr><td class="t-teal">Decoder-only</td><td>Causal (past only)</td><td>Next-token prediction</td><td>Generated text</td><td>Chat, code, agents, VLM / VLA language head</td></tr>
+<tr><td class="t-cor">Encoder-Decoder</td><td>Bidirectional encoder + causal decoder + cross-attention</td><td>Denoising / text-to-text</td><td>Text from text</td><td>Translation, summarization, speech recognition</td></tr>
+</table></div>
+
+<div class="strip">
+<div class="line"><span class="pill b-pur">Encoder</span>reads →<span class="pill b-teal">Decoder</span>writes →<span class="pill b-cor">Both</span>read, then write</div>
+<div style="font-weight:600">Most chat LLMs today are decoder-only</div>
+</div>
+
+<nav class="next">
+<a href="supervised-unsupervised-rl.html"><small>← PREVIOUS</small>Supervised · Unsupervised · RL</a>
+<a href="llm-fine-tuning-techniques.html"><small>NEXT →</small>15 LLM fine-tuning techniques</a>
+</nav>
+</div>
+</body>
+</html>
