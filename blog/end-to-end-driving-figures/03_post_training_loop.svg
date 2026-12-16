@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="370" viewBox="0 0 1000 370" role="img" aria-labelledby="title desc"><title id="title">03 / Post-training and failure mining</title><desc id="desc">Iterative offline learning, scenario replay and safety-gated validation workflow.</desc>
+<rect width="1000" height="370" rx="16" fill="#0C1422"/>
+<text x="25" y="35" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#F0F5FD" text-anchor="start">03 / Post-training and failure mining</text>
+<rect x="25" y="65" width="300" height="105" rx="10" fill="#162337" stroke="#75A9FF" stroke-width="1.6"/>
+<text x="37" y="90" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#75A9FF" text-anchor="start">Collect</text>
+<text x="37" y="112" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Sync logs + expert paths</text>
+<text x="37" y="131" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Consent and provenance</text>
+<rect x="350" y="65" width="300" height="105" rx="10" fill="#162337" stroke="#46D8C4" stroke-width="1.6"/>
+<text x="362" y="90" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#46D8C4" text-anchor="start">Curate</text>
+<text x="362" y="112" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Mine hard cases</text>
+<text x="362" y="131" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Split by route / time</text>
+<rect x="675" y="65" width="300" height="105" rx="10" fill="#162337" stroke="#B8A0FF" stroke-width="1.6"/>
+<text x="687" y="90" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#B8A0FF" text-anchor="start">Train</text>
+<text x="687" y="112" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Imitation first</text>
+<text x="687" y="131" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">RL / distillation optional</text>
+<rect x="675" y="225" width="300" height="105" rx="10" fill="#162337" stroke="#F4C56B" stroke-width="1.6"/>
+<text x="687" y="250" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#F4C56B" text-anchor="start">Evaluate</text>
+<text x="687" y="272" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Replay + reactive sim</text>
+<text x="687" y="291" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Target-hardware profiling</text>
+<rect x="350" y="225" width="300" height="105" rx="10" fill="#162337" stroke="#F58D9D" stroke-width="1.6"/>
+<text x="362" y="250" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#F58D9D" text-anchor="start">Release gate</text>
+<text x="362" y="272" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Regression and fault tests</text>
+<text x="362" y="291" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Approve / reject checkpoint</text>
+<rect x="25" y="225" width="300" height="105" rx="10" fill="#162337" stroke="#75A9FF" stroke-width="1.6"/>
+<text x="37" y="250" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#75A9FF" text-anchor="start">Shadow</text>
+<text x="37" y="272" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">No actuation authority</text>
+<text x="37" y="291" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Log disagreements</text>
+<path d="M325 117 L350 117" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="350,117 342.10175694298664,121.31482984743782 342.10175694298664,112.68517015256218" fill="#B8C9DE"/>
+<path d="M650 117 L675 117" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="675,117 667.1017569429866,121.31482984743782 667.1017569429866,112.68517015256218" fill="#B8C9DE"/>
+<path d="M825 170 L825 225" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="825,225 820.6851701525621,217.10175694298664 829.3148298474379,217.10175694298664" fill="#B8C9DE"/>
+<path d="M675 277 L650 277" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="650,277 657.8982430570134,272.6851701525622 657.8982430570134,281.3148298474378" fill="#B8C9DE"/>
+<path d="M350 277 L325 277" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="325,277 332.89824305701336,272.6851701525622 332.89824305701336,281.3148298474378" fill="#B8C9DE"/>
+<path d="M175 225 L175 170" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="175,170 179.31482984743784,177.89824305701336 170.68517015256216,177.89824305701336" fill="#B8C9DE"/>
+</svg>

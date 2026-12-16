@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="375" viewBox="0 0 1000 375" role="img" aria-labelledby="title desc"><title id="title">02 / Safety-gated deployment stack</title><desc id="desc">Recommended functional architecture. Safety monitor is independent of the learned planner.</desc>
+<rect width="1000" height="375" rx="16" fill="#0C1422"/>
+<text x="25" y="35" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#F0F5FD" text-anchor="start">02 / Safety-gated deployment stack</text>
+<rect x="25" y="70" width="225" height="95" rx="10" fill="#162337" stroke="#75A9FF" stroke-width="1.6"/>
+<text x="37" y="95" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#75A9FF" text-anchor="start">Sensor ingest</text>
+<text x="37" y="117" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Sync + health</text>
+<text x="37" y="136" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Calibration</text>
+<rect x="265" y="70" width="225" height="95" rx="10" fill="#162337" stroke="#B8A0FF" stroke-width="1.6"/>
+<text x="277" y="95" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#B8A0FF" text-anchor="start">Learned policy</text>
+<text x="277" y="117" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Route + history</text>
+<text x="277" y="136" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Trajectory modes</text>
+<rect x="505" y="70" width="225" height="95" rx="10" fill="#162337" stroke="#F4C56B" stroke-width="1.6"/>
+<text x="517" y="95" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#F4C56B" text-anchor="start">Arbitration</text>
+<text x="517" y="117" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Feasibility check</text>
+<text x="517" y="136" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Reject stale output</text>
+<rect x="745" y="70" width="225" height="95" rx="10" fill="#162337" stroke="#46D8C4" stroke-width="1.6"/>
+<text x="757" y="95" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#46D8C4" text-anchor="start">Control</text>
+<text x="757" y="117" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Track accepted path</text>
+<text x="757" y="136" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Actuator limits</text>
+<path d="M250 117 L265 117" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="265,117 257.10175694298664,121.31482984743782 257.10175694298664,112.68517015256218" fill="#B8C9DE"/>
+<path d="M490 117 L505 117" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="505,117 497.10175694298664,121.31482984743782 497.10175694298664,112.68517015256218" fill="#B8C9DE"/>
+<path d="M730 117 L745 117" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="745,117 737.1017569429866,121.31482984743782 737.1017569429866,112.68517015256218" fill="#B8C9DE"/>
+<rect x="25" y="225" width="290" height="105" rx="10" fill="#162337" stroke="#F58D9D" stroke-width="1.6"/>
+<text x="37" y="250" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#F58D9D" text-anchor="start">Independent monitor</text>
+<text x="37" y="272" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Separate sensing / checks</text>
+<text x="37" y="291" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">ODD and fault detection</text>
+<text x="37" y="310" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Watchdog + disagreement</text>
+<rect x="355" y="225" width="290" height="105" rx="10" fill="#162337" stroke="#F4C56B" stroke-width="1.6"/>
+<text x="367" y="250" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#F4C56B" text-anchor="start">Fallback manager</text>
+<text x="367" y="272" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Minimum-risk policy</text>
+<text x="367" y="291" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Controlled stop if appropriate</text>
+<text x="367" y="310" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Driver / operator alert</text>
+<rect x="685" y="225" width="290" height="105" rx="10" fill="#162337" stroke="#75A9FF" stroke-width="1.6"/>
+<text x="697" y="250" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#75A9FF" text-anchor="start">Observability</text>
+<text x="697" y="272" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Timestamped logs</text>
+<text x="697" y="291" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Interventions / near misses</text>
+<text x="697" y="310" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Versioned configuration</text>
+<path d="M315 275 L355 275" stroke="#F58D9D" stroke-width="2" fill="none"/><polygon points="355,275 347.10175694298664,279.3148298474378 347.10175694298664,270.6851701525622" fill="#F58D9D"/>
+<path d="M500 225 L615 165" stroke="#F58D9D" stroke-width="2" fill="none"/><polygon points="615,165 609.9934310064183,172.4789215073101 606.0016437822227,164.82799599426855" fill="#F58D9D"/>
+<path d="M850 165 L850 225" stroke="#75A9FF" stroke-width="2" fill="none"/><polygon points="850,225 845.6851701525621,217.10175694298664 854.3148298474379,217.10175694298664" fill="#75A9FF"/>
+<path d="M130 165 L130 225" stroke="#75A9FF" stroke-width="2" fill="none"/><polygon points="130,225 125.68517015256216,217.10175694298664 134.31482984743784,217.10175694298664" fill="#75A9FF"/>
+</svg>
