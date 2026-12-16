@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-labelledby="title desc"><title id="title">05 / Evidence ladder: what each test actually proves</title><desc id="desc">An ordered validation framework, not a measured ranking. Each level adds evidence but does not prove safety.</desc>
+<rect width="1000" height="410" rx="16" fill="#0C1422"/>
+<text x="25" y="35" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#F0F5FD" text-anchor="start">05 / Evidence ladder: what each test actually proves</text>
+<rect x="28" y="60" width="940" height="43" rx="7" fill="#162337" stroke="#75A9FF"/>
+<text x="40" y="86" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#75A9FF" text-anchor="start">L0  Offline fit</text>
+<text x="358" y="86" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#F0F5FD" text-anchor="start">nuScenes / logged trajectory error</text>
+<rect x="54" y="111" width="914" height="43" rx="7" fill="#162337" stroke="#75A9FF"/>
+<text x="66" y="137" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#75A9FF" text-anchor="start">L1  Replay</text>
+<text x="384" y="137" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#F0F5FD" text-anchor="start">NAVSIM v1; nonreactive scenarios</text>
+<rect x="80" y="162" width="888" height="43" rx="7" fill="#162337" stroke="#B8A0FF"/>
+<text x="92" y="188" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#B8A0FF" text-anchor="start">L2  Pseudo-loop</text>
+<text x="410" y="188" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#F0F5FD" text-anchor="start">NAVSIM v2; paired or staged replay</text>
+<rect x="106" y="213" width="862" height="43" rx="7" fill="#162337" stroke="#46D8C4"/>
+<text x="118" y="239" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#46D8C4" text-anchor="start">L3  Reactive simulation</text>
+<text x="436" y="239" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#F0F5FD" text-anchor="start">CARLA / Bench2Drive / AlpaSim</text>
+<rect x="132" y="264" width="836" height="43" rx="7" fill="#162337" stroke="#F4C56B"/>
+<text x="144" y="290" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#F4C56B" text-anchor="start">L4  Controlled real vehicle</text>
+<text x="462" y="290" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#F0F5FD" text-anchor="start">Shadow, track, supervised ODD trials</text>
+<rect x="158" y="315" width="810" height="43" rx="7" fill="#162337" stroke="#F58D9D"/>
+<text x="170" y="341" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#F58D9D" text-anchor="start">L5  Operational evidence</text>
+<text x="488" y="341" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#F0F5FD" text-anchor="start">Bounded ODD, monitored operation</text>
+<text x="28" y="390" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#B8C9DE" text-anchor="start">A higher rung is not a safety certificate; each test is bounded by scenario coverage and assumptions.</text>
+</svg>

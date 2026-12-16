@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="445" viewBox="0 0 1000 445" role="img" aria-labelledby="title desc"><title id="title">04 / Release and reproducibility matrix</title><desc id="desc">Green means a release is documented; amber means partial or external; slate means not verified. Does not imply commercial rights.</desc>
+<rect width="1000" height="445" rx="16" fill="#0C1422"/>
+<text x="25" y="35" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#F0F5FD" text-anchor="start">04 / Release and reproducibility matrix</text>
+<text x="348" y="64" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#B8C9DE" text-anchor="middle">Code</text>
+<text x="458" y="64" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#B8C9DE" text-anchor="middle">Weights</text>
+<text x="568" y="64" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#B8C9DE" text-anchor="middle">Data</text>
+<text x="678" y="64" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#B8C9DE" text-anchor="middle">Training</text>
+<text x="788" y="64" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#B8C9DE" text-anchor="middle">Eval</text>
+<text x="898" y="64" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#B8C9DE" text-anchor="middle">Edge runtime</text>
+<text x="28" y="98" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#F0F5FD" text-anchor="start">TransFuser</text>
+<rect x="310" y="78" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="348" y="94" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="420" y="78" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="458" y="94" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="530" y="78" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="568" y="94" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="640" y="78" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="678" y="94" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="750" y="78" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="788" y="94" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="860" y="78" width="76" height="22" rx="5" fill="#2A3C55"/>
+<text x="898" y="94" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#F0F5FD" text-anchor="middle">?</text>
+<text x="28" y="127" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#F0F5FD" text-anchor="start">SparseDrive</text>
+<rect x="310" y="107" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="348" y="123" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="420" y="107" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="458" y="123" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="530" y="107" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="568" y="123" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="640" y="107" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="678" y="123" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="750" y="107" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="788" y="123" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="860" y="107" width="76" height="22" rx="5" fill="#2A3C55"/>
+<text x="898" y="123" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#F0F5FD" text-anchor="middle">?</text>
+<text x="28" y="156" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#F0F5FD" text-anchor="start">DiffusionDrive</text>
+<rect x="310" y="136" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="348" y="152" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="420" y="136" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="458" y="152" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="530" y="136" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="568" y="152" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="640" y="136" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="678" y="152" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="750" y="136" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="788" y="152" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="860" y="136" width="76" height="22" rx="5" fill="#2A3C55"/>
+<text x="898" y="152" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#F0F5FD" text-anchor="middle">?</text>
+<text x="28" y="185" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#F0F5FD" text-anchor="start">DiffusionDriveV2</text>
+<rect x="310" y="165" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="348" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="420" y="165" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="458" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="530" y="165" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="568" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="640" y="165" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="678" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="750" y="165" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="788" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="860" y="165" width="76" height="22" rx="5" fill="#2A3C55"/>
+<text x="898" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#F0F5FD" text-anchor="middle">?</text>
+<text x="28" y="214" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#F0F5FD" text-anchor="start">SparseDriveV2</text>
+<rect x="310" y="194" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="348" y="210" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="420" y="194" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="458" y="210" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="530" y="194" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="568" y="210" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="640" y="194" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="678" y="210" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="750" y="194" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="788" y="210" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="860" y="194" width="76" height="22" rx="5" fill="#2A3C55"/>
+<text x="898" y="210" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#F0F5FD" text-anchor="middle">?</text>
+<text x="28" y="243" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#F0F5FD" text-anchor="start">OpenDriveVLA</text>
+<rect x="310" y="223" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="348" y="239" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="420" y="223" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="458" y="239" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="530" y="223" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="568" y="239" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="640" y="223" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="678" y="239" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="750" y="223" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="788" y="239" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="860" y="223" width="76" height="22" rx="5" fill="#2A3C55"/>
+<text x="898" y="239" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#F0F5FD" text-anchor="middle">?</text>
+<text x="28" y="272" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#F0F5FD" text-anchor="start">Raw2Drive</text>
+<rect x="310" y="252" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="348" y="268" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="420" y="252" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="458" y="268" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="530" y="252" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="568" y="268" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="640" y="252" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="678" y="268" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="750" y="252" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="788" y="268" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="860" y="252" width="76" height="22" rx="5" fill="#2A3C55"/>
+<text x="898" y="268" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#F0F5FD" text-anchor="middle">?</text>
+<text x="28" y="301" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#F0F5FD" text-anchor="start">METEOR</text>
+<rect x="310" y="281" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="348" y="297" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="420" y="281" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="458" y="297" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="530" y="281" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="568" y="297" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="640" y="281" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="678" y="297" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="750" y="281" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="788" y="297" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="860" y="281" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="898" y="297" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<text x="28" y="330" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#F0F5FD" text-anchor="start">Alpamayo 2 Edge</text>
+<rect x="310" y="310" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="348" y="326" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="420" y="310" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="458" y="326" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="530" y="310" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="568" y="326" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="640" y="310" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="678" y="326" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="750" y="310" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="788" y="326" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="860" y="310" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="898" y="326" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<text x="28" y="359" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#F0F5FD" text-anchor="start">openpilot</text>
+<rect x="310" y="339" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="348" y="355" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="420" y="339" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="458" y="355" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<rect x="530" y="339" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="568" y="355" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="640" y="339" width="76" height="22" rx="5" fill="#2A3C55"/>
+<text x="678" y="355" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#F0F5FD" text-anchor="middle">?</text>
+<rect x="750" y="339" width="76" height="22" rx="5" fill="#F4C56B"/>
+<text x="788" y="355" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Partial</text>
+<rect x="860" y="339" width="76" height="22" rx="5" fill="#46D8C4"/>
+<text x="898" y="355" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0C1422" text-anchor="middle">Yes</text>
+<text x="28" y="395" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#B8C9DE" text-anchor="start">Yes = documented release; Partial = external data or incomplete recipe; ? = not verified.</text>
+<text x="28" y="419" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#B8C9DE" text-anchor="start">Code license is not a model or data license. No green cell proves road readiness.</text>
+</svg>

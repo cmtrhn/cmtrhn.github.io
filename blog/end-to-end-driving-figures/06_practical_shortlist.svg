@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="335" viewBox="0 0 1000 335" role="img" aria-labelledby="title desc"><title id="title">06 / Practical shortlist by engineering objective</title><desc id="desc">Qualitative recommendations based on released artifacts and evidence, not standardized measured performance.</desc>
+<rect width="1000" height="335" rx="16" fill="#0C1422"/>
+<text x="25" y="35" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#F0F5FD" text-anchor="start">06 / Practical shortlist by engineering objective</text>
+<rect x="25" y="65" width="455" height="110" rx="10" fill="#162337" stroke="#46D8C4" stroke-width="1.6"/>
+<text x="37" y="90" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#46D8C4" text-anchor="start">Fast baseline</text>
+<text x="37" y="112" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">DiffusionDrive / SparseDriveV2</text>
+<text x="37" y="131" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Compact trajectory planners</text>
+<text x="37" y="150" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Start with reproducible replay</text>
+<rect x="520" y="65" width="455" height="110" rx="10" fill="#162337" stroke="#75A9FF" stroke-width="1.6"/>
+<text x="532" y="90" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#75A9FF" text-anchor="start">Edge integration</text>
+<text x="532" y="112" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">METEOR</text>
+<text x="532" y="131" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">ONNX + Orin INT8 evidence</text>
+<text x="532" y="150" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">No verified road safety case</text>
+<rect x="25" y="190" width="455" height="110" rx="10" fill="#162337" stroke="#B8A0FF" stroke-width="1.6"/>
+<text x="37" y="215" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#B8A0FF" text-anchor="start">Post-training</text>
+<text x="37" y="237" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">DiffusionDriveV2</text>
+<text x="37" y="256" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Released reward-aware training</text>
+<text x="37" y="275" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Guard against reward hacking</text>
+<rect x="520" y="190" width="455" height="110" rx="10" fill="#162337" stroke="#F4C56B" stroke-width="1.6"/>
+<text x="532" y="215" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#F4C56B" text-anchor="start">Reasoning research</text>
+<text x="532" y="237" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Alpamayo 2 Edge / Super</text>
+<text x="532" y="256" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Distill or constrain slow reasoning</text>
+<text x="532" y="275" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Profile before deployment</text>
+</svg>

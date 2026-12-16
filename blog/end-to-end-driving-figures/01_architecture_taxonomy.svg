@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380" role="img" aria-labelledby="title desc"><title id="title">01 / Architecture taxonomy</title><desc id="desc">Sensor observations feed alternative learned driving policy families; trajectories are checked and tracked by a controller.</desc>
+<rect width="1000" height="380" rx="16" fill="#0C1422"/>
+<text x="25" y="35" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#F0F5FD" text-anchor="start">01 / Architecture taxonomy</text>
+<rect x="25" y="65" width="180" height="275" rx="10" fill="#162337" stroke="#75A9FF" stroke-width="1.6"/>
+<text x="37" y="90" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#75A9FF" text-anchor="start">Inputs</text>
+<text x="37" y="112" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Cameras / LiDAR</text>
+<text x="37" y="131" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Ego history</text>
+<text x="37" y="150" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Route or command</text>
+<text x="37" y="169" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start"></text>
+<text x="37" y="188" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Calibrate, align,</text>
+<text x="37" y="207" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">timestamp and</text>
+<text x="37" y="226" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">normalize</text>
+<rect x="240" y="61" width="310" height="63" rx="10" fill="#162337" stroke="#75A9FF" stroke-width="1.6"/>
+<text x="252" y="86" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#75A9FF" text-anchor="start">Direct / regression</text>
+<text x="252" y="108" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Single path or control</text>
+<path d="M205 91 L240 91" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="240,91 232.10175694298664,95.31482984743782 232.10175694298664,86.68517015256218" fill="#B8C9DE"/>
+<path d="M550 91 L585 91" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="585,91 577.1017569429866,95.31482984743782 577.1017569429866,86.68517015256218" fill="#B8C9DE"/>
+<rect x="240" y="135" width="310" height="63" rx="10" fill="#162337" stroke="#46D8C4" stroke-width="1.6"/>
+<text x="252" y="160" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#46D8C4" text-anchor="start">Structured latent</text>
+<text x="252" y="182" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">BEV / sparse tokens</text>
+<path d="M205 165 L240 165" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="240,165 232.10175694298664,169.31482984743784 232.10175694298664,160.68517015256216" fill="#B8C9DE"/>
+<path d="M550 165 L585 165" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="585,165 577.1017569429866,169.31482984743784 577.1017569429866,160.68517015256216" fill="#B8C9DE"/>
+<rect x="240" y="209" width="310" height="63" rx="10" fill="#162337" stroke="#F4C56B" stroke-width="1.6"/>
+<text x="252" y="234" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#F4C56B" text-anchor="start">Multimodal scorer</text>
+<text x="252" y="256" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Path-speed candidates</text>
+<path d="M205 239 L240 239" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="240,239 232.10175694298664,243.31482984743784 232.10175694298664,234.68517015256216" fill="#B8C9DE"/>
+<path d="M550 239 L585 239" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="585,239 577.1017569429866,243.31482984743784 577.1017569429866,234.68517015256216" fill="#B8C9DE"/>
+<rect x="240" y="283" width="310" height="63" rx="10" fill="#162337" stroke="#B8A0FF" stroke-width="1.6"/>
+<text x="252" y="308" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#B8A0FF" text-anchor="start">Diffusion / VLA</text>
+<text x="252" y="330" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Generate + score / reason</text>
+<path d="M205 313 L240 313" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="240,313 232.10175694298664,317.3148298474378 232.10175694298664,308.6851701525622" fill="#B8C9DE"/>
+<path d="M550 313 L585 313" stroke="#B8C9DE" stroke-width="2" fill="none"/><polygon points="585,313 577.1017569429866,317.3148298474378 577.1017569429866,308.6851701525622" fill="#B8C9DE"/>
+<rect x="585" y="65" width="390" height="275" rx="10" fill="#162337" stroke="#46D8C4" stroke-width="1.6"/>
+<text x="597" y="90" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#46D8C4" text-anchor="start">Vehicle interface</text>
+<text x="597" y="112" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Timed candidate trajectories</text>
+<text x="597" y="131" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Feasibility / uncertainty checks</text>
+<text x="597" y="150" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Controller and arbitration</text>
+<text x="597" y="169" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start"></text>
+<text x="597" y="188" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Independent safety monitor</text>
+<text x="597" y="207" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">Fallback or minimal-risk behavior</text>
+<text x="597" y="226" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#F0F5FD" text-anchor="start">(architecture recommendation)</text>
+</svg>
