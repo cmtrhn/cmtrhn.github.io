@@ -1,0 +1,709 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 1486" width="1120" height="1486" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9db0c6"/></marker>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa6d6"/><stop offset="1" stop-color="#b9d6ea"/></linearGradient>
+<clipPath id="cl"><rect width="60" height="36" rx="3"/></clipPath>
+<symbol id="scene" viewBox="0 0 60 36" preserveAspectRatio="none"><g clip-path="url(#cl)">
+<rect width="60" height="36" fill="url(#sky)"/>
+<circle cx="8" cy="14" r="9" fill="#2f5f33"/><circle cx="16" cy="12" r="7" fill="#3c7a40"/><circle cx="50" cy="13" r="10" fill="#2f5f33"/><circle cx="43" cy="12" r="6" fill="#3c7a40"/>
+<rect x="0" y="19" width="60" height="17" fill="#4a5058"/><polygon points="27,19 33,19 52,36 8,36" fill="#6a7079"/>
+<polygon points="29.5,19 30.5,19 31.5,36 28.5,36" fill="#e8e0a0"/><rect x="0" y="18" width="60" height="2" fill="#2f5f33" opacity=".7"/></g></symbol>
+</defs>
+<rect width="1120" height="1486" fill="#0d1117"/>
+<text x="560" y="32" font-size="30" font-weight="800" text-anchor="middle" fill="#e8eef6">METEOR / METEOR2 Architecture Atlas</text>
+<rect x="10" y="57" width="1100" height="260" rx="10" fill="#131a23" stroke="#34465f" stroke-width="1.4" />
+<rect x="10" y="45" width="362" height="24" rx="7" fill="#1b3a66" stroke="#5d86bd" stroke-width="1.2" />
+<text x="22" y="61.5" font-size="13" font-weight="700" text-anchor="start" fill="#e8eef6">1. Input contract and shared image encoder</text>
+<rect x="18" y="72" width="202" height="142" rx="8" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="26" y="88" font-size="9.5" font-weight="700" text-anchor="start" fill="#e8eef6">METEOR / METEOR2</text>
+<text x="26" y="99" font-size="9.5" font-weight="700" text-anchor="start" fill="#e8eef6">Gather / NPU</text>
+<text x="26" y="110" font-size="9.5" font-weight="700" text-anchor="start" fill="#e8eef6">(8 cameras)</text>
+<text x="26" y="115" font-size="1" font-weight="400" text-anchor="start" fill="#e8eef6"></text>
+<use href="#scene" x="26" y="120" width="42" height="25"/>
+<use href="#scene" x="72" y="120" width="42" height="25"/>
+<use href="#scene" x="118" y="120" width="42" height="25"/>
+<use href="#scene" x="164" y="120" width="42" height="25"/>
+<use href="#scene" x="26" y="148" width="42" height="25"/>
+<use href="#scene" x="72" y="148" width="42" height="25"/>
+<use href="#scene" x="118" y="148" width="42" height="25"/>
+<use href="#scene" x="164" y="148" width="42" height="25"/>
+<text x="26" y="190" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  imgs: [B, N, 3, H, W]</text>
+<text x="26" y="200" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  Gather / NPU typical: 8 × 1152 × 648</text>
+<text x="26" y="210" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  original METEOR deploy: 8 × 768 × 432</text>
+<rect x="18" y="220" width="202" height="90" rx="8" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="26" y="235" font-size="9.5" font-weight="700" text-anchor="start" fill="#e8eef6">METEOR2 Nano</text>
+<text x="26" y="246" font-size="9.5" font-weight="700" text-anchor="start" fill="#e8eef6">(single front camera)</text>
+<use href="#scene" x="26" y="252" width="58" height="40"/>
+<text x="94" y="268" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  imgs: [B, 1, 3, H, W]</text>
+<text x="94" y="279" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  Nano: 1 × 1280 × 720</text>
+<rect x="228" y="72" width="172" height="238" rx="8" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="236" y="88" font-size="10" font-weight="700" text-anchor="start" fill="#e8eef6">Other inputs <tspan font-weight="400" font-size="8" fill="#9db0c6">(per sample)</tspan></text>
+<rect x="236" y="100" width="20" height="20" fill="none" stroke="#6db3f2" stroke-width="1.4"/><path d="M243,100 V120 M249,100 V120 M236,107 H256 M236,113 H256" stroke="#6db3f2" stroke-width="1"/>
+<text x="264" y="110" font-size="8.8" font-weight="600" text-anchor="start" fill="#e8eef6">K : [B, N, 3, 3]</text>
+<text x="264" y="121" font-size="7.8" font-weight="400" text-anchor="start" fill="#9db0c6">(camera intrinsics)</text>
+<path d="M246,152 V135 M246,152 L237,153 M246,152 L255,153" stroke="#6db3f2" stroke-width="1.4" fill="none" marker-end="url(#ah)"/>
+<text x="264" y="144" font-size="8.8" font-weight="600" text-anchor="start" fill="#e8eef6">T<tspan font-size="6.5" dy="2">cam_ego</tspan><tspan dy="-2"> : [B, N, 4, 4]</tspan></text>
+<text x="264" y="155" font-size="7.8" font-weight="400" text-anchor="start" fill="#9db0c6">(camera extrinsics)</text>
+<path d="M238,185 A9,9 0 1 1 254,185 Z" fill="none" stroke="#6db3f2" stroke-width="1.5"/><path d="M246,182 L251,175" stroke="#6db3f2" stroke-width="1.5"/>
+<text x="264" y="178" font-size="8.8" font-weight="600" text-anchor="start" fill="#e8eef6">v₀ : [B, 1]</text>
+<text x="264" y="189" font-size="7.8" font-weight="400" text-anchor="start" fill="#9db0c6">(ego speed)</text>
+<path d="M237,219 L244,211 L248,215 L255,205" fill="none" stroke="#6db3f2" stroke-width="1.6"/>
+<text x="264" y="212" font-size="8.8" font-weight="600" text-anchor="start" fill="#e8eef6">acc : [B, 1]</text>
+<text x="264" y="223" font-size="7.8" font-weight="400" text-anchor="start" fill="#9db0c6">(optional acceleration)</text>
+<rect x="236" y="236" width="20" height="5.5" rx="2.5" fill="none" stroke="#6db3f2" stroke-width="1.3"/>
+<rect x="236" y="243" width="20" height="5.5" rx="2.5" fill="none" stroke="#6db3f2" stroke-width="1.3"/>
+<rect x="236" y="250" width="20" height="5.5" rx="2.5" fill="none" stroke="#6db3f2" stroke-width="1.3"/>
+<text x="264" y="246" font-size="8.8" font-weight="600" text-anchor="start" fill="#e8eef6">ego_hist : [B, 1, 32]</text>
+<text x="264" y="257" font-size="7.8" font-weight="400" text-anchor="start" fill="#9db0c6">(ego history)</text>
+<circle cx="240" cy="286" r="2.6" fill="none" stroke="#6db3f2" stroke-width="1.4"/><circle cx="252" cy="274" r="2.6" fill="none" stroke="#6db3f2" stroke-width="1.4"/><path d="M242,286 C252,286 240,275 250,275" fill="none" stroke="#6db3f2" stroke-width="1.3"/>
+<text x="264" y="280" font-size="8.8" font-weight="600" text-anchor="start" fill="#e8eef6">route : [B, R, 2]</text>
+<text x="264" y="291" font-size="7.8" font-weight="400" text-anchor="start" fill="#9db0c6">(optional route points)</text>
+<rect x="406" y="72" width="92" height="238" rx="8" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="452" y="88" font-size="9" font-weight="700" text-anchor="middle" fill="#e8eef6">Preprocessing</text>
+<rect x="414" y="102" width="76" height="40" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="452.0" y="119.5775" font-size="8.5" font-weight="400" text-anchor="middle" fill="#e8eef6">resize /</text>
+<text x="452.0" y="130.2025" font-size="8.5" font-weight="400" text-anchor="middle" fill="#e8eef6">letterbox</text>
+<rect x="414" y="170" width="76" height="44" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="452.0" y="189.5775" font-size="8.5" font-weight="400" text-anchor="middle" fill="#e8eef6">normalize</text>
+<text x="452.0" y="200.2025" font-size="8.5" font-weight="400" text-anchor="middle" fill="#e8eef6">(μ, σ)</text>
+<rect x="414" y="240" width="76" height="44" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="452.0" y="259.5775" font-size="8.5" font-weight="400" text-anchor="middle" fill="#e8eef6">(optional)</text>
+<text x="452.0" y="270.2025" font-size="8.5" font-weight="400" text-anchor="middle" fill="#e8eef6">augment</text>
+<line x1="452" y1="142" x2="452" y2="170" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="452" y1="214" x2="452" y2="240" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="498" y1="190" x2="508" y2="190" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<rect x="506" y="72" width="430" height="238" rx="8" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="514" y="88" font-size="10.5" font-weight="700" text-anchor="start" fill="#e8eef6">Shared image encoder (ResNet + FPN)</text>
+<rect x="512" y="96" width="196" height="204" rx="7" fill="#10243b" stroke="#3c6fa8" stroke-width="1.2" />
+<text x="520" y="110" font-size="8.5" font-weight="700" text-anchor="start" fill="#7db8f0">ResNet-style backbone (shared)</text>
+<rect x="518" y="203" width="36" height="34" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="536.0" y="222.72" font-size="8" font-weight="700" text-anchor="middle" fill="#e8eef6">stem</text>
+<rect x="566" y="203" width="34" height="34" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="583.0" y="217.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">l2</text>
+<text x="583.0" y="227.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">(c2)</text>
+<rect x="610" y="165" width="34" height="34" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="627.0" y="179.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">l3</text>
+<text x="627.0" y="189.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">(c3)</text>
+<rect x="654" y="127" width="34" height="34" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="671.0" y="141.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">l4</text>
+<text x="671.0" y="151.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">(c4)</text>
+<line x1="554" y1="220" x2="566" y2="220" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<path d="M583,203 V182 H610" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M627,165 V144 H654" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="520" y="258" font-size="7.3" font-weight="400" text-anchor="start" fill="#9db0c6">Backbone:  ResNet-34 (METEOR v157)</text>
+<text x="572" y="268" font-size="7.3" font-weight="400" text-anchor="start" fill="#9db0c6">ResNet-18 (METEOR2)</text>
+<rect x="518" y="274" width="184" height="22" rx="4" fill="#0d1a2b" stroke="#34567f" stroke-width="1.2" />
+<text x="522" y="283" font-size="6.8" font-weight="400" text-anchor="start" fill="#9db0c6"><tspan font-weight="700">Output:</tspan> multi-scale features c2, c3, c4</text>
+<text x="522" y="292" font-size="6.8" font-weight="400" text-anchor="start" fill="#9db0c6">(shared for perception and planning)</text>
+<rect x="716" y="96" width="212" height="204" rx="7" fill="#0f2a22" stroke="#3a8a68" stroke-width="1.2" />
+<text x="724" y="110" font-size="8.5" font-weight="700" text-anchor="start" fill="#6fd6a9">Feature Pyramid Network (FPN) neck</text>
+<rect x="748" y="130" width="62" height="28" rx="6" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="779.0" y="146.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">lat4(c4)</text>
+<rect x="748" y="168" width="62" height="28" rx="6" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="779.0" y="184.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">lat3(c3)</text>
+<rect x="748" y="206" width="62" height="28" rx="6" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="779.0" y="222.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">lat2(c2)</text>
+<path d="M688,144 H748" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M644,182 H748" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M600,220 H748" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="858" y="131" width="50" height="26" rx="6" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="883.0" y="147.06" font-size="9" font-weight="700" text-anchor="middle" fill="#e8eef6">p4</text>
+<rect x="858" y="169" width="50" height="26" rx="6" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="883.0" y="185.06" font-size="9" font-weight="700" text-anchor="middle" fill="#e8eef6">p3</text>
+<rect x="858" y="207" width="50" height="26" rx="6" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="883.0" y="223.06" font-size="9" font-weight="700" text-anchor="middle" fill="#e8eef6">p2</text>
+<line x1="810" y1="144" x2="858" y2="144" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="835" cy="182" r="8" fill="#0d1117" stroke="#c7d3e3" stroke-width="1.2"/>
+<path d="M830.5,182 H839.5 M835,177.5 V186.5" stroke="#c7d3e3" stroke-width="1.3"/>
+<circle cx="835" cy="220" r="8" fill="#0d1117" stroke="#c7d3e3" stroke-width="1.2"/>
+<path d="M830.5,220 H839.5 M835,215.5 V224.5" stroke="#c7d3e3" stroke-width="1.3"/>
+<line x1="810" y1="182" x2="827" y2="182" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="843" y1="182" x2="858" y2="182" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="810" y1="220" x2="827" y2="220" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="843" y1="220" x2="858" y2="220" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<path d="M835,144 V174" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="842" y="162" font-size="7" font-weight="400" text-anchor="start" fill="#9db0c6">↑×2</text>
+<line x1="835" y1="190" x2="835" y2="212" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="842" y="204" font-size="7" font-weight="400" text-anchor="start" fill="#9db0c6">↑×2</text>
+<rect x="770" y="252" width="96" height="22" rx="6" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="818.0" y="265.89" font-size="8.5" font-weight="400" text-anchor="middle" fill="#e8eef6">smooth(p2)</text>
+<rect x="880" y="248" width="34" height="28" rx="6" fill="#2b2358" stroke="#9482e8" stroke-width="1.2" />
+<text x="897.0" y="265.4" font-size="10" font-weight="700" text-anchor="middle" fill="#e8eef6">f</text>
+<path d="M883,233 V242 H818 V252" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<line x1="866" y1="263" x2="880" y2="263" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<rect x="730" y="279" width="150" height="17" rx="5" fill="none" stroke="#6fd6a9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="805" y="290.5" font-size="7.2" font-weight="400" text-anchor="middle" fill="#9db0c6">(optional, fs = 4)  lat1(s4)</text>
+<path d="M880,288 H897 V276" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)" stroke-dasharray="3 2"/>
+<rect x="942" y="72" width="168" height="104" rx="8" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<polygon points="961,82 972,87 961,92 950,87" fill="#14304f" stroke="#4b97e0" stroke-width="1.2"/>
+<polygon points="961,87 972,92 961,97 950,92" fill="#14304f" stroke="#4b97e0" stroke-width="1.2"/>
+<polygon points="961,92 972,97 961,102 950,97" fill="#14304f" stroke="#4b97e0" stroke-width="1.2"/>
+<text x="980" y="88" font-size="10" font-weight="700" text-anchor="start" fill="#e8eef6">Multi-scale</text>
+<text x="980" y="99" font-size="10" font-weight="700" text-anchor="start" fill="#e8eef6">image features</text>
+<text x="950" y="118" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  f : fused image feature</text>
+<text x="950" y="129" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  from p2 (with smoothing)</text>
+<text x="950" y="140" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  optional lat1(s4) fusion</text>
+<text x="950" y="151" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">    when fs = 4</text>
+<rect x="942" y="184" width="168" height="126" rx="8" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<g stroke="#6db3f2" stroke-width="1.2" fill="#14304f"><line x1="962" y1="206" x2="954" y2="218"/><line x1="962" y1="206" x2="970" y2="218"/><line x1="954" y1="218" x2="970" y2="218"/><circle cx="962" cy="204" r="3.5"/><circle cx="953" cy="219" r="3.5"/><circle cx="971" cy="219" r="3.5"/></g>
+<text x="982" y="200" font-size="10" font-weight="700" text-anchor="start" fill="#e8eef6">Shared across</text>
+<text x="982" y="211" font-size="10" font-weight="700" text-anchor="start" fill="#e8eef6">perception and</text>
+<text x="982" y="222" font-size="10" font-weight="700" text-anchor="start" fill="#e8eef6">planning</text>
+<text x="950" y="244" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  common image encoder</text>
+<text x="950" y="255" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  single feature f for all heads</text>
+<text x="950" y="266" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  consistent across variants</text>
+<text x="950" y="277" font-size="7.8" font-weight="400" text-anchor="start" fill="#e8eef6">    (METEOR / METEOR2)</text>
+<rect x="10" y="334" width="1100" height="192" rx="10" fill="#131a23" stroke="#34465f" stroke-width="1.4" />
+<rect x="10" y="322" width="330" height="24" rx="7" fill="#1b3a66" stroke="#5d86bd" stroke-width="1.2" />
+<text x="22" y="338.5" font-size="13" font-weight="700" text-anchor="start" fill="#e8eef6">2. Image-space heads before BEV lift</text>
+<rect x="30" y="404" width="150" height="66" rx="6" fill="#2b2358" stroke="#9482e8" stroke-width="1.2" />
+<text x="105.0" y="429.265" font-size="8.5" font-weight="400" text-anchor="middle" fill="#e8eef6">f</text>
+<text x="105.0" y="439.89" font-size="8.5" font-weight="400" text-anchor="middle" fill="#e8eef6">(fused image feature)</text>
+<text x="105.0" y="450.515" font-size="8.5" font-weight="400" text-anchor="middle" fill="#e8eef6">[B, C, H/4, W/4]</text>
+<path d="M180,437 H197" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M197,366 V502" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="215" y="352" width="125" height="28" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="277.5" y="369.4" font-size="10" font-weight="700" text-anchor="middle" fill="#e8eef6">seg2d(f)</text>
+<line x1="197" y1="366" x2="215" y2="366" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<rect x="215" y="397" width="125" height="28" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="277.5" y="414.4" font-size="10" font-weight="700" text-anchor="middle" fill="#e8eef6">hm2d(f)</text>
+<line x1="197" y1="411" x2="215" y2="411" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<rect x="215" y="443" width="125" height="28" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="277.5" y="460.4" font-size="10" font-weight="700" text-anchor="middle" fill="#e8eef6">ctx(f)</text>
+<line x1="197" y1="457" x2="215" y2="457" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<rect x="215" y="488" width="125" height="28" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="277.5" y="505.4" font-size="10" font-weight="700" text-anchor="middle" fill="#e8eef6">depth(f)</text>
+<line x1="197" y1="502" x2="215" y2="502" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="277" y="511" font-size="0.1" font-weight="400" text-anchor="start" fill="#e8eef6">(or depth_x(depth(...)))</text>
+<rect x="372" y="348" width="124" height="36" rx="6" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="434.0" y="363.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">seg2d logits</text>
+<text x="434.0" y="373.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">[B, C_seg, H/4, W/4]</text>
+<rect x="372" y="393" width="124" height="44" rx="6" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="434.0" y="407.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">hm2d logits</text>
+<text x="434.0" y="417.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">[B, C_hm, H/4, W/4]</text>
+<text x="434.0" y="427.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">(optional 2D detection)</text>
+<rect x="372" y="439" width="124" height="36" rx="6" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="434.0" y="454.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">context features</text>
+<text x="434.0" y="464.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">[B, C_ctx, H/4, W/4]</text>
+<rect x="372" y="484" width="124" height="36" rx="6" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="434.0" y="499.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">depth logits</text>
+<text x="434.0" y="509.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">[B, D, H/4, W/4]</text>
+<line x1="340" y1="366" x2="372" y2="366" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="340" y1="411" x2="372" y2="411" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="340" y1="457" x2="372" y2="457" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="340" y1="502" x2="372" y2="502" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="277" y="520" font-size="1" font-weight="400" text-anchor="start" fill="#e8eef6"></text>
+<rect x="548" y="386" width="370" height="86" rx="8" fill="#111d30" stroke="#4b97e0" stroke-width="1.2" />
+<text x="558" y="401" font-size="9.5" font-weight="700" text-anchor="start" fill="#7db8f0">PointPainting / paint operation</text>
+<rect x="562" y="410" width="122" height="46" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="623.0" y="425.538" font-size="8.2" font-weight="400" text-anchor="middle" fill="#e8eef6">select</text>
+<text x="623.0" y="435.788" font-size="8.2" font-weight="400" text-anchor="middle" fill="#e8eef6">softmax(seg2d)</text>
+<text x="623.0" y="446.038" font-size="8.2" font-weight="400" text-anchor="middle" fill="#e8eef6">classes</text>
+<rect x="722" y="410" width="120" height="46" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="782.0" y="425.538" font-size="8.2" font-weight="400" text-anchor="middle" fill="#e8eef6">Conv1x1</text>
+<text x="782.0" y="435.788" font-size="8.2" font-weight="400" text-anchor="middle" fill="#e8eef6">projection</text>
+<text x="782.0" y="446.038" font-size="8.2" font-weight="400" text-anchor="middle" fill="#e8eef6">(C_seg → C_ctx)</text>
+<circle cx="900" cy="434" r="10" fill="#0d1117" stroke="#c7d3e3" stroke-width="1.2"/>
+<path d="M893.5,434 H906.5 M900,427.5 V440.5" stroke="#c7d3e3" stroke-width="1.3"/>
+<line x1="684" y1="433" x2="722" y2="433" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="842" y1="433" x2="890" y2="433" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="910" y1="433" x2="948" y2="433" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<path d="M496,366 H524 V433 H562" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M496,457 H512 V481 H900 V444" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="690" y="342" width="200" height="34" rx="7" fill="#3a2c0e" stroke="#e0a83c" stroke-width="1.2" />
+<g fill="none" stroke="#e0a83c" stroke-width="1.3"><rect x="702" y="353" width="20" height="13" rx="2.5"/><circle cx="712" cy="359.5" r="3.5"/></g>
+<text x="730" y="356.0" font-size="8" font-weight="500" text-anchor="start" fill="#e8eef6">(optional) dcam</text>
+<text x="730" y="366.5" font-size="8" font-weight="500" text-anchor="start" fill="#e8eef6">(camera-conditioned modulation)</text>
+<path d="M890,359 H900 V424" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)" stroke-dasharray="3 2"/>
+<rect x="948" y="406" width="152" height="66" rx="6" fill="#2b2358" stroke="#9482e8" stroke-width="1.2" />
+<text x="1024.0" y="430.992" font-size="8.8" font-weight="400" text-anchor="middle" fill="#e8eef6">painted context</text>
+<text x="1024.0" y="441.992" font-size="8.8" font-weight="400" text-anchor="middle" fill="#e8eef6">c̃tx</text>
+<text x="1024.0" y="452.992" font-size="8.8" font-weight="400" text-anchor="middle" fill="#e8eef6">[B, C_ctx, H/4, W/4]</text>
+<rect x="596" y="490" width="300" height="24" rx="5" fill="#3a2c0e" stroke="#e0a83c" stroke-width="1.2" />
+<text x="746" y="506" font-size="8.8" font-weight="500" text-anchor="middle" fill="#e8eef6">painted context = ctx + Conv1x1(selected seg probs)</text>
+<rect x="10" y="544" width="1100" height="348" rx="10" fill="#131a23" stroke="#34465f" stroke-width="1.4" />
+<rect x="10" y="532" width="330" height="24" rx="7" fill="#1b3a66" stroke="#5d86bd" stroke-width="1.2" />
+<text x="22" y="548.5" font-size="13" font-weight="700" text-anchor="start" fill="#e8eef6">3. Camera-to-BEV lift variants</text>
+<rect x="18" y="559" width="388" height="226" rx="9" fill="#14304f" stroke="#4b97e0" stroke-width="1.3" />
+<text x="28" y="574" font-size="10.3" font-weight="700" text-anchor="start" fill="#4b97e0">A. Original geometric / per-sample lift</text>
+<rect x="26" y="590" width="84" height="36" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="68.0" y="605.777" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">depth logits</text>
+<text x="68.0" y="615.527" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">[B, D, H/4, W/4]</text>
+<rect x="26" y="640" width="84" height="36" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="68.0" y="651.448" font-size="7.2" font-weight="400" text-anchor="middle" fill="#e8eef6">context</text>
+<text x="68.0" y="660.448" font-size="7.2" font-weight="400" text-anchor="middle" fill="#e8eef6">(painted)</text>
+<text x="68.0" y="669.448" font-size="7.2" font-weight="400" text-anchor="middle" fill="#e8eef6">[B, C, H/4, W/4]</text>
+<rect x="122" y="584" width="106" height="46" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="175.0" y="599.902" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">dprob =</text>
+<text x="175.0" y="609.652" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">softmax(depth logits)</text>
+<text x="175.0" y="619.402" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">[B, D, H/4, W/4]</text>
+<rect x="122" y="640" width="106" height="48" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="175.0" y="652.027" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">prime map /</text>
+<text x="175.0" y="661.777" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">frustum aggregation</text>
+<text x="175.0" y="671.527" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">(depth-weighted</text>
+<text x="175.0" y="681.277" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">collapse)</text>
+<rect x="240" y="640" width="72" height="48" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="276.0" y="657.084" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">per-sample</text>
+<text x="276.0" y="666.584" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">projection</text>
+<text x="276.0" y="676.084" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">(K, T_cam_ego)</text>
+<rect x="324" y="628" width="74" height="62" rx="6" fill="#2b2358" stroke="#9482e8" stroke-width="1.2" />
+<text x="361.0" y="647.948" font-size="7.2" font-weight="400" text-anchor="middle" fill="#e8eef6">BEV feature</text>
+<text x="361.0" y="656.948" font-size="7.2" font-weight="400" text-anchor="middle" fill="#e8eef6">grid  m</text>
+<text x="361.0" y="665.948" font-size="7.2" font-weight="400" text-anchor="middle" fill="#e8eef6">[B, C_b,</text>
+<text x="361.0" y="674.948" font-size="7.2" font-weight="400" text-anchor="middle" fill="#e8eef6">H_bev, W_bev]</text>
+<line x1="110" y1="608" x2="122" y2="608" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="110" y1="658" x2="122" y2="658" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="175" y1="630" x2="175" y2="640" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="228" y1="664" x2="240" y2="664" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="312" y1="664" x2="324" y2="664" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<rect x="26" y="702" width="372" height="58" rx="6" fill="#0f1d2f" stroke="#2b4a73" stroke-width="1.2" />
+<text x="34" y="714" font-size="8" font-weight="400" text-anchor="start" fill="#e8eef6">•  prime = depth-weighted collapse:  ∑<tspan font-size="6" dy="2">d</tspan><tspan dy="-2"> dprob</tspan><tspan font-size="6" dy="2">d</tspan><tspan dy="-2"> · ctx</tspan><tspan font-size="6" dy="2">d</tspan></text>
+<text x="34" y="727" font-size="8" font-weight="400" text-anchor="start" fill="#e8eef6">•  grid sampling / cell centers in BEV</text>
+<text x="34" y="740" font-size="8" font-weight="400" text-anchor="start" fill="#e8eef6">•  exact geometry path (per-sample projection with K, T<tspan font-size="6" dy="2">cam_ego</tspan><tspan dy="-2">)</tspan></text>
+<rect x="414" y="559" width="224" height="226" rx="9" fill="#14304f" stroke="#4b97e0" stroke-width="1.3" />
+<text x="424" y="574" font-size="10.3" font-weight="700" text-anchor="start" fill="#4b97e0">B. Gather form (METEOR2 GPU)</text>
+<text x="526" y="591" font-size="8.5" font-weight="600" text-anchor="middle" fill="#e8eef6">Exact geometric lift</text>
+<text x="526" y="601" font-size="8.5" font-weight="600" text-anchor="middle" fill="#e8eef6">(implemented with Gather)</text>
+<rect x="430" y="612" width="192" height="38" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="526.0" y="624.084" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">calibration-derived</text>
+<text x="526.0" y="633.584" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">lookup tables</text>
+<text x="526.0" y="643.084" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">(per rig: indices / weights)</text>
+<rect x="430" y="662" width="192" height="28" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="526.0" y="673.777" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">Gather</text>
+<text x="526.0" y="683.527" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">(exact view transform)</text>
+<rect x="430" y="702" width="192" height="26" rx="6" fill="#2b2358" stroke="#9482e8" stroke-width="1.2" />
+<text x="526.0" y="712.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">BEV feature grid</text>
+<text x="526.0" y="722.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">m</text>
+<line x1="526" y1="650" x2="526" y2="662" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="526" y1="690" x2="526" y2="702" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="424" y="745.0" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  exact geometric lift (same geometry as A)</text>
+<text x="424" y="755.3" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  uses precomputed lookup tables</text>
+<text x="424" y="765.6" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  no learned lift parameters</text>
+<text x="424" y="775.9" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  target: GPU / Jetson / datacenter</text>
+<rect x="646" y="559" width="236" height="226" rx="9" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.3" />
+<text x="656" y="574" font-size="10.3" font-weight="700" text-anchor="start" fill="#3fbf8f">C. NPU form (METEOR2 accelerator)</text>
+<text x="764" y="591" font-size="8.5" font-weight="600" text-anchor="middle" fill="#e8eef6">Low-rank view transform</text>
+<text x="764" y="601" font-size="8.5" font-weight="600" text-anchor="middle" fill="#e8eef6">(learned lift)</text>
+<rect x="660" y="610" width="208" height="34" rx="6" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="764.0" y="624.777" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">vt_lr / gvt_lr</text>
+<text x="764.0" y="634.527" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">(low-rank lift maps)</text>
+<rect x="660" y="654" width="208" height="32" rx="6" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="764.0" y="667.777" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">constant MatMul / Conv</text>
+<text x="764.0" y="677.527" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">(accelerator friendly)</text>
+<rect x="660" y="696" width="208" height="24" rx="6" fill="#2b2358" stroke="#9482e8" stroke-width="1.2" />
+<text x="764.0" y="710.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">BEV feature grid  m</text>
+<line x1="764" y1="644" x2="764" y2="654" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="764" y1="686" x2="764" y2="696" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="656" y="735" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  low-rank view transform (vt_lr / gvt_lr)</text>
+<text x="656" y="745" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  replaces Gather with learned lift maps</text>
+<text x="656" y="755" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  constant MatMul / Conv friendly</text>
+<text x="656" y="765" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  target: NPU / accelerator</text>
+<text x="656" y="775" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  adds learned lift tensors (small overhead)</text>
+<rect x="890" y="559" width="214" height="226" rx="9" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.3" />
+<text x="900" y="574" font-size="10.3" font-weight="700" text-anchor="start" fill="#86cc5c">D. Nano polar / cartesian lift</text>
+<rect x="902" y="604" width="84" height="38" rx="6" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="944.0" y="620.777" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">Cartesian lift</text>
+<text x="944.0" y="630.527" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">(front-sector)</text>
+<rect x="1008" y="604" width="84" height="38" rx="6" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="1050.0" y="620.777" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">Polar lift</text>
+<text x="1050.0" y="630.527" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">(front-sector)</text>
+<text x="997" y="627" font-size="8.5" font-weight="700" text-anchor="middle" fill="#e8eef6">or</text>
+<rect x="902" y="668" width="90" height="36" rx="6" fill="#2b2358" stroke="#9482e8" stroke-width="1.2" />
+<text x="947.0" y="683.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">BEV m</text>
+<text x="947.0" y="693.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">(cartesian)</text>
+<rect x="1002" y="668" width="90" height="36" rx="6" fill="#2b2358" stroke="#9482e8" stroke-width="1.2" />
+<text x="1047.0" y="683.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">BEV m</text>
+<text x="1047.0" y="693.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">(polar)</text>
+<line x1="944" y1="642" x2="944" y2="668" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="1050" y1="642" x2="1050" y2="668" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="902" y="732" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  front-sector single-camera supervision</text>
+<text x="902" y="743" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  single front camera deployment</text>
+<text x="902" y="754" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  two alternatives: cartesian or polar lift</text>
+<text x="902" y="765" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">•  compact and efficient (METEOR2 Nano)</text>
+<rect x="18" y="792" width="108" height="16" rx="0" fill="#1b3a66" stroke="#3d5a80" stroke-width="0.8" />
+<text x="23" y="803.2" font-size="8.4" font-weight="700" text-anchor="start" fill="#e8eef6">Property</text>
+<rect x="126" y="792" width="230" height="16" rx="0" fill="#0f3a30" stroke="#2f8a68" stroke-width="0.8" />
+<text x="131" y="803.2" font-size="8.4" font-weight="700" text-anchor="start" fill="#e8eef6">Original (geometric)</text>
+<rect x="356" y="792" width="250" height="16" rx="0" fill="#0f3a30" stroke="#2f8a68" stroke-width="0.8" />
+<text x="361" y="803.2" font-size="8.4" font-weight="700" text-anchor="start" fill="#e8eef6">Gather (METEOR2 GPU)</text>
+<rect x="606" y="792" width="254" height="16" rx="0" fill="#0f3a30" stroke="#2f8a68" stroke-width="0.8" />
+<text x="611" y="803.2" font-size="8.4" font-weight="700" text-anchor="start" fill="#e8eef6">NPU (METEOR2 accelerator)</text>
+<rect x="860" y="792" width="244" height="16" rx="0" fill="#0f3a30" stroke="#2f8a68" stroke-width="0.8" />
+<text x="865" y="803.2" font-size="8.4" font-weight="700" text-anchor="start" fill="#e8eef6">Nano (Cartesian / Polar)</text>
+<rect x="18" y="808" width="108" height="13" rx="0" fill="#161f2c" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="23" y="817.3" font-size="7.3" font-weight="700" text-anchor="start" fill="#b7cae3">Lift type</text>
+<rect x="126" y="808" width="230" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="131" y="817.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Geometric (per-sample projection)</text>
+<rect x="356" y="808" width="250" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="361" y="817.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Geometric (via Gather, lookup tables)</text>
+<rect x="606" y="808" width="254" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="611" y="817.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Learned low-rank (vt_lr / gvt_lr)</text>
+<rect x="860" y="808" width="244" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="865" y="817.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Cartesian or polar lift</text>
+<rect x="18" y="821" width="108" height="13" rx="0" fill="#161f2c" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="23" y="830.3" font-size="7.3" font-weight="700" text-anchor="start" fill="#b7cae3">Cameras</text>
+<rect x="126" y="821" width="230" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="131" y="830.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">8</text>
+<rect x="356" y="821" width="250" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="361" y="830.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">8</text>
+<rect x="606" y="821" width="254" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="611" y="830.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">8</text>
+<rect x="860" y="821" width="244" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="865" y="830.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">1 (front)</text>
+<rect x="18" y="834" width="108" height="23" rx="0" fill="#161f2c" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="23" y="843.3" font-size="7.3" font-weight="700" text-anchor="start" fill="#b7cae3">Key idea</text>
+<rect x="126" y="834" width="230" height="23" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="131" y="843.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Depth-weighted frustum aggregation +</text>
+<text x="131" y="852.5" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">exact projection (K, T<tspan font-size="5.5" dy="1.5">cam_ego</tspan><tspan dy="-1.5"></tspan>)</text>
+<rect x="356" y="834" width="250" height="23" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="361" y="843.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Exact geometric lift using calibration lookup tables</text>
+<text x="361" y="852.5" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">+ Gather (no learned params)</text>
+<rect x="606" y="834" width="254" height="23" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="611" y="843.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Low-rank view transform, learned lift maps,</text>
+<text x="611" y="852.5" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">accelerator-friendly</text>
+<rect x="860" y="834" width="244" height="23" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="865" y="843.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Single-camera lift (front sector),</text>
+<text x="865" y="852.5" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Cartesian or polar formulation</text>
+<rect x="18" y="857" width="108" height="13" rx="0" fill="#161f2c" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="23" y="866.3" font-size="7.3" font-weight="700" text-anchor="start" fill="#b7cae3">Target hardware</text>
+<rect x="126" y="857" width="230" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="131" y="866.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Jetson / GPU (original METEOR)</text>
+<rect x="356" y="857" width="250" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="361" y="866.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">GPU / Jetson / datacenter</text>
+<rect x="606" y="857" width="254" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="611" y="866.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">NPU / accelerator</text>
+<rect x="860" y="857" width="244" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="865" y="866.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Embedded (compact, single cam)</text>
+<rect x="18" y="870" width="108" height="13" rx="0" fill="#161f2c" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="23" y="879.3" font-size="7.3" font-weight="700" text-anchor="start" fill="#b7cae3">Relative parameter burden</text>
+<rect x="126" y="870" width="230" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="131" y="879.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Medium (backbone + heads; no lift params)</text>
+<rect x="356" y="870" width="250" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="361" y="879.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Low (no lift params)</text>
+<rect x="606" y="870" width="254" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="611" y="879.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Medium (adds learned lift tensors)</text>
+<rect x="860" y="870" width="244" height="13" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="865" y="879.3" font-size="7.3" font-weight="400" text-anchor="start" fill="#e8eef6">Low (compact)</text>
+<rect x="10" y="908" width="1100" height="284" rx="10" fill="#131a23" stroke="#34465f" stroke-width="1.4" />
+<rect x="10" y="896" width="372" height="24" rx="7" fill="#1b3a66" stroke="#5d86bd" stroke-width="1.2" />
+<text x="22" y="912.5" font-size="13" font-weight="700" text-anchor="start" fill="#e8eef6">4. Shared BEV trunk and downstream heads</text>
+<rect x="18" y="922" width="208" height="230" rx="8" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="26" y="937" font-size="9" font-weight="700" text-anchor="start" fill="#e8eef6">BEV input and optional residuals</text>
+<rect x="48" y="946" width="152" height="46" rx="6" fill="#2b2358" stroke="#9482e8" stroke-width="1.2" />
+<text x="124.0" y="961.902" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">m</text>
+<text x="124.0" y="971.652" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">(BEV feature)</text>
+<text x="124.0" y="981.402" font-size="7.8" font-weight="400" text-anchor="middle" fill="#e8eef6">[B, C_b, H_bev, W_bev]</text>
+<rect x="28" y="1004" width="190" height="46" rx="7" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<path d="M45,1014 c-7,0 -9,7 -5,13 l5,8 l5,-8 c4,-6 2,-13 -5,-13z" fill="none" stroke="#4fc08d" stroke-width="1.5"/><circle cx="45" cy="1021" r="2.5" fill="#4fc08d"/>
+<text x="64" y="1021" font-size="8.2" font-weight="700" text-anchor="start" fill="#e8eef6">route / map raster stem</text>
+<text x="64" y="1032" font-size="7.2" font-weight="400" text-anchor="start" fill="#9db0c6">rm_ras_stem(route/map)</text>
+<text x="64" y="1042" font-size="6.8" font-weight="400" text-anchor="start" fill="#9db0c6">(optional, additive)</text>
+<rect x="28" y="1052" width="190" height="46" rx="7" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<rect x="39" y="1060" width="13" height="26" rx="4" fill="#222" stroke="#aab" stroke-width="1"/><circle cx="45.5" cy="1066" r="3" fill="#e0665e"/><circle cx="45.5" cy="1073" r="3" fill="#e0a83c"/><circle cx="45.5" cy="1080" r="3" fill="#4fc08d"/>
+<text x="64" y="1069" font-size="8.2" font-weight="700" text-anchor="start" fill="#e8eef6">traffic light stem</text>
+<text x="64" y="1080" font-size="7.2" font-weight="400" text-anchor="start" fill="#9db0c6">tl_stem(l1)</text>
+<text x="64" y="1090" font-size="6.8" font-weight="400" text-anchor="start" fill="#9db0c6">(optional, additive)</text>
+<rect x="28" y="1100" width="190" height="46" rx="7" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<circle cx="45" cy="1121" r="2.5" fill="#6db3f2"/><path d="M39,1115 a8,8 0 0 1 0,12 M51,1115 a8,8 0 0 0 0,12 M34,1111 a14,14 0 0 1 0,20 M56,1111 a14,14 0 0 0 0,20" fill="none" stroke="#6db3f2" stroke-width="1.3"/>
+<text x="64" y="1117" font-size="8.2" font-weight="700" text-anchor="start" fill="#e8eef6">LiDAR / sensor stem</text>
+<text x="64" y="1128" font-size="7.2" font-weight="400" text-anchor="start" fill="#9db0c6">sensor_stem(lidar, ...)</text>
+<text x="64" y="1138" font-size="6.8" font-weight="400" text-anchor="start" fill="#9db0c6">(optional, additive)</text>
+<path d="M218,1027 H224 M218,1075 H224 M218,1123 H224" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M224,1027 V1123" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="224" y1="1066" x2="231" y2="1066" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<circle cx="240" cy="1066" r="8" fill="#0d1117" stroke="#c7d3e3" stroke-width="1.2"/>
+<path d="M235.5,1066 H244.5 M240,1061.5 V1070.5" stroke="#c7d3e3" stroke-width="1.3"/>
+<path d="M200,972 H240 V1057" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<line x1="249" y1="1066" x2="258" y2="1066" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<rect x="258" y="922" width="334" height="230" rx="8" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="266" y="937" font-size="9.5" font-weight="700" text-anchor="start" fill="#e8eef6">Shared BEV trunk <tspan font-weight="400" font-size="8" fill="#9db0c6">(two cases)</tspan></text>
+<rect x="266" y="946" width="318" height="94" rx="6" fill="#111b2c" stroke="#34517a" stroke-width="1.2" />
+<text x="274" y="959" font-size="8" font-weight="700" text-anchor="start" fill="#e8eef6">Case A: bev2 path <tspan font-weight="400" fill="#9db0c6">(multi-scale BEV, (METEOR / METEOR2)</tspan></text>
+<rect x="274" y="976" width="32" height="22" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="290.0" y="989.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">e0</text>
+<rect x="314" y="976" width="32" height="22" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="330.0" y="989.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">e1</text>
+<rect x="354" y="976" width="32" height="22" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="370.0" y="989.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">e2</text>
+<line x1="306" y1="987" x2="314" y2="987" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="346" y1="987" x2="354" y2="987" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<path d="M386,987 H396 M396,972 V1000" fill="none" stroke="#8aa0ba" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="396" y1="972" x2="404" y2="972" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="396" y1="1000" x2="404" y2="1000" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<rect x="404" y="962" width="70" height="20" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="439.0" y="974.584" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">lat21(l2)</text>
+<rect x="404" y="990" width="70" height="20" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="439.0" y="1002.584" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">lat42(m4)</text>
+<line x1="474" y1="972" x2="516" y2="972" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="480" y="969" font-size="6.5" font-weight="400" text-anchor="start" fill="#9db0c6">↑×2</text>
+<line x1="474" y1="1000" x2="516" y2="1000" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="480" y="997" font-size="6.5" font-weight="400" text-anchor="start" fill="#9db0c6">↑×2</text>
+<rect x="516" y="962" width="40" height="20" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="536.0" y="974.72" font-size="8" font-weight="700" text-anchor="middle" fill="#e8eef6">f4</text>
+<rect x="516" y="990" width="40" height="20" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="536.0" y="1002.72" font-size="8" font-weight="700" text-anchor="middle" fill="#e8eef6">f2</text>
+<rect x="340" y="1016" width="170" height="18" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="425.0" y="1027.584" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">ego_stem(l1).flatten(1)</text>
+<rect x="266" y="1048" width="318" height="96" rx="6" fill="#111b2c" stroke="#34517a" stroke-width="1.2" />
+<text x="274" y="1061" font-size="8" font-weight="700" text-anchor="start" fill="#e8eef6">Case B: non-bev2 path <tspan font-weight="400" fill="#9db0c6">(lighter trunk)</tspan></text>
+<rect x="274" y="1078" width="34" height="24" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="291.0" y="1092.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">b0</text>
+<rect x="320" y="1078" width="34" height="24" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="337.0" y="1092.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">b1</text>
+<rect x="368" y="1078" width="66" height="24" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="401.0" y="1092.584" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">up_lat(l1)</text>
+<rect x="458" y="1078" width="38" height="24" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="477.0" y="1092.72" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6">fuse</text>
+<rect x="522" y="1072" width="56" height="36" rx="6" fill="#2b2358" stroke="#9482e8" stroke-width="1.2" />
+<text x="550.0" y="1087.834" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">fused BEV</text>
+<text x="550.0" y="1097.334" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">m</text>
+<line x1="308" y1="1090" x2="320" y2="1090" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="354" y1="1090" x2="368" y2="1090" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="434" y1="1090" x2="458" y2="1090" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="437" y="1086" font-size="6.5" font-weight="400" text-anchor="start" fill="#9db0c6">↑×2</text>
+<line x1="496" y1="1090" x2="522" y2="1090" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<rect x="340" y="1118" width="170" height="18" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="425.0" y="1129.584" font-size="7.6" font-weight="400" text-anchor="middle" fill="#e8eef6">ego_stem(l1).flatten(1)</text>
+<line x1="592" y1="1030" x2="606" y2="1030" stroke="#8aa0ba" stroke-width="1.2" marker-end="url(#ah)"/>
+<rect x="606" y="922" width="500" height="230" rx="8" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="614" y="937" font-size="9.5" font-weight="700" text-anchor="start" fill="#e8eef6">Downstream heads <tspan font-weight="400" font-size="8" fill="#9db0c6">(from BEV trunk)</tspan></text>
+<rect x="614" y="946" width="114" height="58" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="671" y="958.0" font-size="8.2" font-weight="700" text-anchor="middle" fill="#e8eef6">Lane / BEV</text>
+<text x="671" y="967.5" font-size="8.2" font-weight="700" text-anchor="middle" fill="#e8eef6">segmentation head</text>
+<text x="671" y="980.0" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">lane_logit</text>
+<text x="671" y="989.5" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">[B, C_lane, H, W]</text>
+<rect x="738" y="946" width="114" height="58" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="795" y="958.0" font-size="8.2" font-weight="700" text-anchor="middle" fill="#e8eef6">3D detection</text>
+<text x="795" y="967.5" font-size="8.2" font-weight="700" text-anchor="middle" fill="#e8eef6">head</text>
+<text x="795" y="980.0" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">hm, reg</text>
+<text x="795" y="989.5" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">[B, C, H, W]</text>
+<rect x="862" y="946" width="114" height="58" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="919" y="958.0" font-size="8.2" font-weight="700" text-anchor="middle" fill="#e8eef6">Stationary</text>
+<text x="919" y="967.5" font-size="8.2" font-weight="700" text-anchor="middle" fill="#e8eef6">head</text>
+<text x="919" y="980.0" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">stationary</text>
+<text x="919" y="989.5" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">[B, 1, H, W]</text>
+<rect x="986" y="946" width="114" height="58" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="1043" y="958.0" font-size="8.2" font-weight="700" text-anchor="middle" fill="#e8eef6">Risk</text>
+<text x="1043" y="967.5" font-size="8.2" font-weight="700" text-anchor="middle" fill="#e8eef6">head</text>
+<text x="1043" y="980.0" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">risk</text>
+<text x="1043" y="989.5" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">[B, 1, H, W]</text>
+<rect x="614" y="1012" width="114" height="72" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="671" y="1026.0" font-size="8.2" font-weight="700" text-anchor="middle" fill="#e8eef6">Trajectory /</text>
+<text x="671" y="1035.5" font-size="8.2" font-weight="700" text-anchor="middle" fill="#e8eef6">future agents head</text>
+<text x="671" y="1058" font-size="7.8" font-weight="400" text-anchor="middle" fill="#cfe8c0">traj</text>
+<text x="671" y="1068" font-size="7.8" font-weight="400" text-anchor="middle" fill="#cfe8c0">[B, T, 2]</text>
+<rect x="738" y="1012" width="362" height="72" rx="6" fill="#3a2c0e" stroke="#e0a83c" stroke-width="1.2" />
+<text x="746" y="1025" font-size="8.6" font-weight="700" text-anchor="start" fill="#e8eef6">Ego planning head</text>
+<rect x="756" y="1046" width="22" height="8" rx="3" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<path d="M772,1050 C800,1044 830,1034 872,1028" fill="none" stroke="#6fa8ff" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 2"/>
+<path d="M772,1050 C800,1049 840,1048 872,1048" fill="none" stroke="#e070d0" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 2"/>
+<path d="M772,1050 C800,1054 840,1062 872,1068" fill="none" stroke="#4fd6d6" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 2"/>
+<line x1="882" y1="1033" x2="894" y2="1033" stroke="#6fa8ff" stroke-width="1.3" stroke-dasharray="3 2"/>
+<text x="898" y="1036" font-size="6.6" font-weight="400" text-anchor="start" fill="#9db0c6">candidate 1</text>
+<line x1="882" y1="1043" x2="894" y2="1043" stroke="#e070d0" stroke-width="1.3" stroke-dasharray="3 2"/>
+<text x="898" y="1046" font-size="6.6" font-weight="400" text-anchor="start" fill="#9db0c6">candidate 2</text>
+<line x1="882" y1="1053" x2="894" y2="1053" stroke="#4fd6d6" stroke-width="1.3" stroke-dasharray="3 2"/>
+<text x="898" y="1056" font-size="6.6" font-weight="400" text-anchor="start" fill="#9db0c6">candidate 3</text>
+<text x="822" y="1079" font-size="7.2" font-weight="700" text-anchor="middle" fill="#e8eef6">ego (3 candidates)  <tspan font-weight="400" fill="#9db0c6">[B, 3, T, 2]</tspan></text>
+<text x="966" y="1032.0" font-size="6.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  original: 3 s planning</text>
+<text x="966" y="1041.4" font-size="6.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  METEOR2: 6 s kinematic</text>
+<text x="966" y="1050.8" font-size="6.8" font-weight="400" text-anchor="start" fill="#e8eef6">    extension</text>
+<text x="966" y="1060.2" font-size="6.8" font-weight="400" text-anchor="start" fill="#e8eef6">•  route-aware optional</text>
+<text x="966" y="1069.6" font-size="6.8" font-weight="400" text-anchor="start" fill="#e8eef6">    conditioning</text>
+<rect x="614" y="1092" width="104" height="56" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="666" y="1103.0" font-size="8" font-weight="700" text-anchor="middle" fill="#e8eef6">6 s ego extension</text>
+<text x="666" y="1125" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">ego_path_6s</text>
+<text x="666" y="1135" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">[1, 3, 12, 2]</text>
+<rect x="726" y="1092" width="100" height="56" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="776" y="1103.0" font-size="8" font-weight="700" text-anchor="middle" fill="#e8eef6">Traffic-light</text>
+<text x="776" y="1112.5" font-size="8" font-weight="700" text-anchor="middle" fill="#e8eef6">output</text>
+<text x="776" y="1128" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">tl</text>
+<text x="776" y="1138" font-size="7.6" font-weight="400" text-anchor="middle" fill="#cfe8c0">[B, C_tl, H, W]</text>
+<rect x="834" y="1092" width="150" height="56" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="909" y="1102.0" font-size="8" font-weight="700" text-anchor="middle" fill="#e8eef6">Occupancy head</text>
+<text x="909" y="1114" font-size="6.8" font-weight="400" text-anchor="middle" fill="#cfe8c0">occ</text>
+<text x="909" y="1123" font-size="6.8" font-weight="400" text-anchor="middle" fill="#cfe8c0">[1, OCC_C, OCC_Z, H, W]</text>
+<text x="909" y="1132" font-size="6.8" font-weight="400" text-anchor="middle" fill="#cfe8c0">±40 m, 0.4 m grid</text>
+<text x="909" y="1141" font-size="6.8" font-weight="400" text-anchor="middle" fill="#cfe8c0">16 height bins, 10 classes</text>
+<rect x="992" y="1092" width="108" height="56" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="1046" y="1103.0" font-size="7.8" font-weight="700" text-anchor="middle" fill="#e8eef6">Front/back</text>
+<text x="1046" y="1112.5" font-size="7.8" font-weight="700" text-anchor="middle" fill="#e8eef6">heading head (opt.)</text>
+<text x="1046" y="1128.0" font-size="7.2" font-weight="400" text-anchor="middle" fill="#cfe8c0">fb_logit + heading</text>
+<text x="1046" y="1137.5" font-size="7.2" font-weight="400" text-anchor="middle" fill="#cfe8c0">[B, 2] + [B, 1]</text>
+<rect x="258" y="1158" width="520" height="22" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="518" y="1173" font-size="8" font-weight="400" text-anchor="middle" fill="#e8eef6"><tspan font-weight="700">Image-space outputs (retained):</tspan>  depth_logit, seg2d_logit, hm2d <tspan fill="#9db0c6">(from Panel 2, also exported)</tspan></text>
+<rect x="10" y="1210" width="1100" height="230" rx="10" fill="#131a23" stroke="#34465f" stroke-width="1.4" />
+<rect x="10" y="1198" width="402" height="24" rx="7" fill="#1b3a66" stroke="#5d86bd" stroke-width="1.2" />
+<text x="22" y="1214.5" font-size="13" font-weight="700" text-anchor="start" fill="#e8eef6">5. Exported interface, variants, and deployment notes</text>
+<rect x="18" y="1226" width="318" height="208" rx="7" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="26" y="1239" font-size="9" font-weight="700" text-anchor="start" fill="#e8eef6">A. Representative exported outputs</text>
+<text x="26" y="1252" font-size="7.4" font-weight="700" text-anchor="start" fill="#7db8f0">Output</text>
+<text x="94" y="1252" font-size="7.4" font-weight="700" text-anchor="start" fill="#7db8f0">Description (tensor shape, per sample)</text>
+<path d="M22,1255 H332" fill="none" stroke="#34465e" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="26" y="1265.0" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">lane_logit</text>
+<text x="94" y="1265.0" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">Lane / BEV segmentation logits  [B, C_lane, H, W]</text>
+<text x="26" y="1277.6" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">hm</text>
+<text x="94" y="1277.6" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">3D detection heatmap  [B, C, H, W]</text>
+<text x="26" y="1290.2" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">reg</text>
+<text x="94" y="1290.2" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">3D detection regression  [B, C, H, W]</text>
+<text x="26" y="1302.8" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">stationary</text>
+<text x="94" y="1302.8" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">Stationary object prediction  [B, 1, H, W]</text>
+<text x="26" y="1315.4" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">risk</text>
+<text x="94" y="1315.4" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">Risk prediction  [B, 1, H, W]</text>
+<text x="26" y="1328.0" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">traj</text>
+<text x="94" y="1328.0" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">Future agents / trajectory  [B, T, 2]</text>
+<text x="26" y="1340.6" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">ego</text>
+<text x="94" y="1340.6" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">Ego planning (3 candidates)  [B, 3, T, 2]</text>
+<text x="26" y="1353.2" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">ego_path_6s</text>
+<text x="94" y="1353.2" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">6 s ego extension  [1, 3, 12, 2]</text>
+<text x="26" y="1365.8" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">tl</text>
+<text x="94" y="1365.8" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">Traffic-light output  [B, C_tl, H, W]</text>
+<text x="26" y="1378.4" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">depth_logit</text>
+<text x="94" y="1378.4" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">Depth logits (image space)  [B, D, H/4, W/4]</text>
+<text x="26" y="1391.0" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">seg2d_logit</text>
+<text x="94" y="1391.0" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">2D segmentation logits (image space)  [B, C_seg, H/4, W/4]</text>
+<text x="26" y="1403.6" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">hm2d</text>
+<text x="94" y="1403.6" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">2D detection logits (optional)  [B, C_hm, H/4, W/4]</text>
+<text x="26" y="1416.2" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">occ</text>
+<text x="94" y="1416.2" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">Occupancy  [1, OCC_C, OCC_Z, H, W]</text>
+<text x="26" y="1428.8" font-size="6.9" font-weight="700" text-anchor="start" fill="#e8eef6">fb_logit / heading</text>
+<text x="94" y="1428.8" font-size="6.9" font-weight="400" text-anchor="start" fill="#c3d0e0">Front/back classification + heading (optional)  [B, 2] + [B, 1]</text>
+<rect x="344" y="1226" width="444" height="208" rx="7" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="352" y="1239" font-size="9" font-weight="700" text-anchor="start" fill="#e8eef6">B. Variant matrix</text>
+<rect x="352" y="1246" width="58" height="16" rx="0" fill="#1b3a66" stroke="#3d5a80" stroke-width="0.6" />
+<text x="355" y="1257" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">Variant</text>
+<rect x="410" y="1246" width="36" height="16" rx="0" fill="#1b3a66" stroke="#3d5a80" stroke-width="0.6" />
+<text x="413" y="1257" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">Cameras</text>
+<rect x="446" y="1246" width="50" height="16" rx="0" fill="#1b3a66" stroke="#3d5a80" stroke-width="0.6" />
+<text x="449" y="1257" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">Backbone</text>
+<rect x="496" y="1246" width="70" height="16" rx="0" fill="#1b3a66" stroke="#3d5a80" stroke-width="0.6" />
+<text x="499" y="1257" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">Lift</text>
+<rect x="566" y="1246" width="50" height="16" rx="0" fill="#1b3a66" stroke="#3d5a80" stroke-width="0.6" />
+<text x="569" y="1257" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">Horizon</text>
+<rect x="616" y="1246" width="92" height="16" rx="0" fill="#1b3a66" stroke="#3d5a80" stroke-width="0.6" />
+<text x="619" y="1257" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">Notable outputs</text>
+<rect x="708" y="1246" width="72" height="16" rx="0" fill="#1b3a66" stroke="#3d5a80" stroke-width="0.6" />
+<text x="711" y="1257" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">Deployment intent</text>
+<rect x="352" y="1262" width="58" height="42" rx="0" fill="#14304f" stroke="#4b97e0" stroke-width="0.8" />
+<text x="355" y="1281.1000000000001" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">METEOR</text>
+<text x="355" y="1289.7" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">v157</text>
+<rect x="410" y="1262" width="36" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="413" y="1285.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">8</text>
+<rect x="446" y="1262" width="50" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="449" y="1285.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">ResNet-34</text>
+<rect x="496" y="1262" width="70" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="499" y="1281.1000000000001" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Geometric</text>
+<text x="499" y="1289.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">(per-sample)</text>
+<rect x="566" y="1262" width="50" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="569" y="1281.1000000000001" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">3 s ego</text>
+<text x="569" y="1289.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">planning</text>
+<rect x="616" y="1262" width="92" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="619" y="1272.5" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Multi-task</text>
+<text x="619" y="1281.1" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">BEV outputs</text>
+<text x="619" y="1289.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">(lane, det, risk,</text>
+<text x="619" y="1298.3" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">traj, ...)</text>
+<rect x="708" y="1262" width="72" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="711" y="1281.1000000000001" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Jetson</text>
+<text x="711" y="1289.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">AGX Orin</text>
+<rect x="352" y="1304" width="58" height="42" rx="0" fill="#0f382d" stroke="#3fbf8f" stroke-width="0.8" />
+<text x="355" y="1323.1000000000001" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">METEOR2</text>
+<text x="355" y="1331.7" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">Gather</text>
+<rect x="410" y="1304" width="36" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="413" y="1327.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">8</text>
+<rect x="446" y="1304" width="50" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="449" y="1327.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">ResNet-18</text>
+<rect x="496" y="1304" width="70" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="499" y="1323.1000000000001" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Gather</text>
+<text x="499" y="1331.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">(lookup tables)</text>
+<rect x="566" y="1304" width="50" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="569" y="1323.1000000000001" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">6 s ego</text>
+<text x="569" y="1331.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">path</text>
+<rect x="616" y="1304" width="92" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="619" y="1318.8000000000002" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Occupancy,</text>
+<text x="619" y="1327.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">route/history,</text>
+<text x="619" y="1336.0000000000002" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">multi-task outputs</text>
+<rect x="708" y="1304" width="72" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="711" y="1318.8000000000002" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">GPU:</text>
+<text x="711" y="1327.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">exact lift</text>
+<text x="711" y="1336.0000000000002" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">(geometric)</text>
+<rect x="352" y="1346" width="58" height="42" rx="0" fill="#2b2358" stroke="#9482e8" stroke-width="0.8" />
+<text x="355" y="1365.1000000000001" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">METEOR2</text>
+<text x="355" y="1373.7" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">NPU</text>
+<rect x="410" y="1346" width="36" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="413" y="1369.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">8</text>
+<rect x="446" y="1346" width="50" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="449" y="1369.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">ResNet-18</text>
+<rect x="496" y="1346" width="70" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="499" y="1365.1000000000001" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Low-rank</text>
+<text x="499" y="1373.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">(vt_lr / gvt_lr)</text>
+<rect x="566" y="1346" width="50" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="569" y="1365.1000000000001" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">6 s ego</text>
+<text x="569" y="1373.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">path</text>
+<rect x="616" y="1346" width="92" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="619" y="1365.1000000000001" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Occupancy,</text>
+<text x="619" y="1373.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">multi-task outputs</text>
+<rect x="708" y="1346" width="72" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="711" y="1360.8000000000002" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Accelerator-</text>
+<text x="711" y="1369.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">friendly</text>
+<text x="711" y="1378.0000000000002" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">(NPU)</text>
+<rect x="352" y="1388" width="58" height="42" rx="0" fill="#3a2c0e" stroke="#e0a83c" stroke-width="0.8" />
+<text x="355" y="1407.1000000000001" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">METEOR2</text>
+<text x="355" y="1415.7" font-size="6.7" font-weight="700" text-anchor="start" fill="#e8eef6">Nano</text>
+<rect x="410" y="1388" width="36" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="413" y="1411.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">1</text>
+<rect x="446" y="1388" width="50" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="449" y="1411.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">ResNet-18</text>
+<rect x="496" y="1388" width="70" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="499" y="1407.1000000000001" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Cartesian /</text>
+<text x="499" y="1415.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">polar lift</text>
+<rect x="566" y="1388" width="50" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="569" y="1407.1000000000001" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Compact</text>
+<text x="569" y="1415.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">deployment</text>
+<rect x="616" y="1388" width="92" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="619" y="1402.8000000000002" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Front-sector outputs</text>
+<text x="619" y="1411.4" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">(lane, det, ego,</text>
+<text x="619" y="1420.0000000000002" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">occ, ...)</text>
+<rect x="708" y="1388" width="72" height="42" rx="0" fill="#121b26" stroke="#2b3a4f" stroke-width="0.6" />
+<text x="711" y="1407.1000000000001" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">Single-camera</text>
+<text x="711" y="1415.7" font-size="6.7" font-weight="400" text-anchor="start" fill="#c3d0e0">(front-sector)</text>
+<rect x="796" y="1226" width="314" height="208" rx="7" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="804" y="1239" font-size="9" font-weight="700" text-anchor="start" fill="#e8eef6">C. Code-grounded engineering notes</text>
+<rect x="804" y="1248" width="298" height="32" rx="6" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<circle cx="820" cy="1264" r="7" fill="none" stroke="#4b97e0" stroke-width="1.4"/><circle cx="820" cy="1264" r="2" fill="#4b97e0"/>
+<text x="836" y="1261" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">Shared image features drive both perception</text>
+<text x="836" y="1271" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">and planning.</text>
+<rect x="804" y="1284" width="298" height="32" rx="6" fill="#3a2c0e" stroke="#e0a83c" stroke-width="1.2" />
+<circle cx="820" cy="1300" r="7" fill="none" stroke="#e0a83c" stroke-width="1.4"/><circle cx="820" cy="1300" r="2" fill="#e0a83c"/>
+<text x="836" y="1297" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">Lift implementation is the main architectural</text>
+<text x="836" y="1307" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">difference between Gather and NPU forms.</text>
+<rect x="804" y="1320" width="298" height="32" rx="6" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<circle cx="820" cy="1336" r="7" fill="none" stroke="#86cc5c" stroke-width="1.4"/><circle cx="820" cy="1336" r="2" fill="#86cc5c"/>
+<text x="836" y="1333" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">BEV trunk supports optional map, traffic-light,</text>
+<text x="836" y="1343" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">and LiDAR residual inputs.</text>
+<rect x="804" y="1356" width="298" height="32" rx="6" fill="#3c1a1a" stroke="#e0665e" stroke-width="1.2" />
+<circle cx="820" cy="1372" r="7" fill="none" stroke="#e0665e" stroke-width="1.4"/><circle cx="820" cy="1372" r="2" fill="#e0665e"/>
+<text x="836" y="1369" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">Planning output remains trajectory-based;</text>
+<text x="836" y="1379" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">downstream control / safety gating are external.</text>
+<rect x="804" y="1392" width="298" height="32" rx="6" fill="#3c1a1a" stroke="#e0665e" stroke-width="1.2" />
+<circle cx="820" cy="1408" r="7" fill="none" stroke="#e0665e" stroke-width="1.4"/><circle cx="820" cy="1408" r="2" fill="#e0665e"/>
+<text x="836" y="1405" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">Public evaluation includes open-loop and quasi-closed-loop</text>
+<text x="836" y="1415" font-size="7.4" font-weight="400" text-anchor="start" fill="#e8eef6">tools; reactive closed-loop safety is not established here.</text>
+<rect x="10" y="1448" width="1100" height="28" rx="6" fill="#18212c" stroke="#3d4e66" stroke-width="1.2" />
+<text x="20" y="1465" font-size="8" font-weight="700" text-anchor="start" fill="#9db0c6">Color Legend:</text>
+<rect x="86" y="1457" width="22" height="12" rx="3" fill="#14304f" stroke="#4b97e0" stroke-width="1.2" />
+<text x="113" y="1466.5" font-size="7" font-weight="400" text-anchor="start" fill="#9db0c6">Image encoder (backbone, stem, l2/l3/l4)</text>
+<rect x="257.0" y="1457" width="22" height="12" rx="3" fill="#0f382d" stroke="#3fbf8f" stroke-width="1.2" />
+<text x="284.0" y="1466.5" font-size="7" font-weight="400" text-anchor="start" fill="#9db0c6">Lift / projection (camera → BEV)</text>
+<rect x="401.2" y="1457" width="22" height="12" rx="3" fill="#2b2358" stroke="#9482e8" stroke-width="1.2" />
+<text x="428.2" y="1466.5" font-size="7" font-weight="400" text-anchor="start" fill="#9db0c6">BEV trunk (BEV features, fusion)</text>
+<rect x="545.4" y="1457" width="22" height="12" rx="3" fill="#3a2c0e" stroke="#e0a83c" stroke-width="1.2" />
+<text x="572.4" y="1466.5" font-size="7" font-weight="400" text-anchor="start" fill="#9db0c6">Planning (ego / trajectory)</text>
+<rect x="672.85" y="1457" width="22" height="12" rx="3" fill="#1b3a18" stroke="#86cc5c" stroke-width="1.2" />
+<text x="699.85" y="1466.5" font-size="7" font-weight="400" text-anchor="start" fill="#9db0c6">Perception / occupancy heads</text>
+<rect x="803.6500000000001" y="1457" width="22" height="12" rx="3" fill="#3c1a1a" stroke="#e0665e" stroke-width="1.2" />
+<text x="830.6500000000001" y="1466.5" font-size="7" font-weight="400" text-anchor="start" fill="#9db0c6">Deployment / notes</text>
+<rect x="944" y="1452" width="18" height="18" rx="3" fill="#0a66c2" stroke="#0a66c2" stroke-width="1.2" />
+<text x="953" y="1465" font-size="10" font-weight="800" text-anchor="middle" fill="#fff">in</text>
+<text x="968" y="1460" font-size="8" font-weight="700" text-anchor="start" fill="#e8eef6">cem-tarhan</text>
+<text x="968" y="1469" font-size="6.4" font-weight="400" text-anchor="start" fill="#9db0c6">Machine Learning Engineer · PhD</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0ZGM5MzdhZi0xMDgwLTQ2MjMtYjQ5ZC04MTIyMWYzY2QxMGUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB3CheCVwH1JriYqXbaxQ9AAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0ZjI3ZWMyMi02ZWZhLTRkODAtOTNjOS03NzhjZGU5MjAwYjRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoj4B3k+xUxKxq1PcDGiXyFgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggCHZ/QdqqigxzSzk1jM7vHHT7CDCar4X8f2qVhY1ERW+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJG3p4RwS9qsFl4Gtc6Be2gAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCABuSJj7qrM6Rm5YopHaWy34VijL6Pe9lHzl6fe4sne7mRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAAUH0Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjRkYzkzN2FmLTEwODAtNDYyMy1iNDlkLTgxMjIxZjNjZDEwZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmYxOTU4ODQyLTEwZWQtNGJlOC1hZGUzLWQzMzdmZmU5OGJmZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAIdn9B2qqKDHNLOTWMzu8cdPsIMJqvhfx/apWFjURFb6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggXk6jVTNTxWLuhtX/VtnoyhMqB/WDlzsbly3uIpdwTyqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggSHXMPxABXevPZrAMQ6u2Z9it0E7ZOnuDmwQwhqR8Yu90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFlOhnZTmRXpUBd+rAx15t/LUAMbs0n93HIhIv1Oub66kCWpHcWfl7tf+hB0qSb8MWp7gMUivGAXPj8vu+YC0kg=</c2pa:manifest></metadata></svg>
