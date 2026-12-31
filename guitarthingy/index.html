@@ -152,8 +152,27 @@ function tag(t){for(let x of t)w(x.charCodeAt(0),1)}
 tag('RIFF');w(b.byteLength-8);tag('WAVEfmt ');w(16);w(1,2);w(1,2);w(44100);w(88200);w(2,2);w(16,2);tag('data');w(d.length*2);d.forEach(v=>w(Math.max(-1,Math.min(1,v))*32767,2));saveData(b.buffer,'wav')}
 function midi(){
 let bytes=(v,n)=>Array.from({length:n},(_,i)=>v>>8*(n-i-1)&255),ev=[],track=[0,255,81,3,...bytes(Math.round(6e7/S.bpm),3)],last=0
-for(let i=0;i<6;i++)track.push(0,192+i,25)
-let lastOff=[];for(let e of build().events)if(!e.mark){let t=Math.round(e.t*S.bpm*8);if(lastOff[e.i])lastOff[e.i][0]=Math.min(lastOff[e.i][0],t);let off=[t+Math.round(e.end*S.bpm*8),128+e.i,e.m,0];lastOff[e.i]=off;ev.push([t,144+e.i,e.m,Math.min(127,Math.round(e.v*100))],off)}
+// One steel-string program on channel 1, even for importers that split channels.
+track.push(0,192,25)
+const strings=[],pitches=[]
+for(const e of build().events){
+  if(e.mark)continue
+  const t=Math.round(e.t*S.bpm*8),end=t+Math.max(1,Math.round(e.end*S.bpm*8))
+  const velocity=Math.min(127,Math.round(e.v*100))
+  const previous=strings[e.i],same=pitches[e.m]
+  if(previous&&previous!==same)previous.off[0]=Math.min(previous.off[0],t)
+  if(!velocity)continue
+  if(same&&same.on[0]===t){
+    same.on[3]=Math.max(same.on[3],velocity)
+    same.off[0]=Math.max(same.off[0],end)
+    strings[e.i]=same
+    continue
+  }
+  if(same)same.off[0]=Math.min(same.off[0],t)
+  const on=[t,144,e.m,velocity],off=[end,128,e.m,0]
+  strings[e.i]=pitches[e.m]={on,off}
+  ev.push(on,off)
+}
 for(let [t,...msg] of ev.sort((a,b)=>a[0]-b[0])){let n=t-last,x=[n&127];while(n>>=7)x.unshift(128|n&127);track.push(...x,...msg);last=t}
 track.push(0,255,47,0);saveData(new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,...bytes(track.length,4),...track]),'mid')}
 
