@@ -60,8 +60,13 @@ const demos={Dreamy:'Cmaj7 Em7 Am7 Fmaj7',Bittersweet:'Am Fmaj7 C E7',Cinematic:
 function parse(s){let [,r,q,b]=s.match(/^([A-G][#b]?)([^/]*)(?:\/(.*))?$/);return ch(names.indexOf(r),q,names.indexOf(b||r))}
 const emotions={Dreamy:[60,34,40,82,62],Peaceful:[65,10,10,30,23],Nostalgic:[40,45,53,66,35],Romantic:[54,34,28,83,30],Melancholic:[20,48,35,53,20],Hopeful:[84,35,22,48,67],Mysterious:[30,73,83,80,42],Triumphant:[94,56,22,16,98],Dark:[4,72,70,34,50],Bittersweet:[42,53,45,67,43],Cinematic:[61,69,78,59,95],Unresolved:[44,95,50,77,56]}
 const styles=['Gentle downstroke','Down-up strumming','Folk strumming','Fingerpicking','Travis alternating bass','Ascending arpeggio','Descending arpeggio','Cinematic slow picking','Acoustic pop','Soft palm mute']
-function init(d='Dreamy'){return {key:d=='Gentle acoustic'?7:0,mode:d=='Bittersweet'||d=='Ascending intensity'?'Natural minor':'Major',mood:emotions[d]?d:'Dreamy',mix:[...(emotions[d]||emotions.Dreamy)],bpm:82,sections:[{title:'Verse',list:demos[d].split(' ').map(parse),style:3,dyn:74,energy:45}],idx:0,swing:6,human:32,sustain:73,res:38,speed:60,complex:57,room:20,volume:72,loop:true,all:false}}
-let S=init(),sec=()=>S.sections[S.idx],list=()=>sec().list
+function init(d){return {key:d=='Gentle acoustic'?7:0,mode:d=='Bittersweet'||d=='Ascending intensity'?'Natural minor':'Major',mood:emotions[d]?d:'Dreamy',mix:[...(emotions[d]||emotions.Dreamy)],bpm:82,sections:d?[{...blankPart(),list:demos[d].split(' ').map(parse)}]:[],idx:0,swing:6,human:32,sustain:73,res:38,speed:60,complex:57,room:20,volume:72,loop:true,all:false}}
+function blankPart(){return {title:'Verse',list:[],style:3,dyn:74,energy:45}}
+let S=init(),sec=()=>S.sections[S.idx]||(S.draft??=blankPart()),list=()=>sec().list
+function ensurePart(){
+ if(!S.sections.length){S.sections.push(sec());delete S.draft;S.idx=0}
+ return sec()
+}
 function scaleNotes(){return decode(modesList[S.mode]).map(x=>mod(x+S.key))}
 function diatonic(){let a=scaleNotes();return a.map((r,i)=>ch(r,{'37':'m','36':'dim','48':'aug','47':''}[''+mod(a[(i+2)%7]-r)+mod(a[(i+4)%7]-r)]))}
 function roman(c){let a=scaleNotes(),i=a.indexOf(c.r),x=i<0?['I','♭II','II','♭III','III','IV','♯IV','V','♭VI','VI','♭VII','VII'][mod(c.r-S.key)]:['I','II','III','IV','V','VI','VII'][i];return (types[c.q][1]=='3'?x.toLowerCase():x)+({dim:'°',aug:'+',m:'',m7:'7',m7b5:'ø7',m9:'9'}[c.q]??c.q)}
@@ -285,6 +290,7 @@ function silence(){clearTimeout(sequenceTimer);sequencePlaying=false;clearInterv
 function stop(){silence();paused=false;position=0;current=null;render()}
 function pause(){position=Math.max(0,ctx.currentTime-startTime);paused=true;silence();transport()}
 function start(from=0){
+if(!list().length)return audition(focusChord)
 unlock();silence();engine=instrument(ctx);let data=build();plan=data.events;position=from>=data.duration?0:from;cursor=plan.findIndex(e=>e.t>=position);if(cursor<0)cursor=plan.length
 startTime=ctx.currentTime+.04-position;running=true;paused=false;transport()
 function tick(){
@@ -303,6 +309,7 @@ transport()}
 function flash(i){let l=document.getElementById('str'+i);if(l){l.classList.remove('pluck');l.getBoundingClientRect();l.classList.add('pluck')}}
 function saveData(data,ext){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download='GuitarThingy.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 async function wav(){
+if(!list().length)return notify('Add a section before exporting.')
 let {events,duration}=build();if(duration>300)return notify('Select a section shorter than five minutes.')
 let ac=new OfflineAudioContext(1,Math.ceil((duration+1)*44100),44100),ins=instrument(ac)
 for(let e of events)if(!e.mark)ins.play(e,e.t)
@@ -311,6 +318,7 @@ function w(n,size=4){b['setUint'+size*8](p,n,true);p+=size}
 function tag(t){for(let x of t)w(x.charCodeAt(0),1)}
 tag('RIFF');w(b.byteLength-8);tag('WAVEfmt ');w(16);w(1,2);w(1,2);w(44100);w(88200);w(2,2);w(16,2);tag('data');w(d.length*2);d.forEach(v=>w(Math.max(-1,Math.min(1,v))*32767,2));saveData(b.buffer,'wav')}
 function midi(){
+if(!list().length)return notify('Add a section before exporting.')
 let bytes=(v,n)=>Array.from({length:n},(_,i)=>v>>8*(n-i-1)&255),ev=[],track=[0,255,81,3,...bytes(Math.round(6e7/S.bpm),3)],last=0
 // One steel-string program on channel 1, even for importers that split channels.
 track.push(0,192,25)
@@ -421,15 +429,15 @@ function icon(k){return '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-l
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i))
 const btn=(txt,fn,cl='',title='')=>'<button class="'+cl+'" onclick="'+fn+'" title="'+title+'">'+txt+'</button>',openBtn=(txt,p,cl='')=>btn(txt,"panel('"+p+"')",cl),opt=(arr,v,fn)=>'<select onchange="'+fn+'">'+arr.map((x,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+x+'</option>').join('')+'</select>'
 let branchKey='',branch=0,branches=[],sequenceTimer,sequencePlaying=false,branchPage=0
-let chosen=0,focusChord=list()[0],prev=focusChord,historyA=[],future=[],mode='Explore',zoom=1,pan=[0,0],angle=0,tilt=.32,flat=false,nodes=[],drag,alt=null,to
+let chosen=0,focusChord=list()[0]||diatonic()[0],prev=focusChord,historyA=[],future=[],mode='Explore',zoom=1,pan=[0,0],angle=0,tilt=.32,flat=false,nodes=[],drag,alt=null,to
 function notify(t){$('toast').textContent=t;clearTimeout(to);to=setTimeout(()=>$('toast').textContent='',2800)}
 function checkpoint(){historyA.push(copy(S));if(historyA.length>60)historyA.shift();future=[]}
-function sync(i=chosen){silence();current=null;paused=false;chosen=Math.max(0,Math.min(i,list().length-1));focusChord=list()[chosen];prev=list()[chosen-1]||focusChord;render()}
+function sync(i=chosen){silence();current=null;paused=false;chosen=Math.max(0,Math.min(i,list().length-1));focusChord=list()[chosen]||diatonic()[0];prev=list()[chosen-1]||focusChord;render()}
 function change(fn,i){checkpoint();fn();sync(i)}
 function undo(a=historyA,b=future){if(a.length){b.push(copy(S));S=a.pop();sync()}}
 function preview(c){prev=focusChord;focusChord=c;audition(c);draw();info();transport()}
 function pick(i){chosen=i;prev=list()[i-1]||list()[i];focusChord=list()[i];audition(focusChord);render()}
-function add(c=focusChord){change(()=>list().push({...c,lock:false}),list().length);audition(focusChord)}
+function add(c=focusChord){change(()=>ensurePart().list.push({...c,lock:false}),list().length);audition(focusChord)}
 function scale(n){zoom=Math.min(1.65,Math.max(.65,zoom*n));draw()}
 function reset(){pan=[0,0];angle=0;tilt=.32;zoom=1;draw()}
 function cosmos(){
@@ -496,11 +504,19 @@ return '<svg class="curve" onclick="panel(\'Tension\')" viewBox="0 0 1000 34" pr
 let moving
 function reorder(i,j){if(j>=0&&j<list().length)change(()=>list().splice(j,0,...list().splice(i,1)),j)}
 function deck(){
+if(!S.sections.length){
+ $('deck').innerHTML='<div class="row between"><h2>Start a song</h2><div class="row">'+btn(icon('undo'),'undo()','','Undo')+btn(icon('redo'),'undo(future,historyA)','','Redo')+'</div></div><p>'+note(S.key)+' '+S.mode+' · '+S.mood+'</p><div class="row">'+btn('+ First section','addSectionMenu()','border')+btn('Browse sequences',"switchTo('Sequences')",'accent')+'</div>'
+ return
+}
 let scroll=$('track')?.scrollLeft||0
 $('deck').innerHTML='<div class="row between"><div class="row"><h2>Progression</h2>'+openBtn(sec().title+icon('down'),'Song Journey','compact muted')+'</div><div class="row compact">'+btn(icon('undo'),'undo()','','Undo')+btn(icon('redo'),'undo(future,historyA)','','Redo')+openBtn(icon('star')+' Variations','Variations','accent')+'</div></div><div id="track">'+list().map((c,i)=>'<div draggable=true ondragstart="moving='+i+'" ondragover="event.preventDefault()" ondrop="reorder(moving,'+i+')" onclick="pick('+i+')" class="tile '+(i==chosen?'active':'')+'" style="--c:'+color(c)+'"><div class="row between"><b>'+name(c)+'</b>'+btn(icon(c.lock?'lock':'more'),"event.stopPropagation();edit("+i+")",'','Edit chord')+'</div><div class="row between"><span>'+roman(c)+'</span><span>'+c.d+' beats</span></div></div>').join('')+openBtn(icon('plus'),'Chord library','border')+'</div><div class="row">'+openBtn('Tension','Tension','muted')+curve(list())+'</div>'
 $('track').scrollLeft=scroll}
-function skip(n){let i=(chosen+n+list().length)%list().length;if(running){let {events}=build();start(events.find(e=>e.mark&&e.j==i&&e.k==S.idx).t)}else pick(i)}
+function skip(n){if(!list().length)return;let i=(chosen+n+list().length)%list().length;if(running){let {events}=build();start(events.find(e=>e.mark&&e.j==i&&e.k==S.idx).t)}else pick(i)}
 function transport(){
+if(!S.sections.length){
+ $('transport').innerHTML='<div class="row">'+openBtn(icon('wave')+' Guitar Studio','Guitar Studio','border')+'</div><div class="row">'+btn(icon('play')+' Hear chord','audition(focusChord)','accent')+'</div><div class="row"><input aria-label="Tempo" type=number min=40 max=200 value="'+S.bpm+'" onchange="S.bpm=Math.max(40,Math.min(200,+this.value));transport()"><small>BPM</small><input aria-label="Volume" type=range value="'+S.volume+'" oninput="S.volume=+this.value;engine?.volume()"></div>'
+ return
+}
 $('transport').innerHTML='<div class="row">'+openBtn(icon('wave')+styles[sec().style]+icon('down'),'Guitar Studio','border')+openBtn(icon('edit'),'Guitar Studio','muted')+'</div><div class="row">'+btn(icon('loop'),'S.loop=!S.loop;transport()',S.loop?'on':'','Loop')+btn(icon('back'),'skip(-1)','','Previous')+'<button id="play" onclick="toggle()" title="'+(running?'Pause':'Play')+'">'+icon(running?'pause':'play')+'</button>'+btn(icon('next'),'skip(1)','','Next')+btn(icon('stop'),'stop()','','Stop')+'</div><div class="row"><input aria-label="Tempo" type=number min=40 max=200 value="'+S.bpm+'" onchange="S.bpm=Math.max(40,Math.min(200,+this.value));if(running)start();else transport()"><small>BPM</small>'+icon('sound').replace('<svg','<svg width="20"')+'<input aria-label="Volume" type=range value="'+S.volume+'" oninput="S.volume=+this.value;engine?.volume()"></div>'}
 function render(){
 $('modes').innerHTML=['Explore','Sequences','Compose','Perform','Learn'].map(x=>btn(x,"switchTo('"+x+"')",mode==x?'on':'')).join('')
@@ -527,6 +543,7 @@ function selectMood(x,blend=false){
 function setMode(value){
  editMood(()=>{
    S.mode=value
+   if(!S.sections.length)prev=focusChord=diatonic()[0]
    const picks=modalGuide[value][0].split(' ')
    if(emotions[S.mood]&&!picks.includes(S.mood)){
      S.mood=picks[0];S.mix=[...emotions[S.mood]]
@@ -575,23 +592,28 @@ function panel(p){if(sequencePlaying)silence();if(running&&['Song Journey','Vari
 let body='',s=sec(),c=focusChord
 switch(p){
 case 'Project':
-body='<small>Load a progression</small><div class="row">'+Object.keys(demos).map(d=>btn(d,"change(()=>S=init('"+d+"'),0);closePanel()",'border')).join('')+'</div><hr><div class="row">'+btn('Save locally',"try{localStorage.setItem('guitarthingy',JSON.stringify(S));closePanel();notify('Saved in this browser')}catch{closePanel();notify('Use JSON export instead')}")+btn('Open local save',"try{restore(localStorage.getItem('guitarthingy'))}catch{closePanel();notify('No local save')}")+btn('Export JSON',"saveData(JSON.stringify(S),'json')")+btn('Import JSON',"$('file').click()")+'</div><hr><p>Export '+(S.all?'the whole song':'this section')+' once. WAV uses the '+libraries[guitarType]+'. MIDI uses your player’s acoustic guitar.</p><div class="row">'+btn('Export MIDI','midi()','border')+(window.OfflineAudioContext?btn('Render WAV','closePanel();wav().catch(()=>notify(\'Render failed\'))','border'):'')+'</div>';break
+body='<small>Load a progression</small><div class="row">'+Object.keys(demos).map(d=>btn(d,"change(()=>S=init('"+d+"'),0);closePanel()",'border')).join('')+'</div><hr><div class="row">'+btn('Save locally',"try{localStorage.setItem('guitarthingy',JSON.stringify(S));closePanel();notify('Saved in this browser')}catch{closePanel();notify('Use JSON export instead')}")+btn('Open local save',"try{restore(localStorage.getItem('guitarthingy'))}catch{closePanel();notify('No local save')}")+btn('Export JSON',"saveData(JSON.stringify(S),'json')")+btn('Import JSON',"$('file').click()")+'</div>' + (!S.sections.length?'<p>Add a section to export MIDI or WAV.</p>':'<hr><p>Export '+(S.all?'the whole song':'this section')+' once. WAV uses the '+libraries[guitarType]+'. MIDI uses your player’s acoustic guitar.</p><div class="row">'+btn('Export MIDI','midi()','border')+(window.OfflineAudioContext?btn('Render WAV','closePanel();wav().catch(()=>notify(\'Render failed\'))','border'):'')+'</div>');break
 case 'Key & mode':body='<p>Transpose all sections</p>'+opt(names,S.key,'transpose(+this.value)')+'<p>Set the scale for recommendations</p>'+opt(Object.keys(modesList),Object.keys(modesList).indexOf(S.mode),"setMode(Object.keys(modesList)[this.value])")+'<div class="row">'+diatonic().map((x,i)=>btn(name(x),'preview(diatonic()['+i+']);closePanel()','border')).join('')+'</div>';break
 case 'Emotional Compass':body=compass();break
 case 'Guitar Studio':body=soundPicker()+'<p>'+s.title+' · Playing style</p>'+opt(styles,s.style,'sec().style=+this.value;if(running)start();transport()')+btn(running?'Pause':'Play','toggle();panel(\'Guitar Studio\')','border')+slider('Dynamics',s.dyn,'sec().dyn=+this.value')+slider('Section energy',s.energy,'sec().energy=+this.value').replace('<input','<input onchange="panel(\'Song Journey\')"')+Object.entries({swing:'Swing',human:'Humanization',sustain:'Sustain',res:'Resonance',speed:'Strum speed',complex:'Complexity',room:'Room'}).map(([k,v])=>slider(v,S[k],'S.'+k+'=+this.value')).join('')+btn('Apply & play','closePanel();start()','primary');break
 case 'Chord library':custom={...c,v:0,d:4,lock:false};return library(false)
 case 'Song Journey':body=journey();break
-case 'Tension':targets=list().map((x,i)=>tension(x,list()[i-1]));body='<p>Adjust each target. Suggestions use the previous chord and key. Locked chords stay fixed.</p>'+curve(list())+targets.map((v,i)=>list()[i].lock?'<p>Locked · '+name(list()[i])+'</p>':slider(name(list()[i]),v,'targets['+i+']=+this.value')).join('')+btn('Fit progression','fit();closePanel()','primary');break
-case 'Variations':body='<p>Locked chords stay fixed. Listen to both versions before keeping a change.</p>'+opt(variations,variation,'variation=+this.value')+(list().every(c=>c.lock)?'<p>Unlock a chord to vary it.</p>':btn('Create variation','vary()','primary'));break
+case 'Tension':if(!list().length)return addSectionMenu();targets=list().map((x,i)=>tension(x,list()[i-1]));body='<p>Adjust each target. Suggestions use the previous chord and key. Locked chords stay fixed.</p>'+curve(list())+targets.map((v,i)=>list()[i].lock?'<p>Locked · '+name(list()[i])+'</p>':slider(name(list()[i]),v,'targets['+i+']=+this.value')).join('')+btn('Fit progression','fit();closePanel()','primary');break
+case 'Variations':if(!list().length)return addSectionMenu();body='<p>Locked chords stay fixed. Listen to both versions before keeping a change.</p>'+opt(variations,variation,'variation=+this.value')+(list().every(c=>c.lock)?'<p>Unlock a chord to vary it.</p>':btn('Create variation','vary()','primary'));break
 case 'Learn':body=legend()+'<h2>'+name(c)+' · '+roman(c)+'</h2><p>'+role(c)+' · Notes '+tones(c).map(note).join(' · ')+'</p><p>Arrows point to possible next chords. The labels describe how each move might feel. Dotted outer links connect chords sharing notes. Tap a sphere to hear it. Closer neighbors tend to share more tones. Thicker paths suggest a stronger fit. Short dashes indicate chromatic color, long dashes show voice leading. Solid paths show common tones or root motion by fifth.</p><p>Drag to pan, Shift-drag horizontally to orbit and vertically to tilt. Shared tones bring chords closer. Use the 2D button for a flat view and scroll to zoom. Tap a string to pluck it. Circles show open strings, × means muted. Numbers indicate frets. The root uses the chord color, shared notes are white and new notes are peach.</p>'+nodes.slice(1).map((x,i)=>'<p><b style="color:'+color(x)+'">'+name(x)+'</b> · '+reason(c,x)+'</p>').join('');break}
 dialog(p==='Song Journey'?'Song Architect':p,body)
 if(p==='Song Journey')modal.querySelector?.('.selected')?.scrollIntoView({block:'nearest'})}
 function fit(){change(()=>{let arr=list();arr.forEach((c,i)=>{if(c.lock)return;let a=arr[i-1],opts=[c,...rank(a||c).map(o=>o.c)];opts.sort((x,y)=>Math.abs(tension(x,a)-targets[i])-Math.abs(tension(y,a)-targets[i]));arr[i]={...opts[0],d:c.d}})})}
 function restore(str){
 let o=JSON.parse(str),valid=(x,m)=>Number.isInteger(x)&&x>=0&&x<m
-if(!o||!Array.isArray(o.sections)||!valid(o.key,12)||!Object.keys(modesList).includes(o.mode)||![...Object.keys(emotions),'Custom','Blend'].includes(o.mood)||!valid(o.idx,o.sections.length)||!valid(o.bpm,201)||o.bpm<40||!o.mix.every(x=>valid(x,101))||o.mix.length!=5||!['volume','swing','res','speed','sustain','human','room','complex'].every(k=>valid(o[k],101)))throw Error()
+if(!o||!Array.isArray(o.sections)||!valid(o.key,12)||!Object.keys(modesList).includes(o.mode)||![...Object.keys(emotions),'Custom','Blend'].includes(o.mood)||!valid(o.idx,Math.max(1,o.sections.length))||!valid(o.bpm,201)||o.bpm<40||!o.mix.every(x=>valid(x,101))||o.mix.length!=5||!['volume','swing','res','speed','sustain','human','room','complex'].every(k=>valid(o[k],101)))throw Error()
 for(let s of o.sections){if(!sectionNames.includes(s.title)||!valid(s.style,10)||!s.list.length||!Number.isFinite(s.dyn)||!Number.isFinite(s.energy)||s.energy<0||s.energy>100||s.dyn<0||s.dyn>100)throw Error()
 for(let c of s.list)if(!valid(c.r,12)||!valid(c.b,12)||!Object.keys(types).includes(c.q)||!valid(c.d,17)||!c.d||!valid(c.v,shapes(c).length))throw Error()}
+if(!o.sections.length){
+ const d=o.draft||blankPart()
+ if(!valid(d.style,styles.length)||![d.dyn,d.energy].every(x=>Number.isFinite(x)&&x>=0&&x<=100))throw Error()
+ o.draft={...blankPart(),style:d.style,dyn:d.dyn,energy:d.energy}
+}else delete o.draft
 destination=null;change(()=>S=o,0);closePanel()}
 $('file').onchange=async e=>{try{restore(await e.target.files[0].text())}catch{closePanel();notify('Invalid project file')}e.target.value=''}
 onkeydown=e=>{if(modal.open||e.target.matches('input,select,button'))return;if(e.code=='Space'){e.preventDefault();toggle()}if(e.key=='Escape')stop();if(e.key=='z'&&(e.ctrlKey||e.metaKey))undo()}
@@ -615,8 +637,9 @@ function hearPath(i){
 }
 function insertPath(i){
   const from=list()[chosen],part=[copy(nodes[i])]
-  if(name(from)!==name(focusChord)||from.v!==focusChord.v)part.unshift(copy(focusChord))
-  change(()=>list().splice(chosen+1,0,...part),chosen+part.length)
+  if(!from||name(from)!==name(focusChord)||from.v!==focusChord.v)part.unshift(copy(focusChord))
+  const at=from?chosen+1:0
+  change(()=>ensurePart().list.splice(at,0,...part),at+part.length-1)
   closePanel();audition(focusChord)
 }
 const purposes=['Introduce the main harmony gently','Keep space for the melody','Build toward the dominant','Lift the energy and return home','Contrast the earlier harmony','Settle on the tonic']
@@ -626,10 +649,11 @@ function generate(i){
     s.title=sectionNames[i];s.energy=[20,42,65,92,72,20][i];s.dyn=40+s.energy*.5;s.style=[7,3,1,2,4,0][i]
     const mix=[...S.mix];mix[1]=Math.round(.8*mix[1]+.2*s.energy)
     const scaleChords=diatonic()
+    if(!history.length)s.list=Array.from({length:4},()=>copy(scaleChords[0]))
     s.list.forEach((c,k)=>{
       const before=history.at(-1)
       let next=c
-      if(!c.lock){
+      if(before&&!c.lock){
         const final=k===s.list.length-1
         const options=rank(before,mix,history).filter(o=>inScale(o.c))
         for(const o of options){
@@ -647,7 +671,7 @@ function generate(i){
       }
       prior.push({...next,d:c.d});history.push(next)
     })
-    s.list=prior;S.idx=S.sections.push(s)-1
+    s.list=prior;S.idx=S.sections.push(s)-1;delete S.draft
   },0);panel('Song Journey')
 }
 function seam(i){
@@ -790,12 +814,13 @@ function playBranch(){
 }
 function useBranch(asPart){
  destination=null;const path=copy(branches[branch])
- if(!asPart&&name(path[0])===name(list()[chosen])&&path[0].v===list()[chosen].v)path.shift()
+ if(!asPart&&list().length&&name(path[0])===name(list()[chosen])&&path[0].v===list()[chosen].v)path.shift()
  mode='Explore'
  change(()=>{
-   if(asPart){const s={...sec(),list:path};S.sections.splice(++S.idx,0,s)}
+   if(!S.sections.length)ensurePart().list=path
+   else if(asPart){const s={...sec(),list:path};S.sections.splice(++S.idx,0,s)}
    else list().splice(chosen+1,0,...path)
- },asPart?0:chosen+path.length)
+ },asPart?0:list().length?chosen+path.length:path.length-1)
  if(asPart)panel('Song Journey')
  else notify('Inserted '+path.length+' chords · Undo to revert')
 }
@@ -808,16 +833,27 @@ function partSummary(s,i){
  (i?btn('↑','arrange(-1)','border','Move earlier'):'')+(i<S.sections.length-1?btn('↓','arrange(1)','border','Move later'):'')+'</div>'+
  '<details><summary>Section settings · '+styles[s.style]+'</summary><div class="row">'+opt(sectionNames,sectionNames.indexOf(s.title),"change(()=>sec().title=sectionNames[+this.value]);panel('Song Journey')")+openBtn('Sound','Guitar Studio','border')+'</div>'+
  slider('Energy',s.energy,'sec().energy=+this.value')+'<p>Chord tension</p>'+curve(s.list)+
- (S.sections.length>1?btn('Remove section',"change(()=>{S.sections.splice(S.idx,1);S.idx=Math.min(S.idx,S.sections.length-1)},0);panel('Song Journey')"):'')+'</details>':'')+'</div>'
+ '</details>'+btn('Remove section','removeSection()','muted'):'')+'</div>'
+}
+function removeSection(){
+ change(()=>{
+   S.sections.splice(S.idx,1)
+   S.idx=Math.max(0,Math.min(S.idx,S.sections.length-1))
+   if(!S.sections.length){S.draft=blankPart();S.all=false;destination=null}
+ },0)
+ panel('Song Journey')
 }
 function journey(){
+ if(!S.sections.length)return '<small>No sections yet</small><h2>'+note(S.key)+' '+S.mode+' · '+S.mood+'</h2><p>Start with four chords built around '+name(diatonic()[0])+', or pick a sequence.</p><div class="row">'+openBtn('Key & mode','Key & mode','border')+openBtn('Mood','Emotional Compass','border')+'</div>'+btn('+ Add first section','addSectionMenu()','primary')+btn('Browse sequences',"closePanel();switchTo('Sequences')",'wideAction')+(historyA.length?btn('Undo',"undo();panel('Song Journey')"):'')
+
  return '<div class="row between"><small>'+S.sections.length+(S.sections.length===1?' section · ':' sections · ')+lengthText(S.sections)+'</small>'+btn('Undo',"undo();panel('Song Journey')")+'</div>'+
  '<div class="row">'+btn('▶ Play '+sec().title,'S.all=false;closePanel();start()',S.all?'border':'on')+btn('▶ Play song','S.all=true;closePanel();start()',S.all?'on':'border')+'</div>'+
  '<div class="row">'+btn('+ Add section','addSectionMenu()','border')+btn('Browse sequences',"closePanel();switchTo('Sequences')",'border')+'</div>'+
  '<div class="row">Export '+opt(['Current section','Whole song'],+S.all,"S.all=!!+this.value;panel('Song Journey')")+'</div><div class="sections">'+S.sections.map(partSummary).join('')+'</div><p>Choose a section to edit it. </p>'
 }
 function addSectionMenu(){
- dialog('Add section','<p>Continue from '+name(S.sections.at(-1).list.at(-1))+' · '+note(S.key)+' '+S.mode+' · '+S.mood+'. Use the rhythm of '+sec().title+'. Locked chords stay in place.</p>'+sectionNames.map((title,i)=>btn('<b>'+title+'</b><span>'+purposes[i]+'</span>','generate('+i+')','pathStep')).join('')+openBtn('Back','Song Journey','border'))
+ const intro=S.sections.length?'Continue from '+name(S.sections.at(-1).list.at(-1))+'. Use the rhythm of '+sec().title+'. Locked chords stay in place.':'Start on '+name(diatonic()[0])+' with four chords, four beats each.'
+ dialog('Add section','<p>'+note(S.key)+' '+S.mode+' · '+S.mood+'</p><p>'+intro+'</p>'+sectionNames.map((title,i)=>btn('<b>'+title+'</b><span>'+purposes[i]+'</span>','generate('+i+')','pathStep')).join('')+openBtn('Back','Song Journey','border'))
 }
 
 </script></body></html>
